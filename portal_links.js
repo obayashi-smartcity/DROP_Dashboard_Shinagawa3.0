@@ -70,6 +70,19 @@ window.PORTAL = {
       updated: "2026-12-02",
       access: "password",
       repo: "obayashi-smartcity/DROP_Dashboard_Shinagawa3.0",
+      pinned: true,
+    },
+    {
+      event: "cs2026",
+      kind: "効果検証レポート",
+      title: "投稿内容の分析（3つのテーマに届いた投稿）",
+      url: "https://obayashi-smartcity.github.io/DROP_Dashboard_Shinagawa3.0/adhoc_TH/CS2026_%E6%8A%95%E7%A8%BF%E5%88%86%E6%9E%90.html",
+      desc: "投稿 80件を「コンテンツ → 行動 → 感情 → 3つの検証テーマ」でつなぎ、テーマに届いた投稿と届かなかった投稿をくらべた分析。サンキー図、行動 × コンテンツのネットワーク、企画への示唆、投稿の一覧。本文を含むので、社外に出すときは本文を外す。",
+      owner: "細川",
+      updated: "2026-12-02",
+      access: "password",
+      repo: "obayashi-smartcity/DROP_Dashboard_Shinagawa3.0",
+      pinned: true,
     },
     {
       event: "cs2026",
@@ -81,6 +94,7 @@ window.PORTAL = {
       updated: "2026-11-27",
       access: "password",
       repo: "obayashi-smartcity/DROP_Dashboard_Shinagawa3.0",
+      pinned: true,
     },
     {
       event: "cs2026",
