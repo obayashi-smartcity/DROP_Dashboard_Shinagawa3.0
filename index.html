@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>品川ポータル｜みんまちDROP リンク集</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23222'/%3E%3Cpath d='M16 6c4 5 7 8.6 7 12.2A7 7 0 0 1 9 18.2C9 14.6 12 11 16 6z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f5f4f0;
+    --card: #ffffff;
+    --ink: #1f1f1f;
+    --sub: #5c5f66;
+    --mute: #8a8d93;
+    --line: #e2e0da;
+    --line2: #d3d0c8;
+    --chip: #ebe9e3;
+    --focus: #2f6fd6;
+    --pw: #8a5a00;   --pw-bg: #fff4dc;
+    --lg: #1f5f8f;   --lg-bg: #e6f1fa;
+    --ad: #5a4a8c;   --ad-bg: #efebfa;
+    --op: #2e6b3e;   --op-bg: #e7f4ea;
+    --old: #6b6e75;  --old-bg: #ececec;
+    --shadow: 0 1px 2px rgba(0,0,0,.04), 0 2px 8px rgba(0,0,0,.04);
+    --pinbg: #ecebe5;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17181b; --card: #212226; --ink: #ececec; --sub: #b4b6bb; --mute: #8e9096;
+      --line: #33353a; --line2: #44464c; --chip: #2b2d32; --focus: #7aa7ff;
+      --pw: #f0c068; --pw-bg: #3a2f17; --lg: #8cc4ee; --lg-bg: #1b3142;
+      --ad: #bcaef0; --ad-bg: #2c2643; --op: #8fd3a0; --op-bg: #1d3424;
+      --old: #b4b6bb; --old-bg: #2f3035;
+      --shadow: none;
+      --pinbg: #1c1d21;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", "Yu Gothic", Meiryo, system-ui, sans-serif;
+    font-size: 15px; line-height: 1.7; letter-spacing: .01em;
+  }
+  a { color: inherit; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+  /* ヘッダー */
+  .top { padding: 28px 0 18px; }
+  .top-in { display: flex; gap: 16px; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; }
+  .brand h1 { margin: 0; font-size: 26px; line-height: 1.3; letter-spacing: .04em; }
+  .brand p { margin: 4px 0 0; color: var(--sub); font-size: 14px; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px; justify-content: center;
+    border: 1px solid var(--line2); background: var(--card); border-radius: 8px;
+    padding: 8px 14px; font-size: 14px; line-height: 1.3; cursor: pointer; text-decoration: none; white-space: nowrap;
+  }
+  .btn:hover { border-color: var(--mute); }
+  .btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .btn.primary:hover { opacity: .88; }
+  .btn.sm { padding: 5px 10px; font-size: 13px; border-radius: 7px; }
+  .btn.ghost { background: transparent; }
+
+  /* 絞り込みの帯（スクロールしても上に残る） */
+  .bar {
+    position: sticky; top: 0; z-index: 20;
+    background: var(--bg);
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: saturate(1.4) blur(8px); -webkit-backdrop-filter: saturate(1.4) blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar .wrap { padding-top: 12px; padding-bottom: 10px; }
+  .events { display: flex; gap: 8px; flex-wrap: wrap; }
+  .ev-chip {
+    --c: var(--ink);
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1.5px solid var(--line2); background: var(--card); color: var(--ink);
+    border-radius: 999px; padding: 7px 16px 7px 12px; font-size: 15px; font-weight: 600; cursor: pointer;
+  }
+  .ev-chip .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c); flex: none; }
+  .ev-chip .n { font-weight: 500; font-size: 12px; color: var(--mute); }
+  .ev-chip:hover { border-color: var(--c); }
+  .ev-chip[aria-pressed="true"] { background: var(--c); border-color: var(--c); color: #fff; }
+  .ev-chip[aria-pressed="true"] .dot { background: #fff; }
+  .ev-chip[aria-pressed="true"] .n { color: rgba(255,255,255,.85); }
+  .ev-chip[data-ev="all"][aria-pressed="true"] { color: var(--bg); }
+  .ev-chip[data-ev="all"][aria-pressed="true"] .dot { background: var(--bg); }
+  .ev-chip[data-ev="all"][aria-pressed="true"] .n { color: var(--bg); opacity: .8; }
+
+  .filters { display: flex; gap: 10px 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-top: 10px; }
+  .kinds { display: flex; gap: 6px; flex-wrap: wrap; }
+  .k-chip {
+    border: 1px solid transparent; background: var(--chip); border-radius: 999px;
+    padding: 3px 11px; font-size: 13px; cursor: pointer; color: var(--sub);
+  }
+  .k-chip:hover { color: var(--ink); }
+  .k-chip[aria-pressed="true"] { background: var(--card); border-color: var(--ink); color: var(--ink); font-weight: 600; }
+  .k-chip .n { font-size: 11px; color: var(--mute); margin-left: 3px; }
+  .right { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .search {
+    display: flex; align-items: center; gap: 6px; background: var(--card); border: 1px solid var(--line2);
+    border-radius: 8px; padding: 0 10px; min-width: 220px;
+  }
+  .search svg { flex: none; color: var(--mute); }
+  .search input { border: 0; outline: 0; background: transparent; padding: 6px 0; width: 100%; font-size: 14px; }
+  .search:focus-within { border-color: var(--focus); }
+  .toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--sub); cursor: pointer; user-select: none; }
+  .toggle input { width: 16px; height: 16px; margin: 0; accent-color: var(--ink); }
+
+  /* 本文 */
+  main { padding-top: 8px; padding-bottom: 40px; min-height: 50vh; }
+  main:focus { outline: none; }
+  .status { font-size: 13px; color: var(--mute); margin: 10px 0 4px; min-height: 1.5em; }
+  .alert {
+    border: 1px solid #d9a5a0; background: #fdf0ee; color: #7a2a22; border-radius: 10px;
+    padding: 14px 16px; margin: 16px 0; font-size: 14px;
+  }
+  @media (prefers-color-scheme: dark) { .alert { background: #3a2220; border-color: #6d3b36; color: #f3c2bc; } }
+  .alert b { display: block; margin-bottom: 4px; }
+
+  .ev-sec { margin: 18px 0 34px; }
+  .ev-head {
+    display: flex; align-items: baseline; gap: 6px 14px; flex-wrap: wrap;
+    border-left: 5px solid var(--c); padding: 2px 0 2px 12px; margin-bottom: 6px;
+  }
+  .ev-head h2 { margin: 0; font-size: 21px; line-height: 1.35; }
+  .ev-head .sub { color: var(--sub); font-size: 13px; }
+  .ev-head .cnt { color: var(--mute); font-size: 13px; margin-left: auto; }
+
+  .kind-block { margin-top: 16px; }
+  .kind-block h3 {
+    margin: 0 0 8px; font-size: 13px; font-weight: 600; color: var(--sub); letter-spacing: .06em;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .kind-block h3::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .kind-block h3 .n { font-weight: 400; color: var(--mute); }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 12px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow);
+    padding: 14px 16px 12px; display: flex; flex-direction: column; gap: 6px; position: relative;
+    border-top: 3px solid var(--c);
+  }
+  .card.is-old { border-top-color: var(--line2); background: var(--bg); background: color-mix(in srgb, var(--card) 70%, var(--bg)); }
+  .card h4 { margin: 0; font-size: 16px; line-height: 1.45; }
+  .card h4 a { text-decoration: none; }
+  .card h4 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .card .desc { margin: 0; color: var(--sub); font-size: 13.5px; line-height: 1.65; flex: 1; }
+  .badges { display: flex; gap: 6px; flex-wrap: wrap; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px; border-radius: 5px; padding: 1px 7px;
+    font-size: 12px; line-height: 1.6; font-weight: 600; white-space: nowrap;
+  }
+  .badge svg { width: 12px; height: 12px; }
+  .b-password { color: var(--pw); background: var(--pw-bg); }
+  .b-login    { color: var(--lg); background: var(--lg-bg); }
+  .b-admin    { color: var(--ad); background: var(--ad-bg); }
+  .b-open     { color: var(--op); background: var(--op-bg); }
+  .b-old      { color: var(--old); background: var(--old-bg); }
+  .meta { display: flex; gap: 4px 12px; flex-wrap: wrap; font-size: 12px; color: var(--mute); }
+  .meta a { color: var(--mute); text-underline-offset: 2px; }
+  .meta a:hover { color: var(--ink); }
+  .acts { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+  mark { background: #ffe58a; color: inherit; border-radius: 2px; padding: 0 1px; }
+  @media (prefers-color-scheme: dark) { mark { background: #6b5a12; } }
+
+  /* ピン止め */
+  .card .pin {
+    position: absolute; top: 8px; right: 8px; width: 34px; height: 34px; border-radius: 8px;
+    border: 1px solid transparent; background: transparent; color: var(--mute);
+    display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;
+  }
+  .card .pin svg { width: 18px; height: 18px; }
+  .card .pin:hover { background: var(--chip); color: var(--ink); }
+  .card .pin[aria-pressed="true"] { color: var(--c); }
+  .card .pin[aria-pressed="true"]:hover { background: var(--chip); }
+  .card .pin.team { cursor: help; color: var(--c); }
+  .card .pin.team:hover { background: transparent; }
+  .card .badges { padding-right: 34px; min-height: 22px; }
+  .b-team { color: var(--ink); background: var(--chip); }
+  .ev-tag { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--sub); font-weight: 600; }
+  .ev-tag i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+  .pin-sec {
+    margin: 12px 0 28px; padding: 14px 16px 16px; border-radius: 14px;
+    background: var(--pinbg); border: 1px solid var(--line);
+  }
+  .pin-head { display: flex; align-items: baseline; gap: 6px 12px; flex-wrap: wrap; margin-bottom: 10px; }
+  .pin-head h2 { margin: 0; font-size: 18px; display: inline-flex; align-items: center; gap: 6px; }
+  .pin-head h2 svg { width: 18px; height: 18px; }
+  .pin-head .sub { color: var(--sub); font-size: 12.5px; }
+  .pin-head .cnt { color: var(--mute); font-size: 13px; margin-left: auto; }
+  .pin-hint {
+    display: flex; align-items: center; gap: 8px; margin: 12px 0 4px; padding: 8px 12px;
+    border: 1px dashed var(--line2); border-radius: 10px; color: var(--sub); font-size: 13px;
+  }
+  .pin-hint svg { width: 16px; height: 16px; flex: none; color: var(--mute); }
+
+  .empty { text-align: center; color: var(--sub); padding: 48px 12px; }
+  .empty p { margin: 0 0 12px; }
+
+  .foot { border-top: 1px solid var(--line); padding-top: 18px; padding-bottom: 36px; color: var(--sub); font-size: 13px; }
+  .foot h2 { font-size: 14px; margin: 0 0 6px; color: var(--ink); }
+  .foot ul { margin: 0; padding-left: 1.2em; }
+  .foot li { margin: 2px 0; }
+  .legend { display: flex; gap: 8px 14px; flex-wrap: wrap; margin: 6px 0 14px; }
+  .legend span.badge { margin-right: 4px; }
+
+  /* 追加フォーム */
+  dialog {
+    border: 1px solid var(--line2); border-radius: 14px; padding: 0; width: min(720px, calc(100vw - 24px));
+    max-height: calc(100vh - 24px); background: var(--card); color: var(--ink); box-shadow: 0 20px 60px rgba(0,0,0,.25);
+  }
+  dialog::backdrop { background: rgba(20,20,20,.45); }
+  .dlg-h { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px 8px; }
+  .dlg-h h2 { margin: 0; font-size: 18px; }
+  .dlg-b { padding: 4px 20px 20px; }
+  .dlg-b .lead { color: var(--sub); font-size: 13px; margin: 0 0 12px; }
+  .form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
+  .form label { display: flex; flex-direction: column; gap: 3px; font-size: 13px; color: var(--sub); }
+  .form label.full { grid-column: 1 / -1; }
+  .form .req::after { content: " 必須"; color: #c0392b; font-size: 11px; }
+  .form input[type=text], .form input[type=url], .form input[type=date], .form select, .form textarea {
+    border: 1px solid var(--line2); border-radius: 7px; padding: 7px 9px; background: var(--bg); font-size: 14px; color: var(--ink);
+  }
+  .form textarea { resize: vertical; min-height: 56px; }
+  .form .chk { flex-direction: row; align-items: center; gap: 6px; }
+  .steps { margin: 16px 0 8px; padding: 12px 14px; background: var(--bg); border-radius: 10px; font-size: 13px; }
+  .steps ol { margin: 4px 0 0; padding-left: 1.4em; }
+  .steps li { margin: 3px 0; }
+  .out { width: 100%; min-height: 190px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; line-height: 1.55;
+         border: 1px solid var(--line2); border-radius: 8px; padding: 10px; background: var(--bg); color: var(--ink); resize: vertical; }
+  .dlg-acts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .warn { color: #b03a2e; font-size: 13px; min-height: 1.4em; margin-top: 6px; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px);
+    background: var(--ink); color: var(--bg); padding: 8px 16px; border-radius: 8px; font-size: 13px;
+    opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 50;
+  }
+  .toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 640px) {
+    .wrap { padding: 0 14px; }
+    .top { padding: 18px 0 12px; }
+    .brand h1 { font-size: 22px; }
+    .events { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -14px; padding: 0 14px 2px; }
+    .events::-webkit-scrollbar { display: none; }
+    .ev-chip { flex: none; font-size: 14px; padding: 6px 14px 6px 10px; }
+    .kinds { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -14px; padding: 0 14px; width: calc(100% + 28px); }
+    .kinds::-webkit-scrollbar { display: none; }
+    .k-chip { flex: none; }
+    .right { width: 100%; }
+    .search { min-width: 0; flex: 1; }
+    .grid { grid-template-columns: 1fr; }
+    .form { grid-template-columns: 1fr; }
+  }
+  @media print {
+    .bar, #addBtn, .acts, .pin, .pin-hint, dialog, .toast { display: none !important; }
+    body { background: #fff; }
+    .card { break-inside: avoid; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand">
+      <h1 id="siteTitle">品川ポータル</h1>
+      <p id="siteLead">みんまちDROP × 品川のイベントで作った HTML のリンク集です。</p>
+    </div>
+    <button type="button" id="addBtn" class="btn primary">＋ リンクを追加</button>
+  </div>
+</header>
+
+<nav class="bar" aria-label="絞り込み">
+  <div class="wrap">
+    <div class="events" id="events" role="group" aria-label="イベントで絞る"></div>
+    <div class="filters">
+      <div class="kinds" id="kinds" role="group" aria-label="種類で絞る"></div>
+      <div class="right">
+        <label class="search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" placeholder="キーワードでさがす" aria-label="キーワードでさがす" autocomplete="off">
+        </label>
+        <label class="toggle"><input type="checkbox" id="showOld"> 前の版も表示<span id="oldCount"></span></label>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap" id="main" tabindex="-1">
+  <div id="status" class="status" role="status" aria-live="polite"></div>
+  <div id="list"></div>
+</main>
+
+<footer class="wrap foot">
+  <h2>このページについて</h2>
+  <div class="legend" id="legend"></div>
+  <ul>
+    <li>リンクを足すときは、右上の「＋ リンクを追加」から。できた文を <code>portal_links.js</code> に貼り付けて保存（Commit）すると、数分でこのページに出ます。</li>
+    <li>パスワードは、このページにも <code>portal_links.js</code> にも書きません（このページは公開されています）。パスワードはチームの中で別に伝えます。</li>
+    <li>カード右上のピンを押すと「ピン止め」の段にいつも出ます。ピンはこのブラウザだけに保存されます（ほかの人・ほかのブラウザには出ません）。全員に出したいものは、<code>portal_links.js</code> で <code>pinned: true</code> にします（チームのピン）。</li>
+    <li>検索エンジンには載せない設定にしています。</li>
+    <li id="repoLine"></li>
+  </ul>
+</footer>
+
+<dialog id="addDlg" aria-labelledby="addTitle">
+  <div class="dlg-h">
+    <h2 id="addTitle">リンクを追加する</h2>
+    <button type="button" class="btn sm ghost" id="dlgClose" aria-label="閉じる">✕ 閉じる</button>
+  </div>
+  <div class="dlg-b">
+    <p class="lead">入力すると、<code>portal_links.js</code> に貼り付ける文が下にできます。このフォームだけではページは変わりません。</p>
+    <form class="form" id="addForm" autocomplete="off" onsubmit="return false">
+      <label>イベント<select id="f_event"></select></label>
+      <label>種類<select id="f_kind"></select></label>
+      <label class="full"><span class="req">ページの名前</span><input type="text" id="f_title" placeholder="例：効果検証レポート（最終版）"></label>
+      <label class="full"><span class="req">URL</span><input type="url" id="f_url" placeholder="https://obayashi-smartcity.github.io/リポジトリ名/ファイル名.html"></label>
+      <label class="full">ひとことの説明<textarea id="f_desc" rows="2" placeholder="何が見られるページか。だれ向けか。"></textarea></label>
+      <label>作った人<input type="text" id="f_owner" placeholder="例：山本"></label>
+      <label>最後に更新した日<input type="date" id="f_updated"></label>
+      <label>見るのに必要なもの
+        <select id="f_access">
+          <option value="open">なし（だれでも開ける）</option>
+          <option value="password">パスワード（中身が暗号化されたページ）</option>
+          <option value="login">ログイン（参加者用）</option>
+          <option value="admin">管理者パスワード（記録を見る画面）</option>
+        </select>
+      </label>
+      <label>置き場所のリポジトリ（なくてもよい）<input type="text" id="f_repo" placeholder="obayashi-smartcity/リポジトリ名"></label>
+      <label class="chk full"><input type="checkbox" id="f_pin"> チームのピンにする（全員のページで「ピン止め」の段に出ます）</label>
+      <label class="chk full"><input type="checkbox" id="f_old"> 前の版にする（ふだんは隠れて、「前の版も表示」で出ます）</label>
+    </form>
+    <div class="warn" id="f_warn" role="alert"></div>
+    <div class="steps">
+      <b>ページに出すまで</b>
+      <ol>
+        <li>下の文を「コピー」</li>
+        <li>「GitHub で portal_links.js を開く」→ 鉛筆のマーク（Edit）を押す（すぐ編集画面が開くこともあります）</li>
+        <li>いちばん下の近くにある <code>// ↑ 新しいリンクは、この行のすぐ上に貼り付けます</code> の行のすぐ上に貼り付ける</li>
+        <li>「Commit changes」を押す → 数分でこのページに出ます</li>
+      </ol>
+    </div>
+    <textarea class="out" id="f_out" readonly aria-label="portal_links.js に貼り付ける文"></textarea>
+    <div class="dlg-acts">
+      <button type="button" class="btn primary" id="f_copy">コピー</button>
+      <a class="btn" id="f_gh" target="_blank" rel="noopener">GitHub で portal_links.js を開く ↗</a>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  // portal_links.js の書き間違いを、どこが悪いか分かる形で出すために記録しておく
+  window.__linksError = null;
+  window.addEventListener("error", function (e) {
+    if (e && e.filename && /portal_links\.js/.test(e.filename)) {
+      window.__linksError = { msg: e.message, line: e.lineno };
+    }
+  }, true);
+</script>
+<script src="portal_links.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var ACCESS = {
+    open:     { label: "だれでも",       tip: "パスワードなしで開けます" },
+    password: { label: "パスワード",     tip: "開くときにパスワードが要ります（チームの中で別に伝えます）" },
+    login:    { label: "ログイン",       tip: "参加者用の名前とパスワードでログインして使います" },
+    admin:    { label: "管理者パスワード", tip: "記録を見るには管理者パスワードが要ります" }
+  };
+  var ICON = {
+    password: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+    login:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>',
+    admin:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg>',
+    open:     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M8 11V8a4 4 0 0 1 7.5-2"/><rect x="5" y="11" width="14" height="10" rx="2"/></svg>'
+  };
+  var DATA_FILE = "portal_links.js";
+  var PIN_KEY = "shinagawa-portal:pins:v1";
+  var PIN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 3.5h6l-.9 6.2 3.4 3.3V15H6.5v-2l3.4-3.3z"/><path d="M12 15v5.5"/></svg>';
+  var PIN_SVG_ON = '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 3.5h6l-.9 6.2 3.4 3.3V15H6.5v-2l3.4-3.3z"/><path d="M12 15v5.5" fill="none"/></svg>';
+  var UNSET_EVENT = { id: "__unset", name: "イベント未設定", sub: "portal_links.js の event が、events の id と合っていません", color: "#8a8d93" };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var listEl = $("list"), statusEl = $("status");
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function safeUrl(u) {
+    u = String(u || "").trim();
+    return /^(https?:\/\/|\.{0,2}\/|[\w\-]+\.html?(?:[?#].*)?$)/i.test(u) && !/^javascript:/i.test(u) ? u : "#";
+  }
+  function fmtDate(d) {
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(String(d || ""));
+    return m ? m[1] + "/" + ("0" + m[2]).slice(-2) + "/" + ("0" + m[3]).slice(-2) : "";
+  }
+  function norm(s) {
+    // 全角英数を半角に・大文字小文字を区別しない
+    return String(s || "").replace(/[Ａ-Ｚａ-ｚ０-９]/g, function (c) {
+      return String.fromCharCode(c.charCodeAt(0) - 0xFEE0);
+    }).toLowerCase();
+  }
+  function hl(text, terms) {
+    var t = esc(text);
+    if (!terms.length) return t;
+    terms.forEach(function (w) {
+      var ew = esc(w).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      if (!ew) return;
+      t = t.replace(new RegExp("(" + ew + ")(?![^<]*>)", "gi"), "<mark>$1</mark>");
+    });
+    return t;
+  }
+
+  /* ---------- データの読み込み ---------- */
+  var P = window.PORTAL;
+  if (!P || !Array.isArray(P.links)) {
+    var e = window.__linksError;
+    listEl.innerHTML =
+      '<div class="alert"><b>リンクのデータ（portal_links.js）を読み込めませんでした。</b>' +
+      (e && e.line ? "portal_links.js の " + e.line + " 行目あたりに書き間違いがあるようです。" : "") +
+      "よくある原因：カンマ（,）の付け忘れ、\" や } の閉じ忘れ、全角の記号（，“ ”）。" +
+      "GitHub の portal_links.js の履歴（History）から、直前の変更を見くらべてください。" +
+      (e && e.msg ? '<br><small>エラー：' + esc(e.msg) + "</small>" : "") + "</div>";
+    $("addBtn").disabled = true;
+    return;
+  }
+
+  var events = (P.events || []).slice();
+  var kinds = (P.kinds && P.kinds.length ? P.kinds : ["効果検証レポート", "運営向けの分析画面", "参加者向けツール", "モックアップ・試作", "その他"]).slice();
+  var evById = {};
+  events.forEach(function (ev) { evById[ev.id] = ev; });
+
+  var links = P.links.filter(function (x) { return x && typeof x === "object" && x.title; }).map(function (x, i) {
+    var o = Object.assign({}, x);
+    o._i = i;
+    if (!evById[o.event]) o.event = UNSET_EVENT.id;
+    if (kinds.indexOf(o.kind) < 0) o.kind = kinds.indexOf("その他") >= 0 ? "その他" : kinds[kinds.length - 1];
+    if (!ACCESS[o.access]) o.access = "open";
+    o._old = o.status === "old";
+    o._hay = norm([o.title, o.desc, o.owner, o.kind, o.url, o.repo, (o.tags || []).join(" ")].join(" "));
+    return o;
+  });
+  if (links.some(function (x) { return x.event === UNSET_EVENT.id; })) {
+    events.push(UNSET_EVENT); evById[UNSET_EVENT.id] = UNSET_EVENT;
+  }
+
+  /* ---------- ピン止め（このブラウザに保存。キーは URL） ---------- */
+  var pins = loadPins(), storeOk = true;
+  function loadPins() {
+    try {
+      var v = JSON.parse(localStorage.getItem(PIN_KEY) || "[]");
+      return Array.isArray(v) ? v.filter(function (u) { return typeof u === "string"; }) : [];
+    } catch (err) { return []; }
+  }
+  function savePins() {
+    try { localStorage.setItem(PIN_KEY, JSON.stringify(pins)); storeOk = true; }
+    catch (err) { storeOk = false; }
+  }
+  function isTeamPin(x) { return x.pinned === true; }
+  function isMyPin(x) { return pins.indexOf(x.url) >= 0; }
+  function togglePin(url) {
+    var i = pins.indexOf(url), on = i < 0;
+    if (on) pins.push(url); else pins.splice(i, 1);
+    savePins(); render();
+    toast(!storeOk ? "このブラウザでは保存できないため、ページを閉じると元に戻ります"
+      : on ? "ピン止めしました（このブラウザに保存）" : "ピン止めを外しました");
+  }
+  window.addEventListener("storage", function (e) {
+    if (e.key === PIN_KEY) { pins = loadPins(); render(); }
+  });
+
+  if (P.title) { $("siteTitle").textContent = P.title; document.title = P.title + "｜みんまちDROP リンク集"; }
+  if (P.lead) $("siteLead").textContent = P.lead;
+
+  /* ---------- 状態（URL の # にも残す。共有すると同じ絞り込みで開く） ---------- */
+  var state = { ev: "all", kind: "all", q: "", old: false };
+  function readHash() {
+    var h = decodeURIComponent((location.hash || "").replace(/^#/, ""));
+    h.split("&").forEach(function (kv) {
+      var p = kv.split("="); if (p.length < 2) return;
+      if (p[0] === "event" && (p[1] === "all" || evById[p[1]])) state.ev = p[1];
+      if (p[0] === "kind" && (p[1] === "all" || kinds.indexOf(p[1]) >= 0)) state.kind = p[1];
+      if (p[0] === "old") state.old = p[1] === "1";
+    });
+  }
+  function writeHash() {
+    var parts = [];
+    if (state.ev !== "all") parts.push("event=" + state.ev);
+    if (state.kind !== "all") parts.push("kind=" + encodeURIComponent(state.kind));
+    if (state.old) parts.push("old=1");
+    var h = parts.length ? "#" + parts.join("&") : " ";
+    if (history.replaceState) history.replaceState(null, "", h === " " ? location.pathname + location.search : h);
+  }
+
+  /* ---------- 絞り込みの部品 ---------- */
+  function visibleBase(x) { return state.old || !x._old; }
+
+  function renderEventChips() {
+    var cnt = function (id) {
+      return links.filter(function (x) { return visibleBase(x) && (id === "all" || x.event === id); }).length;
+    };
+    var html = '<button type="button" class="ev-chip" data-ev="all" aria-pressed="' + (state.ev === "all") + '" style="--c:var(--ink)">' +
+      '<span class="dot"></span>すべて<span class="n">' + cnt("all") + "</span></button>";
+    events.forEach(function (ev) {
+      html += '<button type="button" class="ev-chip" data-ev="' + esc(ev.id) + '" aria-pressed="' + (state.ev === ev.id) + '" style="--c:' + esc(ev.color || "#555") + '">' +
+        '<span class="dot"></span>' + esc(ev.name) + '<span class="n">' + cnt(ev.id) + "</span></button>";
+    });
+    $("events").innerHTML = html;
+  }
+  function renderKindChips() {
+    var pool = links.filter(function (x) { return visibleBase(x) && (state.ev === "all" || x.event === state.ev); });
+    var html = '<button type="button" class="k-chip" data-kind="all" aria-pressed="' + (state.kind === "all") + '">すべての種類</button>';
+    kinds.forEach(function (k) {
+      var n = pool.filter(function (x) { return x.kind === k; }).length;
+      if (!n && state.kind !== k) return;
+      html += '<button type="button" class="k-chip" data-kind="' + esc(k) + '" aria-pressed="' + (state.kind === k) + '">' + esc(k) + '<span class="n">' + n + "</span></button>";
+    });
+    $("kinds").innerHTML = html;
+    var oldN = links.filter(function (x) { return x._old && (state.ev === "all" || x.event === state.ev); }).length;
+    $("oldCount").textContent = oldN ? "（" + oldN + "件）" : "";
+    $("showOld").checked = state.old;
+  }
+
+  /* ---------- カード ---------- */
+  function card(x, ev, terms, inPin) {
+    var a = ACCESS[x.access];
+    var url = safeUrl(x.url);
+    var badges = "";
+    if (inPin && state.ev === "all") badges += '<span class="ev-tag"><i></i>' + esc(ev.name) + "</span>";
+    badges += '<span class="badge b-' + x.access + '" title="' + esc(a.tip) + '">' + ICON[x.access] + esc(a.label) + "</span>";
+    if (x._old) badges += '<span class="badge b-old" title="新しい版があります">前の版</span>';
+    if (isTeamPin(x)) badges += '<span class="badge b-team" title="portal_links.js でピン止め（全員に表示）">チームのピン</span>';
+
+    var pinBtn;
+    if (isTeamPin(x)) {
+      pinBtn = '<span class="pin team" role="img" aria-label="チームのピン" title="チームのピン（portal_links.js の pinned: true。全員に表示）">' + PIN_SVG_ON + "</span>";
+    } else {
+      var on = isMyPin(x);
+      pinBtn = '<button type="button" class="pin" data-pin="' + esc(x.url) + '" aria-pressed="' + on + '" aria-label="ピン止め：' + esc(x.title) + '" title="' +
+        (on ? "ピン止めを外す" : "ピン止め（このブラウザに保存）") + '">' + (on ? PIN_SVG_ON : PIN_SVG) + "</button>";
+    }
+
+    var meta = [];
+    if (x.updated) meta.push("<span>" + esc(fmtDate(x.updated)) + " 更新</span>");
+    if (x.owner) meta.push("<span>" + hl(x.owner, terms) + "</span>");
+    if (x.repo) {
+      var repoName = String(x.repo).split("/").pop();
+      meta.push('<a href="https://github.com/' + esc(x.repo) + '" target="_blank" rel="noopener" title="GitHub のリポジトリを開く">' + esc(repoName) + "</a>");
+    }
+
+    var acts = '<a class="btn sm primary" href="' + esc(url) + '" target="_blank" rel="noopener">開く ↗</a>' +
+      '<button type="button" class="btn sm ghost" data-copy="' + esc(url) + '">URL をコピー</button>';
+    (x.extra || []).forEach(function (e) {
+      if (e && e.url) acts += '<a class="btn sm ghost" href="' + esc(safeUrl(e.url)) + '" target="_blank" rel="noopener">' + esc(e.label || "リンク") + " ↗</a>";
+    });
+
+    return '<article class="card' + (x._old ? " is-old" : "") + '" style="--c:' + esc(ev.color || "#555") + '">' +
+      pinBtn + '<div class="badges">' + badges + "</div>" +
+      '<h4><a href="' + esc(url) + '" target="_blank" rel="noopener">' + hl(x.title, terms) + "</a></h4>" +
+      (x.desc ? '<p class="desc">' + hl(x.desc, terms) + "</p>" : '<p class="desc"></p>') +
+      '<div class="meta">' + meta.join("") + "</div>" +
+      '<div class="acts">' + acts + "</div></article>";
+  }
+
+  /* ---------- 一覧 ---------- */
+  function render() {
+    renderEventChips();
+    renderKindChips();
+
+    var terms = norm(state.q).split(/[\s　]+/).filter(Boolean);
+    function hit(x) {
+      if (state.ev !== "all" && x.event !== state.ev) return false;
+      if (state.kind !== "all" && x.kind !== state.kind) return false;
+      return terms.every(function (t) { return x._hay.indexOf(t) >= 0; });
+    }
+    var shown = links.filter(function (x) { return visibleBase(x) && hit(x); });
+
+    // ピン止めの段：チームのピン（新しい順）→ 自分のピン（ピン止めした順）。前の版でもピンしたものは出す
+    var pinned = links.filter(function (x) { return (isTeamPin(x) || isMyPin(x)) && hit(x); });
+    pinned.sort(function (a, b) {
+      var ta = isTeamPin(a), tb = isTeamPin(b);
+      if (ta !== tb) return ta ? -1 : 1;
+      if (ta) return String(b.updated || "").localeCompare(String(a.updated || "")) || a._i - b._i;
+      return pins.indexOf(a.url) - pins.indexOf(b.url);
+    });
+    var anyPin = links.some(function (x) { return isTeamPin(x) || isMyPin(x); });
+    var pinHtml = "";
+    if (pinned.length) {
+      pinHtml = '<section class="pin-sec" aria-label="ピン止め"><div class="pin-head"><h2>' + PIN_SVG_ON + "ピン止め</h2>" +
+        '<span class="sub">自分のピンはこのブラウザだけに保存されます</span><span class="cnt">' + pinned.length + "件</span></div>" +
+        '<div class="grid">' + pinned.map(function (x) { return card(x, evById[x.event], terms, true); }).join("") + "</div></section>";
+    } else if (!anyPin && !terms.length && state.kind === "all") {
+      pinHtml = '<div class="pin-hint">' + PIN_SVG + "<span>よく使うページは、カード右上のピンを押すと、ここにいつも表示されます（このブラウザだけに保存）。</span></div>";
+    }
+
+    var evList = state.ev === "all" ? events : events.filter(function (ev) { return ev.id === state.ev; });
+    var html = "";
+    evList.forEach(function (ev) {
+      var mine = shown.filter(function (x) { return x.event === ev.id; });
+      var total = links.filter(function (x) { return x.event === ev.id && visibleBase(x); }).length;
+      if (!mine.length && state.ev === "all") return;
+      html += '<section class="ev-sec" style="--c:' + esc(ev.color || "#555") + '" aria-label="' + esc(ev.name) + '">' +
+        '<div class="ev-head"><h2>' + esc(ev.name) + "</h2>" +
+        (ev.sub ? '<span class="sub">' + esc(ev.sub) + "</span>" : "") +
+        '<span class="cnt">' + (mine.length === total ? total + "件" : mine.length + "件／" + total + "件") + "</span></div>";
+      if (!mine.length) {
+        html += '<div class="empty"><p>' + (total ? "条件に合うリンクはありません。" : "まだリンクがありません。右上の「＋ リンクを追加」から足せます。") + "</p></div>";
+      }
+      kinds.forEach(function (k) {
+        var items = mine.filter(function (x) { return x.kind === k; });
+        if (!items.length) return;
+        items.sort(function (a, b) {
+          if (a._old !== b._old) return a._old ? 1 : -1;
+          var d = String(b.updated || "").localeCompare(String(a.updated || ""));
+          return d || a._i - b._i;
+        });
+        html += '<div class="kind-block"><h3>' + esc(k) + ' <span class="n">' + items.length + '</span></h3><div class="grid">' +
+          items.map(function (x) { return card(x, ev, terms); }).join("") + "</div></div>";
+      });
+      html += "</section>";
+    });
+
+    if (!shown.length && state.ev === "all") {
+      html = '<div class="empty"><p>条件に合うリンクはありません。</p><button type="button" class="btn" id="resetBtn">絞り込みを戻す</button></div>';
+    }
+    listEl.innerHTML = pinHtml + html;
+
+    var filtered = state.kind !== "all" || terms.length;
+    statusEl.textContent = filtered ? shown.length + "件 見つかりました" : "";
+    writeHash();
+  }
+
+  /* ---------- 操作 ---------- */
+  $("events").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-ev]"); if (!b) return;
+    state.ev = b.getAttribute("data-ev");
+    if (state.kind !== "all") {
+      var pool = links.filter(function (x) { return visibleBase(x) && (state.ev === "all" || x.event === state.ev) && x.kind === state.kind; });
+      if (!pool.length) state.kind = "all";
+    }
+    render();
+  });
+  $("kinds").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-kind]"); if (!b) return;
+    var k = b.getAttribute("data-kind");
+    state.kind = state.kind === k && k !== "all" ? "all" : k;
+    render();
+  });
+  var qt;
+  $("q").addEventListener("input", function (e) {
+    clearTimeout(qt); var v = e.target.value;
+    qt = setTimeout(function () { state.q = v; render(); }, 120);
+  });
+  $("showOld").addEventListener("change", function (e) { state.old = e.target.checked; render(); });
+  listEl.addEventListener("click", function (e) {
+    var pb = e.target.closest("[data-pin]");
+    if (pb) {
+      var url = pb.getAttribute("data-pin");
+      togglePin(url);
+      // 押したボタンにフォーカスを戻す（段が組み変わるので、同じリンクのピンをさがす）
+      var all = listEl.querySelectorAll(".pin[data-pin]");
+      for (var i = all.length - 1; i >= 0; i--) { if (all[i].getAttribute("data-pin") === url) { all[i].focus(); break; } }
+      return;
+    }
+    var c = e.target.closest("[data-copy]");
+    if (c) { copyText(c.getAttribute("data-copy"), "URL をコピーしました"); return; }
+    if (e.target.id === "resetBtn") {
+      state = { ev: "all", kind: "all", q: "", old: false }; $("q").value = ""; render();
+    }
+  });
+  window.addEventListener("hashchange", function () { readHash(); render(); });
+
+  var toastT;
+  function toast(msg) {
+    var t = $("toast"); t.textContent = msg; t.classList.add("on");
+    clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove("on"); }, 1800);
+  }
+  function copyText(text, msg) {
+    var done = function () { toast(msg || "コピーしました"); };
+    var fallback = function () {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch (err) { toast("コピーできませんでした。手で選んでコピーしてください"); }
+      document.body.removeChild(ta);
+    };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+
+  /* ---------- GitHub の portal_links.js の場所 ---------- */
+  function repoInfo() {
+    var owner, repo, host = location.hostname;
+    if (/\.github\.io$/i.test(host)) {
+      owner = host.replace(/\.github\.io$/i, "");
+      var seg = location.pathname.split("/").filter(Boolean)[0];
+      repo = seg && !/\.html?$/i.test(seg) ? seg : owner + ".github.io";
+    } else if (P.repo && P.repo.indexOf("/") > 0) {
+      owner = P.repo.split("/")[0]; repo = P.repo.split("/")[1];
+    }
+    if (!owner) return null;
+    var br = P.branch || "main";
+    return {
+      repoUrl: "https://github.com/" + owner + "/" + repo,
+      editUrl: "https://github.com/" + owner + "/" + repo + "/edit/" + br + "/" + DATA_FILE,
+      fileUrl: "https://github.com/" + owner + "/" + repo + "/blob/" + br + "/" + DATA_FILE,
+      name: owner + "/" + repo
+    };
+  }
+  var RI = repoInfo();
+  if (RI) {
+    $("f_gh").href = RI.editUrl;
+    $("repoLine").innerHTML = 'リンクのデータ：<a href="' + esc(RI.fileUrl) + '" target="_blank" rel="noopener">' + esc(RI.name) + " / portal_links.js</a>（使い方はリポジトリの README の「品川ポータル」）";
+  } else {
+    $("f_gh").style.display = "none";
+    $("repoLine").textContent = "リンクのデータは、このページと同じフォルダの portal_links.js です。";
+  }
+
+  /* ---------- 凡例 ---------- */
+  $("legend").innerHTML = ["open", "password", "login", "admin"].map(function (k) {
+    return '<span><span class="badge b-' + k + '">' + ICON[k] + esc(ACCESS[k].label) + "</span>" + esc(ACCESS[k].tip) + "</span>";
+  }).join("");
+
+  /* ---------- 追加フォーム ---------- */
+  var dlg = $("addDlg");
+  function today() {
+    var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+  }
+  function fillSelects() {
+    $("f_event").innerHTML = events.filter(function (ev) { return ev.id !== UNSET_EVENT.id; }).map(function (ev) {
+      return '<option value="' + esc(ev.id) + '">' + esc(ev.name) + "</option>";
+    }).join("");
+    $("f_kind").innerHTML = kinds.map(function (k) { return '<option>' + esc(k) + "</option>"; }).join("");
+  }
+  function q(s) { return JSON.stringify(String(s)); }
+  function buildSnippet() {
+    var f = {
+      event: $("f_event").value, kind: $("f_kind").value, title: $("f_title").value.trim(), url: $("f_url").value.trim(),
+      desc: $("f_desc").value.trim().replace(/\s*\n\s*/g, " "), owner: $("f_owner").value.trim(), updated: $("f_updated").value,
+      access: $("f_access").value, repo: $("f_repo").value.trim().replace(/^https?:\/\/github\.com\//i, "").replace(/\/+$/, "")
+    };
+    var warn = [];
+    if (!f.title) warn.push("ページの名前を入れてください");
+    if (!f.url) warn.push("URL を入れてください");
+    else if (!/^https?:\/\//i.test(f.url)) warn.push("URL は https:// から始めてください");
+    if (f.url && /claude\.ai\//i.test(f.url)) warn.push("claude.ai のリンクは、共有された人しか開けません。チームで見るなら GitHub に置いた HTML の URL を使ってください");
+    $("f_warn").textContent = warn.join("／");
+
+    var L = ["    {",
+      "      event: " + q(f.event) + ",",
+      "      kind: " + q(f.kind) + ",",
+      "      title: " + q(f.title) + ",",
+      "      url: " + q(f.url) + ",",
+      "      desc: " + q(f.desc) + ",",
+      "      owner: " + q(f.owner) + ",",
+      "      updated: " + q(f.updated) + ",",
+      "      access: " + q(f.access) + ","];
+    if (f.repo) L.push("      repo: " + q(f.repo) + ",");
+    if ($("f_pin").checked) L.push("      pinned: true,");
+    if ($("f_old").checked) L.push('      status: "old",');
+    L.push("    },");
+    $("f_out").value = L.join("\n");
+  }
+  $("addBtn").addEventListener("click", function () {
+    fillSelects();
+    if (state.ev !== "all" && state.ev !== UNSET_EVENT.id) $("f_event").value = state.ev;
+    if (state.kind !== "all") $("f_kind").value = state.kind;
+    if (!$("f_updated").value) $("f_updated").value = today();
+    buildSnippet(); $("f_warn").textContent = "";
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+    $("f_title").focus();
+  });
+  $("dlgClose").addEventListener("click", function () { dlg.close ? dlg.close() : dlg.removeAttribute("open"); });
+  dlg.addEventListener("click", function (e) { if (e.target === dlg && dlg.close) dlg.close(); });
+  $("addForm").addEventListener("input", buildSnippet);
+  $("addForm").addEventListener("change", buildSnippet);
+  $("f_copy").addEventListener("click", function () {
+    buildSnippet();
+    if (!$("f_title").value.trim() || !$("f_url").value.trim()) { toast("ページの名前と URL を入れてください"); return; }
+    copyText($("f_out").value, "コピーしました。portal_links.js に貼り付けてください");
+  });
+
+  readHash();
+  $("q").value = state.q;
+  render();
+})();
+</script>
+</body>
+</html>
