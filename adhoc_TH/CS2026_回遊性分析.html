@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS2026_回遊性分析</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --ink:light-dark(#000000,#f4f4f4);
+  --sub:light-dark(#555555,#b4b4b4);
+  --bg:light-dark(#ffffff,#0c0c0c);
+  --panel:light-dark(#f2f2f2,#161616);
+  --rule:light-dark(#dddddd,#2c2c2c);
+  --box:light-dark(#ffffff,#141414);
+  --accent:light-dark(#9b2fd4,#c77bf5);
+  --accent2:#ba42f2;
+  --accent-wash:light-dark(#f5eafc,#25132f);
+  --muted:light-dark(#b4bbbf,#5b666c);
+}
+*{box-sizing:border-box;border-radius:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New",system-ui,"Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;font-weight:400;font-size:16px;line-height:1.85;word-break:auto-phrase;line-break:strict}
+h1,h2,h3,h4{font-weight:900;letter-spacing:-.015em;text-wrap:balance;margin:0}
+p{max-width:980px}
+b{font-weight:700}
+.wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+.big{font-family:"Outfit","Zen Kaku Gothic New",sans-serif;font-weight:800}
+.nowrap{white-space:nowrap}
+
+/* トップの帯：ライトは薄いグレー＋下端の黒い太線、ダークは黒 */
+.band{background:light-dark(#f2f2f2,#000000);border-bottom:4px solid var(--ink);padding:84px 0 52px}
+.band .label{font-size:14px;font-weight:700;display:flex;align-items:center;gap:10px}
+.band .label::before{content:"";width:12px;height:12px;background:var(--accent);display:inline-block}
+.band h1{font-size:46px;line-height:1.35;margin:22px 0 0;max-width:1000px}
+.band h1 .sub{display:block;font-size:24px;line-height:1.55;margin-top:14px;font-weight:700}
+.band .lede{font-size:17px;margin:28px 0 0}
+.band .lede b{background:linear-gradient(transparent 60%,var(--accent-wash) 60%)}
+.counts{display:flex;flex-wrap:wrap;border-top:2px solid var(--ink);margin-top:40px;width:fit-content;max-width:100%}
+.counts .c{padding:14px 28px 4px 0;margin-right:28px;border-right:1px solid var(--rule)}
+.counts .c:last-child{border-right:0;margin-right:0}
+.counts .l{font-size:13px;font-weight:700;color:var(--sub);white-space:nowrap}
+.counts .v{font-family:"Outfit",sans-serif;font-weight:800;font-size:26px;line-height:1.3}
+.counts .v small{font-family:"Zen Kaku Gothic New",sans-serif;font-size:13px;font-weight:700;margin-left:3px}
+.counts .v.acc{color:var(--accent)}
+.counts .d{font-size:12.5px;color:var(--sub);white-space:nowrap}
+.scope{font-size:13px;color:var(--sub);margin-top:18px}
+
+/* 太い区切り線 */
+hr.thick{height:12px;border:0;margin:0;background:var(--ink)}
+hr.thick.acc{background:var(--accent)}
+
+/* セクション */
+section{padding:96px 0}
+section.alt{background:var(--panel)}
+.chap{display:flex;align-items:center;gap:10px;font-family:"Outfit",sans-serif;font-weight:800;font-size:15px;color:var(--accent);letter-spacing:.04em}
+.chap::before{content:"";width:12px;height:12px;background:var(--accent)}
+section h2.sec{font-size:36px;line-height:1.4;margin-top:14px}
+section h2.sec::after{content:"";display:block;width:72px;height:6px;background:var(--ink);margin-top:22px}
+.sec-lede{font-size:16.5px;margin:26px 0 40px}
+.card{border-top:2px solid var(--ink);padding:20px 0 0;margin-top:44px}
+.grid2>.card{margin-top:0}
+.card h3{font-size:20px;line-height:1.5;margin-bottom:6px}
+.cap{font-size:13px;color:var(--sub);margin:0 0 18px}
+.note{font-size:13px;color:var(--sub)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:44px}
+
+/* 確認できること・仮説 */
+.blk{display:grid;grid-template-columns:9em 1fr;gap:20px;padding:20px 24px;margin-top:36px;background:var(--panel);border-left:6px solid var(--ink)}
+section.alt .blk{background:var(--box)}
+.blk.hyp{border-left-color:var(--accent)}
+.blk .tag{align-self:start;justify-self:start;background:var(--ink);color:var(--bg);font-size:13px;font-weight:700;padding:3px 12px;white-space:nowrap}
+.blk.hyp .tag{background:var(--accent);color:#fff}
+.blk p{margin:0}
+.blk+.blk{margin-top:12px}
+
+/* 強調ブロック（まとめると・企画への示唆） */
+.em{background:var(--box);border:2px solid var(--ink);border-top:8px solid var(--accent);padding:40px 44px 36px}
+.em>h2{font-size:32px;display:flex;align-items:center;gap:14px}
+.em>h2::before{content:"";width:16px;height:16px;background:var(--accent);flex:none}
+.em .lead{font-size:16.5px;margin:16px 0 0}
+.sum{display:grid;grid-template-columns:repeat(4,1fr);margin-top:30px;border-top:2px solid var(--ink)}
+.sum .s{padding:18px 22px 4px 0;margin-right:22px;border-right:1px solid var(--rule)}
+.sum .s:last-child{border-right:0;margin-right:0}
+.sum .big{font-size:34px;line-height:1.25}
+.sum .big small{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:14px;margin-left:2px}
+.sum .big.acc{color:var(--accent)}
+.sum h4{font-size:16px;margin:8px 0 6px;line-height:1.55}
+.sum p{font-size:13.5px;color:var(--sub);margin:0}
+.ideas{margin-top:30px}
+.idea{display:grid;grid-template-columns:19em 1fr;gap:32px;border-left:6px solid var(--accent);padding:22px 0 22px 24px;border-top:1px solid var(--rule)}
+.idea:first-child{border-top:0}
+.idea .nm .k{font-family:"Outfit",sans-serif;font-weight:800;font-size:14px;color:var(--accent);display:block;letter-spacing:.04em}
+.idea .nm h3{font-size:21px;line-height:1.5;margin-top:4px}
+.idea .nm .t{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:700;border:1.5px solid var(--ink);padding:1px 10px}
+.idea p{margin:0 0 10px}
+.idea .ev{font-size:13.5px;color:var(--sub);border-top:1px solid var(--rule);padding-top:10px}
+.idea .ev b{color:var(--ink)}
+
+/* 表 */
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:10px 10px;border-bottom:1px solid var(--rule);text-align:right;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left;white-space:nowrap}
+th{font-weight:700;color:var(--sub);font-size:13px;border-bottom:2px solid var(--ink);white-space:nowrap}
+tr.hl td{background:var(--accent-wash)}
+tr.ref td{color:var(--sub)}
+table.txt td{text-align:left;vertical-align:top}
+
+/* グラフ */
+.hbar .row{display:grid;grid-template-columns:var(--lw,13em) 1fr 7em;align-items:center;gap:12px;height:38px}
+.hbar .lab{font-size:14px;text-align:right;white-space:nowrap}
+.hbar .track{position:relative;height:100%;border-left:2px solid var(--ink)}
+.hbar .gl{position:absolute;top:0;bottom:0;width:1px;background:var(--rule)}
+.hbar .ref{position:absolute;top:2px;bottom:2px;width:0;border-left:2px dashed var(--ink)}
+.hbar .bar{position:absolute;left:0;top:50%;transform:translateY(-50%);height:18px;background:var(--muted)}
+.hbar .bar.focus{background:var(--accent)}
+.hbar .val{font-size:13px;white-space:nowrap}
+.hbar .val b{font-family:"Outfit",sans-serif;font-weight:800;font-size:16px}
+.hbar .val small{color:var(--sub)}
+.cols{display:flex;align-items:flex-end;gap:10px;height:210px;border-bottom:2px solid var(--ink);padding:0 4px}
+.cols .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;cursor:default}
+.cols .c .b{width:100%;max-width:24px;background:var(--muted)}
+.cols .c .b.focus{background:var(--accent)}
+.cols .c .t{font-family:"Outfit",sans-serif;font-weight:800;font-size:14px;margin-bottom:4px}
+.xl{display:flex;gap:10px;padding:6px 4px 0}
+.xl span{flex:1;text-align:center;font-size:13px;color:var(--sub);font-family:"Outfit",sans-serif}
+.heat td{text-align:center;min-width:56px;font-family:"Outfit",sans-serif;font-weight:600}
+.heat td.z{text-align:left;font-family:inherit;font-weight:700;white-space:nowrap}
+.heat td.cell{border:2px solid var(--bg)}
+section.alt .heat td.cell{border-color:var(--panel)}
+.heat th{text-align:center}
+.types{display:grid;grid-template-columns:14em 1fr 1fr;gap:10px;font-size:14px}
+.types .h{color:var(--sub);font-size:13px;font-weight:700;align-self:end}
+.types .rh{font-size:14px;font-weight:700;align-self:center}
+.types .box{padding:16px 18px;background:var(--panel);min-height:92px}
+.types .box .big{font-size:32px}
+.types .box .big small{font-family:"Zen Kaku Gothic New",sans-serif;font-size:14px;font-weight:700;margin-left:2px}
+.types .box.focus{background:var(--accent-wash);outline:3px solid var(--accent);outline-offset:-3px}
+.types .box.focus .big{color:var(--accent)}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:8px 12px;opacity:0;transition:opacity .08s;max-width:320px;z-index:9;line-height:1.55}
+
+/* 切り替え・開閉のボタン */
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}
+button.tg,button.sw{font:inherit;font-weight:700;font-size:13.5px;background:var(--ink);color:var(--bg);border:0;padding:9px 18px;cursor:pointer;white-space:nowrap}
+button.sw{background:transparent;color:var(--ink);border:1.6px solid var(--ink);padding:7.4px 16.4px}
+button.sw[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+button.tg:hover,button.sw:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.fold-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.fold-body{display:none;margin-top:20px}
+.fold-body.open{display:block}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--sub);margin-top:10px;align-items:center}
+.legend .k{display:inline-flex;align-items:center;gap:8px}
+.legend i{display:inline-block;width:34px;height:0;border-top:6px solid var(--accent)}
+.legend i.g{border-top-color:var(--muted)}
+.legend i.d{border-top:2px dashed var(--muted)}
+ul.facts{margin:6px 0 0;padding-left:1.2em}
+ul.facts li{margin:6px 0;max-width:980px}
+footer{padding:28px 0 64px;font-size:13px;color:var(--sub)}
+@media (max-width:860px){.wrap{padding:0 20px}.band h1{font-size:30px}section h2.sec{font-size:27px}.grid2,.sum{grid-template-columns:1fr}.sum .s{border-right:0;border-bottom:1px solid var(--rule);margin-right:0}.idea{grid-template-columns:1fr;gap:10px}.blk{grid-template-columns:1fr;gap:8px}.hbar .row{grid-template-columns:9em 1fr 6em}.types{grid-template-columns:7em 1fr 1fr}}
+@media print{section.alt{background:none}.card,.em,.idea{break-inside:avoid}.fold-body{display:block}button.tg{display:none}}
+</style>
+<style>
+.idea-box{margin-top:44px;background:var(--box);border:2px solid var(--ink);border-top:8px solid var(--accent);padding:26px 30px;display:grid;grid-template-columns:15em 1fr;gap:28px;align-items:start}
+section.alt .idea-box{background:var(--box)}
+.idea-box .k{font-family:"Outfit",sans-serif;font-weight:800;font-size:14px;color:var(--accent);letter-spacing:.04em;display:block}
+.idea-box h3{font-size:23px;line-height:1.45;margin-top:4px}
+.idea-box p{margin:0}
+.idea-box .ev{font-size:13.5px;color:var(--sub);margin-top:10px}
+.plan{display:grid;grid-template-columns:repeat(3,1fr);margin-top:30px;border-top:2px solid var(--ink)}
+.plan .s{padding:18px 24px 4px 0;margin-right:24px;border-right:1px solid var(--rule)}
+.plan .s:last-child{border-right:0;margin-right:0}
+.plan .k{font-family:"Outfit",sans-serif;font-weight:800;font-size:14px;color:var(--accent);letter-spacing:.04em}
+.plan h4{font-size:19px;line-height:1.5;margin:6px 0 10px}
+.plan .big{font-size:34px;line-height:1.2}
+.plan .big small{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:14px;margin-left:2px}
+.plan p{font-size:13.5px;color:var(--sub);margin:2px 0 0}
+.facts4{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink);margin-top:44px}
+.facts4 .s{padding:18px 22px 4px 0;margin-right:22px;border-right:1px solid var(--rule)}
+.facts4 .s:last-child{border-right:0;margin-right:0}
+.facts4 .big{font-size:40px;line-height:1.2}
+.facts4 .big small{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:15px;margin-left:2px}
+.facts4 .big.acc{color:var(--accent)}
+.facts4 p{font-size:14px;margin:6px 0 0}
+@media (max-width:860px){.idea-box,.plan,.facts4{grid-template-columns:1fr}.plan .s,.facts4 .s{border-right:0;margin-right:0;border-bottom:1px solid var(--rule)}}
+.mx-ctl{display:flex;flex-wrap:wrap;gap:6px 36px;margin-bottom:8px}
+.mx-l{font-size:13px;font-weight:700;color:var(--sub);align-self:center;margin-right:4px}
+table.mx{border-collapse:separate;border-spacing:4px;width:100%;margin-top:6px}
+table.mx th{border:0;text-align:center;font-size:14px;color:var(--ink);padding:6px 4px;white-space:nowrap}
+table.mx th.rh{text-align:left;font-size:14.5px}
+table.mx th.rh small{display:block;font-size:12px;color:var(--sub);font-weight:400}
+table.mx th small{display:block;font-size:12px;color:var(--sub);font-weight:400}
+table.mx td{border:0;text-align:center;font-family:"Outfit",sans-serif;font-weight:800;font-size:20px;padding:18px 6px;min-width:90px}
+table.mx tr.ref th.rh,table.mx tr.ref td{opacity:.55}
+table.mx tr.all td{font-size:16px}
+table.mx tr.all th.rh{border-top:2px solid var(--ink)}
+.legend i.sq{width:16px;height:16px;border:0}
+</style>
+</head>
+<body>
+<div id="tip"></div>
+
+<header class="band">
+  <div class="wrap">
+    <div class="label">回遊性の分析｜スタンプラリー参加者 74 人の記録から</div>
+    <h1>南館1F に人が回らないのは、ポイント設計が一因
+      <span class="sub">次回は「ゴールの条件」「2F の押し方」「土曜昼の南館1F」を変える</span></h1>
+    <div class="counts">
+      <div class="c"><div class="l">南館1F に寄った人</div><div class="v acc"><span data-k="reach.南館1F.pct"></span><small>%</small></div><div class="d">北館1F は <span data-k="extra.n1pct"></span>%</div></div>
+      <div class="c"><div class="l">50pt ちょうどで終えた人</div><div class="v acc"><span data-k="points.stopped_at_50"></span><small>/ <span data-k="points.reached"></span> 人</small></div><div class="d">50pt に届いた人のうち</div></div>
+      <div class="c"><div class="l">2F の 3 台を回る時間</div><div class="v"><span data-k="twoF.median_min"></span><small>分</small></div><div class="d">中央値</div></div>
+      <div class="c"><div class="l">南館1F で回ったブース数</div><div class="v"><span data-k="extra.fri_bpv"></span>→<span data-k="extra.sat_bpv"></span></div><div class="d">金曜 → 土曜</div></div>
+    </div>
+    <div class="scope">スタンプラリー参加者 74 人・334 個（運営と開催時間外を除く）。来場者全体の回遊ではありません。</div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="em">
+      <h2>次回の施策（仮説）</h2>
+      <div class="plan">
+        <div class="s"><span class="k">案 1</span><h4>ゴールを「エリアをそろえる」に変える</h4><div class="big"><span data-k="points.reached_no_S1"></span><small>/ <span data-k="points.reached"></span> 人</small></div><p>が南館1F に寄らずに 50pt に届いた</p></div>
+        <div class="s"><span class="k">案 2</span><h4>2F のスタンプは「体験のあと」に押す</h4><div class="big"><span data-k="twoF.fri_ws_stamps"></span><small>個</small></div><p>ワークショップのない金曜に WS の台で押された数</p></div>
+        <div class="s"><span class="k">案 3</span><h4>土曜の昼に南館1F の「目的」をつくる</h4><div class="big"><span data-k="extra.fri_bpv"></span>→<span data-k="extra.sat_bpv"></span><small>ブース</small></div><p>南館1F に寄った人が回った数（金曜 → 土曜）</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="thick">
+
+<!-- 1 -->
+<section class="alt">
+  <div class="wrap">
+    <div class="chap">01</div>
+    <h2 class="sec">50pt に届くと押すのをやめる。だから南館1F まで行かない</h2>
+    <p class="sec-lede">2F の 3 台（各 15pt）と 1F の 1 か所で、4 個 55pt に届きます。南館1F に寄ったのは 38% で、来た人は COMMONS と同じくらい回っていました（1 人 2.2 ブースと 2.4 ブース）。</p>
+    <div class="card">
+      <h3>エリア別の到達率</h3>
+      <p class="cap">74 人のうち、そのエリアで 1 個以上押した人。紫 ＝ 届いていないエリア</p>
+      <div id="floor"></div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h3>1 人が押したスタンプの数</h3>
+        <p class="cap">紫 ＝ 50pt に届く最少の数（4 個・5 個）</p>
+        <div id="c-ndist"></div>
+      </div>
+      <div class="card">
+        <h3>南館1F に寄った人の割合</h3>
+        <p class="cap">紫 ＝ 寄る割合が低いグループ</p>
+        <div id="c-s1group"></div>
+      </div>
+    </div>
+    <div class="idea-box">
+      <div><span class="k">案 1</span><h3>ゴールを「エリアをそろえる」に変える</h3></div>
+      <div><p>達成の条件を「北館1F・南館1F・2F で 1 つずつ」にし、南館1F を通らないとゴールできないようにする。点数を残すなら、南館1F と TERRACE を 15pt にする。</p>
+      <p class="ev">次回の確かめ方：南館1F の到達率（今回 38%）、50pt 到達後に押した数</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section>
+  <div class="wrap">
+    <div class="chap">02</div>
+    <h2 class="sec">2F の台は体験しなくても押せた。3 台を 5.6 分で回っている</h2>
+    <p class="sec-lede">2F の台はフロアの代表点で、通りがかりでも押せました。2F の到達率 69% は「体験した人」ではありません。</p>
+    <div class="facts4">
+      <div class="s"><div class="big acc"><span data-k="twoF.fri_ws_stamps"></span><small>個</small></div><p>ワークショップのない金曜に、WS の台で押された数（<span data-k="twoF.fri_ws_people"></span> 人）</p></div>
+      <div class="s"><div class="big"><span data-k="twoF.fri_stage_before17"></span><small>/ <span data-k="twoF.fri_stage"></span> 個</small></div><p>金曜のステージの台で、開始（17:00）前に押された数</p></div>
+      <div class="s"><div class="big"><span data-k="twoF.consecutive3"></span><small>/ <span data-k="twoF.all3"></span> 人</small></div><p>2F の 3 台を続けて押した人</p></div>
+      <div class="s"><div class="big acc"><span data-k="twoF.median_min"></span><small>分</small></div><p>3 台を押しおえるまでの時間（中央値）</p></div>
+    </div>
+    <div class="idea-box">
+      <div><span class="k">案 2</span><h3>2F のスタンプは「体験のあと」に押す</h3></div>
+      <div><p>ワークショップの参加者に渡すカードの QR、演目の終わりに映す QR など、体験した人だけが押せるようにする。15pt は体験に付ける。</p>
+      <p class="ev">次回の確かめ方：2F の 1 個目から次の 1F のスタンプまでの時間、2F の投稿の数</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="alt">
+  <div class="wrap">
+    <div class="chap">03</div>
+    <h2 class="sec">土曜は 2F に時間を取られ、南館1F は寄っても 1.8 ブースで終わる</h2>
+    <p class="sec-lede">南館1F に寄った人の割合は金曜も土曜も同じくらい（38% と 36%）。変わったのは、寄った人が回った数です。</p>
+    <div class="grid2">
+      <div class="card">
+        <h3>金曜と土曜のくらべ</h3>
+        <table id="t-day"><thead><tr><th></th><th>金曜（夕方〜夜）</th><th>土曜（昼）</th></tr></thead><tbody></tbody></table>
+      </div>
+      <div class="card">
+        <h3>時間帯 × エリアのスタンプの数</h3>
+        <p class="cap">色の濃さ ＝ 個数。紫の枠 ＝ 南館1F</p>
+        <div id="t-hour"></div>
+      </div>
+    </div>
+    <div class="idea-box">
+      <div><span class="k">案 3</span><h3>土曜の昼に南館1F の「目的」をつくる</h3></div>
+      <div><p>ワークショップの休憩（14 時台）や昼食の時間に、南館1F で短い企画や時間限定の食物販を行い、2F の合間に降りる理由をつくる。</p>
+      <p class="ev">次回の確かめ方：土曜の南館1F で 1 人が回ったブース数（今回 1.8）</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4: 満足度 -->
+<section>
+  <div class="wrap">
+    <div class="chap">04</div>
+    <h2 class="sec">満足度が高い人は 2F とヨコク研究所を回り、DROP 受付を通った人は低め</h2>
+    <p class="sec-lede">事後アンケートの体験満足度で、回答者 <span data-k2="N"></span> 人を「とても高まった」<span data-k2="nH"></span> 人と「やや高まった・どちらでもない」<span data-k2="nL"></span> 人に分けました（それより低い回答はなし）。点 ＝ スポット、線 ＝ 同じ人が押したスポットの組、線の太さ ＝ 満足度です。</p>
+    <div class="card">
+      <h3>スポットの組み合わせと満足度</h3>
+      <p class="cap">線の太さ ＝ その組を押した人のうち「とても高まった」の割合（5 人以上の組）。点の大きさ ＝ 押した回答者の数。ボタンで、満足度の高い人・低めの人それぞれの組み合わせに切り替え</p>
+      <div class="seg" role="group" aria-label="線の太さの切り替え">
+        <button class="sw" type="button" data-v="sat" aria-pressed="true">満足度で見る</button>
+        <button class="sw" type="button" data-v="H" aria-pressed="false">「とても高まった」<span data-k2="nH"></span> 人</button>
+        <button class="sw" type="button" data-v="L" aria-pressed="false">「やや高まった・どちらでもない」<span data-k2="nL"></span> 人</button>
+      </div>
+      <div id="satnet"></div>
+      <div class="legend" id="satlegend"></div>
+    </div>
+    <div class="card">
+      <h3>「とても高まった」の割合</h3>
+      <p class="cap">点線 ＝ 回答者全体（<span data-k2="allpct"></span>%）。★ ＝ 差が確か（フィッシャーの正確確率検定で p &lt; 0.05）</p>
+      <div id="c-satgroup"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5: マトリクス -->
+<section class="alt">
+  <div class="wrap">
+    <div class="chap">05</div>
+    <h2 class="sec">品川で働く人は北館 COMMONS に集まり、南館1F・TERRACE には少ない</h2>
+    <p class="sec-lede">来場者の区分ごとに、1F のブースのスタンプが「出展数の割に」どこへ多く行ったかを見ました（1.0 ＝ 出展数どおり）。品川で働く人は COMMONS が 1.78 倍、南館1F（PARKSIDE）は 0.67 倍です。</p>
+    <div class="card">
+      <h3>来場者 × 出展者のマトリクス（出展数の割に何倍押されたか）</h3>
+      <p class="cap">セル ＝ その区分のスタンプのうち列の占める割合 ÷ 1F の 63 ブースのうち列の占める割合。2F の台と DROP 受付は除く。灰色の文字 ＝ 10 人未満の区分（参考）</p>
+      <div class="mx-ctl">
+        <div class="seg" role="group" aria-label="縦軸の切り替え"><span class="mx-l">縦：来場者</span>
+          <button class="sw mr" type="button" data-r="2" aria-pressed="true">2 区分</button>
+          <button class="sw mr" type="button" data-r="4" aria-pressed="false">4 区分</button></div>
+        <div class="seg" role="group" aria-label="横軸の切り替え"><span class="mx-l">横：出展者</span>
+          <button class="sw mc" type="button" data-c="area" aria-pressed="true">エリア</button>
+          <button class="sw mc" type="button" data-c="type" aria-pressed="false">出展者の種類</button>
+          <button class="sw mc" type="button" data-c="format" aria-pressed="false">体験の形式</button></div>
+      </div>
+      <div id="mx"></div>
+      <div class="legend"><span class="k"><i class="sq" style="background:var(--accent)"></i>1.3 倍以上</span><span class="k"><i class="sq" style="background:var(--accent-wash)"></i>1.1〜1.3 倍</span><span class="k"><i class="sq" style="background:var(--panel);outline:1px solid var(--rule)"></i>0.7〜1.1 倍</span><span class="k"><i class="sq" style="background:var(--muted)"></i>0.7 倍以下</span><span>検定はしていない（人数が少ないため傾向として読む）</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- データ -->
+<section>
+  <div class="wrap">
+    <div class="fold-head">
+      <div><div class="chap">06</div>
+      <h2 class="sec">データと集計の決め</h2></div>
+      <button class="tg" type="button" aria-expanded="false" aria-controls="fold9">表示する ＋</button>
+    </div>
+    <div class="fold-body" id="fold9">
+      <ul class="facts">
+        <li>元データ：3_Data_preparation / culture-snack-2026 の mart_action_stamp と、derived の cs2026_stamp_spot_tags。集計は「CULTURE_SNACK_DROP_分析ルール.md」（2026-12-02）に従う</li>
+        <li>運営 4 アカウントの 16 個と、開催時間外（11/20 20:00〜11/21 11:00）の 39 個を除いた 334 個・74 人</li>
+        <li>エリア：北館1F ＝ COMMONS・TERRACE（DROP 受付 308 を含む）、南館1F ＝ PARKSIDE（500 番台）、2F の台はステージ（北館）とワークショップ①②（南館）</li>
+        <li>50pt：1F のブース 10pt、2F の台 15pt の合計。景品の条件は運営の設定を確認のこと</li>
+        <li>満足度：事後アンケート（特典応募時）No4「CULTURE SNACK 自体の体験満足度」。スタンプを押した回答者 49 人。組み合わせは 3 人以上の組を線にし、割合は 5 人以上の組だけ出す（分析ルール 2.4）。305・306 は 1 つとして数える</li>
+        <li>マトリクス：来場者の区分は登録時アンケートの勤務先・住まいで判定（分析ルール 3 章）。別のイベントで登録した人は「不明」。出展者の種類・体験の形式は AI 分類の案（運営の確認前）。倍率は分析ルール 5.3 の「出展数の割に」</li>
+        <li>数値はスタンプラリー参加者の行動で、来場者全体の回遊ではない。どれも相関で、施策は次回に確かめる仮説</li>
+        <li>集計スクリプト：cs2026_kaiyu_aggregate.py</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<hr class="thick">
+<footer><div class="wrap">作成：2026-12-02｜202611_品川分析PJ｜回遊性分析（社内確認用）</div></footer>
+
+<script>
+const D = {"base": {"stamps": 334, "people": 74, "per_person": 4.5, "fri": 124, "sat": 210}, "reach": [{"zone": "北館1F", "label": "北館1F（COMMONS・TERRACE）", "people": 43, "pct": 58.1}, {"zone": "DROP", "label": "DROPブース（308・受付）", "people": 41, "pct": 55.4}, {"zone": "北館2F", "label": "北館2F ステージ", "people": 43, "pct": 58.1}, {"zone": "南館2F", "label": "南館2F ワークショップ", "people": 46, "pct": 62.2}, {"zone": "南館1F", "label": "南館1F PARKSIDE", "people": 28, "pct": 37.8}], "reach_extra": {"north1F_incl_drop": 61, "any2F": 51, "all3_2F": 34}, "area_1F": [{"area": "北館1F TERRACE", "booths": 12, "stamps": 11, "people": 10, "pct": 13.5, "per_booth": 0.9, "booths_per_visitor": 1.1}, {"area": "北館1F COMMONS", "booths": 27, "stamps": 97, "people": 40, "pct": 54.1, "per_booth": 3.6, "booths_per_visitor": 2.4}, {"area": "南館1F PARKSIDE", "booths": 25, "stamps": 62, "people": 28, "pct": 37.8, "per_booth": 2.5, "booths_per_visitor": 2.2}], "spot_people": {"booth1F_mean": 2.7, "booth1F_max": 15, "booth1F_zero": 16, "booth1F_n": 64, "spot2F": {"ステージパフォーマンス": 43, "ワークショップ①": 46, "ワークショップ②": 34}}, "points": {"reached": 57, "not_reached": 17, "k50": {"4": 31, "5": 26}, "after": {"0": 30, "1": 19, "2": 3, "3": 3, "4": 1, "7": 1}, "stopped_at_50": 30, "shortcut": 28, "reached_no_S1": 34, "n_dist": {"1": 6, "2": 5, "3": 5, "4": 21, "5": 19, "6": 11, "7": 3, "8": 2, "9": 1, "12": 1}}, "s1_by_group": [{"group": "2F の3台を全部押した", "n": 34, "S1": 9, "pct": 26.5}, {"group": "2F の3台を全部は押していない", "n": 40, "S1": 19, "pct": 47.5}, {"group": "50pt で終えた", "n": 30, "S1": 7, "pct": 23.3}, {"group": "50pt のあとも押した", "n": 27, "S1": 16, "pct": 59.3}, {"group": "50pt に届かなかった", "n": 17, "S1": 5, "pct": 29.4}], "s1_timing": {"before50": 55, "after50": 7}, "types": {"2F 3台×南館1F なし": 23, "50pt 未達": 17, "2F 3台未満×南館1F あり": 14, "2F 3台未満×南館1F なし": 11, "2F 3台×南館1F あり": 9}, "twoF": {"fri_ws_stamps": 23, "fri_ws_people": 14, "fri_stage_before17": 4, "fri_stage": 12, "sat_ws_14h": 9, "all3": 34, "consecutive3": 30, "median_min": 5.6, "within10": 22, "q1": 2.8, "q3": 12.6}, "moves": {"total": 258, "zones": ["北館1F", "DROP", "北館2F", "南館2F", "南館1F"], "labels": ["北館1F（COMMONS・TERRACE）", "DROPブース（308・受付）", "北館2F ステージ", "南館2F ワークショップ", "南館1F PARKSIDE"], "matrix": [[58, 3, 4, 8, 11], [16, 0, 7, 7, 2], [7, 2, 0, 24, 1], [6, 3, 21, 23, 4], [7, 1, 4, 6, 33]], "median_gap": [[1.0, 1.4, 8.8, 14.5, 9.5], [0.8, null, 2.9, 16.7, 42.7], [10.3, 6.5, null, 2.6, 2.9], [7.3, 8.9, 2.8, 1.8, 4.5], [7.0, 4.6, 18.5, 3.6, 1.1]]}, "first_zone": {"DROP": 32, "南館2F": 12, "北館1F": 12, "南館1F": 11, "北館2F": 7}, "into_S1": {"北館1F": 11, "南館2F": 4, "DROP": 2, "北館2F": 1}, "out_S2": {"南館2F": 23, "北館2F": 21, "北館1F": 6, "南館1F": 4, "DROP": 3}, "ws_stamps": 80, "days": [{"day": "金", "people": 32, "stamps": 124, "reach": {"北館1F": 50.0, "DROP": 53.1, "北館2F": 37.5, "南館2F": 43.8, "南館1F": 37.5}, "share": {"北館1F": 31.5, "DROP": 13.7, "北館2F": 9.7, "南館2F": 18.5, "南館1F": 26.6}, "s1_people": 12, "s1_stamps": 33}, {"day": "土", "people": 44, "stamps": 210, "reach": {"北館1F": 61.4, "DROP": 54.5, "北館2F": 70.5, "南館2F": 72.7, "南館1F": 36.4}, "share": {"北館1F": 32.9, "DROP": 11.4, "北館2F": 14.8, "南館2F": 27.1, "南館1F": 13.8}, "s1_people": 16, "s1_stamps": 29}], "hourly": {"slots": ["金 16時", "金 17時", "金 18時", "金 19時", "土 11時", "土 12時", "土 13時", "土 14時", "土 15時", "土 16時", "土 17時"], "zones": ["北館1F", "DROP", "北館2F", "南館2F", "南館1F"], "labels": ["北館1F（COMMONS・TERRACE）", "DROPブース（308・受付）", "北館2F ステージ", "南館2F ワークショップ", "南館1F PARKSIDE"], "matrix": [[8, 8, 4, 8, 14], [26, 7, 5, 8, 13], [0, 0, 0, 0, 0], [5, 2, 3, 7, 6], [5, 7, 7, 14, 3], [28, 7, 10, 13, 10], [12, 2, 9, 15, 4], [11, 6, 2, 9, 7], [12, 1, 3, 6, 5], [1, 1, 0, 0, 0], [0, 0, 0, 0, 0]]}, "posts": {"total": 80, "by_zone": [{"zone": "北館1F", "posts": 25, "stamps": 108}, {"zone": "屋外（PARK）", "posts": 17, "stamps": null}, {"zone": "南館1F", "posts": 6, "stamps": 62}, {"zone": "北館2F", "posts": 3, "stamps": 43}, {"zone": "南館2F", "posts": 6, "stamps": 80}, {"zone": "ブースを特定しない投稿", "posts": 23, "stamps": null}]}, "park": {"park_booths": 24, "posters": 13, "posters_S1": 2, "others": 61, "others_S1": 26}, "segments": [{"seg": "コクヨ社員", "n": 9, "S1": 4, "any2F": 8}, {"seg": "品川ワーカー", "n": 5, "S1": 2, "any2F": 5}, {"seg": "住民", "n": 7, "S1": 1, "any2F": 6}, {"seg": "来訪者", "n": 39, "S1": 16, "any2F": 26}, {"seg": "不明", "n": 14, "S1": 5, "any2F": 6}], "companion": [{"c": "家族と一緒に", "n": 17, "S1": 9}, {"c": "一人で", "n": 14, "S1": 6}, {"c": "友人・恋人と一緒に", "n": 10, "S1": 2}, {"c": "同僚と一緒に", "n": 7, "S1": 0}]};
+const D2 = {"N": 49, "nH": 34, "nL": 15, "answers": {"とても高まった": 34, "やや高まった": 14, "どちらでもない": 1}, "nodes": [{"id": "302", "label": "302 株式会社STABLES from ニュウマン高輪MIMURE／sakejump takanawa", "area": "③COMMONS", "n": 3, "h": 1}, {"id": "303", "label": "303 日本新聞インキ株式会社／よしなに商店", "area": "③COMMONS", "n": 3, "h": 2}, {"id": "304", "label": "304 コクヨ株式会社／ヨコク研究所", "area": "③COMMONS", "n": 12, "h": 8}, {"id": "305", "label": "305・306 京浜急行電鉄株式会社／みうらストアby「これも京急！？」", "area": "③COMMONS", "n": 11, "h": 5}, {"id": "308", "label": "308 DROP 受付", "area": "③COMMONS", "n": 32, "h": 18}, {"id": "401", "label": "401 PARERGO®｜パレルゴ", "area": "③COMMONS", "n": 7, "h": 4}, {"id": "403", "label": "403 マサノノザッカ", "area": "③COMMONS", "n": 5, "h": 3}, {"id": "405", "label": "405 CRATEs", "area": "③COMMONS", "n": 3, "h": 1}, {"id": "411", "label": "411 cococaRa", "area": "③COMMONS", "n": 4, "h": 3}, {"id": "417", "label": "417 『覗く』街を見るZINE", "area": "③COMMONS", "n": 5, "h": 3}, {"id": "418", "label": "418 ねこだもん", "area": "③COMMONS", "n": 4, "h": 3}, {"id": "419", "label": "419 DOG CAT FISH", "area": "③COMMONS", "n": 6, "h": 4}, {"id": "505", "label": "505 占い処天観屋", "area": "④PARKSIDE", "n": 4, "h": 3}, {"id": "506", "label": "506 インテリアショップ アンダイ", "area": "④PARKSIDE", "n": 4, "h": 3}, {"id": "511", "label": "511 アトリエはっち", "area": "④PARKSIDE", "n": 3, "h": 0}, {"id": "522", "label": "522 品川で「つながる」地域の特産展／金谷貴央", "area": "④PARKSIDE", "n": 5, "h": 5}, {"id": "ステージパフォーマンス", "label": "ステージ（2F）", "area": "⑤HALL［CORE］", "n": 31, "h": 24}, {"id": "ワークショップ①", "label": "ワークショップ①（2F）", "area": "⑥OPEN LAB.", "n": 35, "h": 27}, {"id": "ワークショップ②", "label": "ワークショップ②（2F）", "area": "⑥OPEN LAB.", "n": 25, "h": 19}], "edges": [{"a": "ステージパフォーマンス", "b": "ワークショップ①", "n": 28, "h": 22}, {"a": "ステージパフォーマンス", "b": "ワークショップ②", "n": 25, "h": 19}, {"a": "ワークショップ①", "b": "ワークショップ②", "n": 25, "h": 19}, {"a": "308", "b": "ワークショップ①", "n": 19, "h": 12}, {"a": "308", "b": "ステージパフォーマンス", "n": 17, "h": 11}, {"a": "308", "b": "ワークショップ②", "n": 13, "h": 8}, {"a": "305", "b": "308", "n": 10, "h": 4}, {"a": "304", "b": "ステージパフォーマンス", "n": 9, "h": 8}, {"a": "304", "b": "ワークショップ①", "n": 8, "h": 7}, {"a": "304", "b": "ワークショップ②", "n": 7, "h": 6}, {"a": "308", "b": "403", "n": 5, "h": 3}, {"a": "401", "b": "ワークショップ①", "n": 5, "h": 3}, {"a": "304", "b": "308", "n": 5, "h": 1}, {"a": "308", "b": "401", "n": 4, "h": 2}, {"a": "401", "b": "403", "n": 4, "h": 2}, {"a": "308", "b": "419", "n": 4, "h": 2}, {"a": "401", "b": "411", "n": 4, "h": 3}, {"a": "305", "b": "417", "n": 4, "h": 2}, {"a": "308", "b": "417", "n": 4, "h": 2}, {"a": "308", "b": "418", "n": 4, "h": 3}, {"a": "419", "b": "ステージパフォーマンス", "n": 4, "h": 3}, {"a": "308", "b": "405", "n": 3, "h": 1}, {"a": "403", "b": "ワークショップ①", "n": 3, "h": 2}, {"a": "305", "b": "419", "n": 3, "h": 2}, {"a": "302", "b": "305", "n": 3, "h": 1}, {"a": "303", "b": "ステージパフォーマンス", "n": 3, "h": 2}, {"a": "305", "b": "ステージパフォーマンス", "n": 3, "h": 3}, {"a": "305", "b": "ワークショップ①", "n": 3, "h": 2}, {"a": "506", "b": "522", "n": 3, "h": 3}, {"a": "506", "b": "ワークショップ①", "n": 3, "h": 3}, {"a": "522", "b": "ワークショップ①", "n": 3, "h": 3}, {"a": "304", "b": "305", "n": 3, "h": 1}, {"a": "401", "b": "ステージパフォーマンス", "n": 3, "h": 1}, {"a": "403", "b": "ステージパフォーマンス", "n": 3, "h": 2}, {"a": "417", "b": "419", "n": 3, "h": 2}, {"a": "505", "b": "ステージパフォーマンス", "n": 3, "h": 2}, {"a": "308", "b": "511", "n": 3, "h": 0}, {"a": "308", "b": "522", "n": 3, "h": 3}, {"a": "308", "b": "506", "n": 3, "h": 2}], "nodes_all": 45, "pairs_all": 250, "groups": [{"group": "DROP 受付で押した", "n": 32, "h": 18, "p": 0.008}, {"group": "DROP 受付で押していない", "n": 17, "h": 16, "p": 0.008}, {"group": "2F の3台を全部押した", "n": 25, "h": 19, "p": 0.364}, {"group": "2F の3台を全部は押していない", "n": 24, "h": 15, "p": 0.364}, {"group": "南館1F に寄った", "n": 17, "h": 12, "p": 1.0}, {"group": "南館1F に寄っていない", "n": 32, "h": 22, "p": 1.0}]};
+const D3 = {"cols": {"type": {"cats": ["コクヨ社員の出展", "個人クリエイター", "地域団体", "企業コラボ"], "booths": [26, 26, 7, 4]}, "format": {"cats": ["物販・展示", "食物販"], "booths": [48, 15]}, "area": {"cats": ["COMMONS（北館）", "TERRACE（北館）", "PARKSIDE（南館）"], "booths": [26, 12, 25]}}, "rows": {"4": [{"name": "コクヨ社員", "people": 6, "stamps": 16, "cells": {"type": [10, 3, 2, 1], "format": [13, 3], "area": [9, 0, 7]}}, {"name": "品川ワーカー", "people": 4, "stamps": 18, "cells": {"type": [9, 7, 0, 2], "format": [15, 3], "area": [16, 0, 2]}}, {"name": "住民", "people": 5, "stamps": 19, "cells": {"type": [7, 11, 1, 0], "format": [11, 8], "area": [12, 1, 6]}}, {"name": "来訪者", "people": 28, "stamps": 83, "cells": {"type": [34, 30, 8, 11], "format": [57, 26], "area": [40, 7, 36]}}, {"name": "不明", "people": 12, "stamps": 34, "cells": {"type": [16, 7, 4, 7], "format": [22, 12], "area": [20, 3, 11]}}, {"name": "全体", "people": 55, "stamps": 170, "cells": {"type": [76, 58, 15, 21], "format": [118, 52], "area": [97, 11, 62]}}], "2": [{"name": "品川ワーカー（コクヨ社員を含む）", "people": 10, "stamps": 34, "cells": {"type": [19, 10, 2, 3], "format": [28, 6], "area": [25, 0, 9]}}, {"name": "それ以外（住民・来訪者）", "people": 33, "stamps": 102, "cells": {"type": [41, 41, 9, 11], "format": [68, 34], "area": [52, 8, 42]}}, {"name": "不明", "people": 12, "stamps": 34, "cells": {"type": [16, 7, 4, 7], "format": [22, 12], "area": [20, 3, 11]}}, {"name": "全体", "people": 55, "stamps": 170, "cells": {"type": [76, 58, 15, 21], "format": [118, 52], "area": [97, 11, 62]}}]}, "seg_people": {"来訪者": 39, "不明": 14, "コクヨ社員": 9, "住民": 7, "品川ワーカー": 5}};
+// ---------- helpers ----------
+const $ = s => document.querySelector(s);
+const tip = $('#tip');
+function bindTip(el, html){ el.addEventListener('mousemove', e=>{tip.innerHTML=html;tip.style.opacity=1;tip.style.left=(e.clientX+14)+'px';tip.style.top=(e.clientY+14)+'px';}); el.addEventListener('mouseleave',()=>tip.style.opacity=0); }
+const reach = Object.fromEntries(D.reach.map(r=>[r.zone,r]));
+const pc = (a,b)=> Math.round(1000*a/b)/10;
+const extra = {
+  n1pct: pc(D.reach_extra.north1F_incl_drop, D.base.people).toFixed(0),
+  any2Fpct: pc(D.reach_extra.any2F, D.base.people).toFixed(0),
+  s1total: D.s1_timing.before50 + D.s1_timing.after50,
+  outS2total: Object.values(D.out_S2).reduce((a,b)=>a+b,0),
+};
+extra.fri_bpv=(D.days[0].s1_stamps/D.days[0].s1_people).toFixed(1); extra.sat_bpv=(D.days[1].s1_stamps/D.days[1].s1_people).toFixed(1);
+extra.s1before = Math.round(100*D.s1_timing.before50/extra.s1total)+'%';
+function getk(k){
+  const p=k.split('.');
+  if(p[0]==='reach') return reach[p[1]][p[2]];
+  if(p[0]==='extra') return extra[p[1]];
+  let o=D; for(const x of p){ o=o[x]; } return o;
+}
+document.querySelectorAll('[data-k]').forEach(el=>{ const v=getk(el.dataset.k); el.textContent = (typeof v==='number') ? v.toLocaleString('ja-JP') : v; });
+
+
+// ---------- 1. floor schematic ----------
+(function(){
+  const r = reach, P = D.park;
+  const n1 = pc(D.reach_extra.north1F_incl_drop, D.base.people);
+  const A = Object.fromEntries(D.area_1F.map(a=>[a.area,a]));
+  const box = (x,y,w,h,title,big,sub,kind)=>{
+    const fill = kind==='focus' ? 'var(--accent-wash)' : kind==='none' ? 'var(--panel)' : 'var(--box)';
+    const stroke = kind==='focus' ? 'var(--accent)' : kind==='none' ? 'var(--rule)' : 'var(--ink)';
+    const bigc = kind==='focus' ? 'var(--accent)' : 'var(--ink)';
+    const bigf = kind==='none' ? 'font-family="Zen Kaku Gothic New, sans-serif" font-weight="900" font-size="18"' : 'font-family="Outfit, sans-serif" font-weight="800" font-size="32"';
+    return `<g class="fz" data-t="${encodeURIComponent(title+'｜'+sub)}"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${stroke}" stroke-width="${kind==='focus'?2.5:1.5}"/>
+      <text x="${x+14}" y="${y+24}" font-size="13" font-weight="700" fill="var(--ink)">${title}</text>
+      <text x="${x+14}" y="${y+h/2+18}" ${bigf} fill="${bigc}">${big}</text>
+      <text x="${x+14}" y="${y+h-14}" font-size="12" fill="var(--sub)">${sub}</text></g>`;
+  };
+  const W=980,H=420;
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="エリア別の到達率の配置図">`;
+  s += `<text x="0" y="16" font-size="12" font-weight="600" fill="var(--sub)" font-family="Outfit, sans-serif" font-weight="800">2F</text><text x="0" y="230" font-size="12" fill="var(--sub)" font-family="Outfit, sans-serif" font-weight="800">1F</text>`;
+  s += `<text x="150" y="16" font-size="12" font-weight="700" fill="var(--sub)">北館</text><text x="770" y="16" font-size="12" font-weight="700" fill="var(--sub)">南館</text>`;
+  // 2F
+  s += box(40,28,300,150,'北館2F ステージ（HALL［CORE］）', r['北館2F'].pct+'%', `${r['北館2F'].people}人・15pt の台 1 か所`,'');
+  s += box(640,28,300,150,'南館2F ワークショップ（OPEN LAB.）', r['南館2F'].pct+'%', `${r['南館2F'].people}人・15pt の台 2 か所`,'');
+  s += `<g><line x1="340" y1="103" x2="640" y2="103" stroke="var(--muted)" stroke-width="8"/><text x="490" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="var(--sub)">橋（BRIDGE）</text></g>`;
+  // 1F
+  s += box(40,240,165,160,'TERRACE（200番台）', A['北館1F TERRACE'].pct+'%', `${A['北館1F TERRACE'].people}人・${A['北館1F TERRACE'].booths}ブース`,'focus');
+  s += box(215,240,170,160,'COMMONS＋DROP受付', n1.toFixed(0)+'%', `北館1F 全体（${D.reach_extra.north1F_incl_drop}人）`,'');
+  s += box(400,240,220,160,'PARK（屋外の飲食）', 'スタンプなし', `${P.park_booths}ブース・投稿 17 件`,'none');
+  s += box(640,240,300,160,'南館1F PARKSIDE（500番台）', r['南館1F'].pct+'%', `${r['南館1F'].people}人・${A['南館1F PARKSIDE'].booths}ブース・1人 ${A['南館1F PARKSIDE'].booths_per_visitor} ブース`,'focus');
+  // stairs
+  s += `<g font-size="11.5" fill="var(--sub)"><line x1="120" y1="178" x2="120" y2="240" stroke="var(--muted)" stroke-width="3"/><text x="128" y="214">北館の階段・EV</text>
+        <line x1="790" y1="178" x2="790" y2="240" stroke="var(--muted)" stroke-width="3"/><text x="798" y="214">南館の中央階段・EV</text></g>`;
+  s += `</svg>`;
+  $('#floor').innerHTML = s;
+  document.querySelectorAll('#floor .fz').forEach(g=>bindTip(g, decodeURIComponent(g.dataset.t)));
+})();
+
+// ---------- generic horizontal bar ----------
+function hbar(el, rows, {max, fmt, lw, ref}={}){
+  max = max || Math.max(...rows.map(r=>r.v));
+  const w = document.createElement('div'); w.className='hbar'; if(lw) w.style.setProperty('--lw', lw+'px');
+  rows.forEach(r=>{
+    const row=document.createElement('div'); row.className='row';
+    row.innerHTML = `<div class="lab">${r.label}</div><div class="track">${[0.25,0.5,0.75,1].map(g=>`<div class="gl" style="left:${g*100}%"></div>`).join('')}${ref!=null?`<div class="ref" style="left:${100*ref/max}%"></div>`:''}${ref!=null?`<div class="ref" style="left:${100*ref/max}%"></div>`:''}<div class="bar ${r.focus?'focus':''}" style="width:${Math.max(0.5,100*r.v/max)}%"></div></div><div class="val">${fmt?fmt(r):r.v}</div>`;
+    bindTip(row.querySelector('.bar'), r.tip || `${r.label}：${fmt?fmt(r):r.v}`);
+    w.appendChild(row);
+  });
+  el.appendChild(w);
+}
+
+
+// ---------- 2. n distribution (columns) ----------
+(function(){
+  const nd = D.points.n_dist; const keys = Object.keys(nd).map(Number).sort((a,b)=>a-b);
+  const full=[]; for(let i=1;i<=Math.max(...keys);i++) full.push(i);
+  const mx = Math.max(...Object.values(nd));
+  const el = $('#c-ndist');
+  el.innerHTML = `<div class="cols">${full.map(k=>{const v=nd[k]||0; return `<div class="c" data-k="${k}"><div class="t">${v||''}</div><div class="b ${k===4||k===5?'focus':''}" style="height:${v?Math.max(2,140*v/mx):0}px"></div></div>`}).join('')}</div><div class="xl">${full.map(k=>`<span>${k}</span>`).join('')}</div><div class="note" style="text-align:center">押したスタンプの数（個）</div>`;
+  el.querySelectorAll('.c').forEach(c=>bindTip(c, `${c.dataset.k} 個：${nd[c.dataset.k]||0} 人`));
+})();
+
+
+hbar($('#c-s1group'), D.s1_by_group.filter(g=>g.group!=='50pt に届かなかった').map(g=>({label:g.group, v:100*g.S1/g.n, n:g.n, s:g.S1,
+   focus: g.group==='2F の3台を全部押した'||g.group==='50pt で終えた',
+   tip:`${g.group}：${g.n}人中 ${g.S1}人（${Math.round(100*g.S1/g.n)}%）が南館1F に寄った`})),
+   {max:100, fmt:r=>`<b>${Math.round(r.v)}%</b> <small>${r.s}/${r.n}</small>`, lw:210});
+// ---------- heat table helper (sequential blue) ----------
+// 色の濃さ ＝ インク色の濃度（ライト・ダークどちらでも同じ考え方）
+function heatPct(v,mx){ return v ? Math.round(8+80*v/mx) : 0; }
+function heatColor(v,mx){ const p=heatPct(v,mx); return p ? `color-mix(in srgb, var(--ink) ${p}%, var(--box))` : 'var(--panel)'; }
+function inkOn(v,mx){ return heatPct(v,mx)>48 ? 'var(--box)' : 'var(--ink)'; }
+
+
+// ---------- 5. day table & hourly heat ----------
+(function(){
+  const [f,s]=D.days; const tb=$('#t-day tbody');
+  const rows=[
+    ['スタンプを押した人', f.people+' 人', s.people+' 人'],
+    ['南館1F に寄った人の割合', f.reach['南館1F']+'%', s.reach['南館1F']+'%', true],
+    ['南館1F に寄った人が回ったブース数', (f.s1_stamps/f.s1_people).toFixed(1), (s.s1_stamps/s.s1_people).toFixed(1), true],
+    ['北館2F（ステージ）に寄った人', f.reach['北館2F']+'%', s.reach['北館2F']+'%'],
+    ['南館2F（WS）に寄った人', f.reach['南館2F']+'%', s.reach['南館2F']+'%'],
+  ];
+  rows.forEach(r=>{const tr=document.createElement('tr'); if(r[3]) tr.className='hl'; tr.innerHTML=`<td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td>`; tb.appendChild(tr);});
+  const H=D.hourly, L=['北館1F','DROP 受付','北館2F','南館2F','南館1F'];
+  const mx=Math.max(...H.matrix.flat());
+  let h='<table class="heat"><thead><tr><th></th>'+L.map(l=>`<th style="text-align:center">${l}</th>`).join('')+'</tr></thead><tbody>';
+  H.slots.forEach((sl,i)=>{ const row=H.matrix[i]; const tot=row.reduce((a,b)=>a+b,0);
+    h+=`<tr><td class="z">${sl}</td>`+row.map((v,j)=>{const c=heatColor(v,mx); return `<td class="cell" data-t="${encodeURIComponent(sl+'・'+L[j]+'：'+v+' 個（この時間の '+(tot?Math.round(100*v/tot):0)+'%）')}" style="background:${c};color:${inkOn(v,mx)};${j===4?'box-shadow:inset 0 0 0 2px var(--accent);':''}">${v||'–'}</td>`}).join('')+'</tr>'; });
+  h+='</tbody></table><p class="note">金曜 18 時台は不具合で 0 個。土曜 16 時台以降はほとんど押されていない。</p>';
+  $('#t-hour').innerHTML=h;
+  document.querySelectorAll('#t-hour td.cell').forEach(td=>bindTip(td, decodeURIComponent(td.dataset.t)));
+})();
+
+
+// ================= 満足度 × スポットの組み合わせ =================
+(function(){
+  if(!D2) return;
+  const allpct = Math.round(100*D2.nH/D2.N);
+  const lab=id=>id;
+  const k2 = {N:D2.N, nH:D2.nH, nL:D2.nL, allpct};
+  document.querySelectorAll('[data-k2]').forEach(el=>{ el.textContent = k2[el.dataset.k2]; });
+  const SHORT = {'302':'302 sakejump','303':'303 よしなに商店','304':'304 ヨコク研究所','305':'305 みうらストア','308':'308 DROP 受付',
+    '401':'401 PARERGO','403':'403 マサノノザッカ','405':'405 CRATEs','411':'411 cococaRa','417':'417 『覗く』ZINE','418':'418 ねこだもん','419':'419 DOG CAT FISH',
+    '505':'505 占い処天観屋','506':'506 アンダイ','511':'511 アトリエはっち','522':'522 地域の特産展',
+    'ステージパフォーマンス':'ステージ','ワークショップ①':'WS ①','ワークショップ②':'WS ②'};
+  const POS = {'ステージパフォーマンス':[250,100],'ワークショップ①':[680,88],'ワークショップ②':[880,140],
+    '305':[110,300],'308':[520,330],'304':[290,410],'302':[60,440],'303':[160,500],'401':[410,490],'403':[540,530],'405':[560,620],
+    '417':[90,600],'419':[220,640],'411':[330,600],'418':[440,640],
+    '505':[720,330],'506':[890,330],'511':[740,520],'522':[890,520]};
+  const ZONES = [
+    {x:20,y:30,w:460,h:150,t:'北館2F（HALL［CORE］）'},
+    {x:540,y:30,w:440,h:150,t:'南館2F（OPEN LAB.）'},
+    {x:20,y:230,w:590,h:460,t:'北館1F（COMMONS・DROP 受付）'},
+    {x:650,y:230,w:330,h:460,t:'南館1F（PARKSIDE）'}];
+  const nodes = Object.fromEntries(D2.nodes.map(n=>[n.id,n]));
+  const edges = D2.edges.filter(e=>POS[e.a]&&POS[e.b]);
+  const rN = n=>7+3.4*Math.sqrt(n);
+  const allShare = D2.nH/D2.N;
+
+  function draw(view){
+    const W=1000,H=710;
+    let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="スポットの組み合わせと満足度のネットワーク">`;
+    ZONES.forEach(z=>{ s+=`<rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" fill="var(--box)" stroke="var(--rule)" stroke-width="1.5"/>`; });
+    let top='';
+    ZONES.forEach(z=>{ top+=`<text x="${z.x+12}" y="${z.y+22}" font-size="13" font-weight="700" fill="var(--sub)" paint-order="stroke" stroke="var(--box)" stroke-width="5">${z.t}</text>`; });
+    s+=`<text x="630" y="700" text-anchor="middle" font-size="12" fill="var(--sub)">PARK</text>`;
+    // 線
+    const maxH = Math.max(...edges.map(e=>e.h/D2.nH)), maxL = Math.max(...edges.map(e=>(e.n-e.h)/D2.nL)), maxG=Math.max(maxH,maxL);
+    const order = [...edges].sort((a,b)=>a.n-b.n);
+    order.forEach(e=>{
+      const [x1,y1]=POS[e.a],[x2,y2]=POS[e.b];
+      const nm = `${SHORT[e.a]} × ${SHORT[e.b]}`;
+      let w, col, dash='', label='', tip;
+      if(view==='sat'){
+        if(e.n>=5){ const sh=e.h/e.n; w=1+11*sh; col = sh>=allShare ? 'var(--accent)' : 'var(--muted)'; label=Math.round(100*sh)+'%';
+          tip=`${nm}<br>押した人 ${e.n} 人のうち「とても高まった」${e.h} 人（${Math.round(100*sh)}%）`; }
+        else { w=1.5; col='var(--muted)'; dash=' stroke-dasharray="5 4"'; tip=`${nm}<br>押した人 ${e.n} 人（5 人未満のため割合は出さない）`; }
+      } else {
+        const c = view==='H' ? e.h : e.n-e.h, base = view==='H' ? D2.nH : D2.nL;
+        if(!c) return;
+        const sh=c/base; w=1+13*sh/maxG; col = view==='H' ? 'var(--accent)' : 'var(--ink)';
+        label = c>=3 ? c+'人' : '';
+        tip=`${nm}<br>${view==='H'?'「とても高まった」':'「やや高まった」「どちらでもない」'}の ${base} 人のうち ${c} 人（${Math.round(100*sh)}%）`;
+      }
+      s+=`<g class="se" data-t="${encodeURIComponent(tip)}"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="${w.toFixed(1)}"${dash}/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="transparent" stroke-width="${(w+12).toFixed(1)}"/>`;
+      if(label){ const t=e.a==='308'||e.b==='308'?0.38:0.5; top+=`<text x="${x1+(x2-x1)*t}" y="${y1+(y2-y1)*t+4}" text-anchor="middle" font-size="12.5" font-family="Outfit, sans-serif" font-weight="800" fill="var(--ink)" paint-order="stroke" stroke="var(--box)" stroke-width="5">${label}</text>`; }
+      s+=`</g>`;
+    });
+    // 点
+    Object.entries(POS).forEach(([id,[x,y]])=>{
+      const n=nodes[id]; if(!n) return;
+      let val = view==='sat' ? n.n : view==='H' ? n.h : n.n-n.h;
+      const r = rN(view==='sat'?n.n:Math.max(val,0.5)*(view==='H'?D2.N/D2.nH:D2.N/D2.nL)*0.9);
+      const sh=n.h/n.n;
+      const fill = view==='sat' ? (n.n>=5 ? (sh>=allShare?'var(--accent)':'var(--muted)') : 'var(--box)') : (val? (view==='H'?'var(--accent)':'var(--ink)') : 'var(--box)');
+      const tip = `${n.label}<br>押した回答者 ${n.n} 人（「とても高まった」${n.h} 人${n.n>=5?'、'+Math.round(100*sh)+'%':''}）`;
+      s+=`<g class="sn" data-t="${encodeURIComponent(tip)}"><circle cx="${x}" cy="${y}" r="${r.toFixed(1)}" fill="${fill}" stroke="var(--ink)" stroke-width="1.5"/>
+        <text x="${x}" y="${y+r+16}" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)" paint-order="stroke" stroke="var(--box)" stroke-width="4">${SHORT[id]||id}</text></g>`;
+    });
+    s+=top+'</svg>';
+    document.getElementById('satnet').innerHTML=s;
+    document.querySelectorAll('#satnet .se, #satnet .sn').forEach(g=>bindTip(g, decodeURIComponent(g.dataset.t)));
+    const lg=document.getElementById('satlegend');
+    lg.innerHTML = view==='sat'
+      ? `<span class="k"><i></i>「とても高まった」の割合が全体（${allpct}%）以上。太いほど割合が高い</span><span class="k"><i class="g"></i>全体より低い</span><span class="k"><i class="d"></i>押した人が 3〜4 人（割合は出さない）</span><span>点の色も同じ基準（5 人以上のスポット）</span>`
+      : `<span class="k"><i style="border-top-color:${view==='H'?'var(--accent)':'var(--ink)'}"></i>太さ ＝ ${view==='H'?'「とても高まった」'+D2.nH:'「やや高まった」「どちらでもない」'+D2.nL} 人のうち、その組み合わせを押した人の割合（2 つの見方で同じ尺度）。数字 ＝ 人数</span>`;
+  }
+  document.querySelectorAll('button.sw[data-v]').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('button.sw[data-v]').forEach(x=>x.setAttribute('aria-pressed', x===b));
+    draw(b.dataset.v);
+  }));
+  draw('sat');
+
+  // 回り方ごとの棒
+  const el=document.getElementById('c-satgroup');
+  hbar(el, D2.groups.map(g=>({label:g.group+(g.p<0.05?' ★':''), v:100*g.h/g.n, n:g.n, s:g.h, focus:g.p<0.05 && g.h/g.n<allShare,
+     tip:`${g.group}：${g.n} 人中「とても高まった」${g.h} 人（${Math.round(100*g.h/g.n)}%）。p = ${g.p}`})),
+     {max:100, ref:allpct, fmt:r=>`<b>${Math.round(r.v)}%</b> <small>${r.s}/${r.n}</small>`, lw:230});
+})();
+
+// ================= 来場者 × 出展者のマトリクス =================
+(function(){
+  if(!D3) return;
+  let R='2', C='area';
+  function color(v){ if(v==null) return ['var(--panel)','var(--sub)'];
+    if(v>=1.3) return ['var(--accent)','#fff']; if(v>=1.1) return ['var(--accent-wash)','var(--ink)'];
+    if(v<=0.7) return ['var(--muted)','var(--ink)']; return ['var(--panel)','var(--ink)']; }
+  function draw(){
+    const cols=D3.cols[C], tot=cols.booths.reduce((a,b)=>a+b,0);
+    let h='<table class="mx"><thead><tr><th></th>'+cols.cats.map((c,i)=>`<th>${c}<small>${cols.booths[i]} ブース</small></th>`).join('')+'</tr></thead><tbody>';
+    D3.rows[R].forEach(r=>{
+      const ppl = r.name==='全体' ? null : r.people;
+      const cls = r.name==='全体' ? 'all' : (r.people<10 ? 'ref' : '');
+      h+=`<tr class="${cls}"><th class="rh">${r.name}<small>${r.people} 人・${r.stamps} 個</small></th>`;
+      r.cells[C].forEach((c,i)=>{
+        const v = r.stamps ? (c/r.stamps)/(cols.booths[i]/tot) : null; const [bg,fg]=color(v);
+        const tip = `${r.name} × ${cols.cats[i]}<br>スタンプ ${r.stamps} 個のうち ${c} 個（${r.stamps?Math.round(100*c/r.stamps):0}%）／出展数の割合 ${Math.round(100*cols.booths[i]/tot)}%<br>→ ${v==null?'－':v.toFixed(2)} 倍`;
+        h+=`<td style="background:${bg};color:${fg}" data-t="${encodeURIComponent(tip)}">${v==null?'－':v.toFixed(2)}</td>`;
+      });
+      h+='</tr>';
+    });
+    h+='</tbody></table>';
+    document.getElementById('mx').innerHTML=h;
+    document.querySelectorAll('#mx td').forEach(td=>bindTip(td, decodeURIComponent(td.dataset.t)));
+  }
+  document.querySelectorAll('button.mr').forEach(b=>b.addEventListener('click',()=>{R=b.dataset.r; document.querySelectorAll('button.mr').forEach(x=>x.setAttribute('aria-pressed',x===b)); draw();}));
+  document.querySelectorAll('button.mc').forEach(b=>b.addEventListener('click',()=>{C=b.dataset.c; document.querySelectorAll('button.mc').forEach(x=>x.setAttribute('aria-pressed',x===b)); draw();}));
+  draw();
+})();
+
+document.querySelectorAll('button.tg').forEach(b=>b.addEventListener('click',()=>{
+  const body=document.getElementById(b.getAttribute('aria-controls')); const open=!body.classList.contains('open');
+  body.classList.toggle('open',open); b.setAttribute('aria-expanded',open); b.textContent=open?'閉じる －':'表示する ＋';
+}));
+</script>
+</body>
+</html>
