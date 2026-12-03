@@ -192,6 +192,8 @@ button.tg:hover,button.sw:hover{background:var(--accent);border-color:var(--acce
 .legend i.d{border-top:2px dashed var(--muted)}
 ul.facts{margin:6px 0 0;padding-left:1.2em}
 ul.facts li{margin:6px 0;max-width:980px}
+.seg-x{margin-top:-6px;align-items:center}
+.seg-lab{font-size:13px;font-weight:700;margin-right:4px}
 /* 満足度の高い人の取得スポット */
 .spb .row{display:grid;grid-template-columns:304px 1fr 176px;align-items:center;gap:14px;padding:7px 0;border-bottom:1px solid var(--rule)}
 .spb .lab{font-size:13.5px;line-height:1.45;text-align:right}
@@ -208,6 +210,9 @@ ul.facts li{margin:6px 0;max-width:980px}
 .spb .ax i{position:absolute;transform:translateX(-50%);font-style:normal}
 @media (max-width:860px){.spb .row,.spb .ax{grid-template-columns:140px 1fr 120px}}
 /* データと集計の決め（共通部品） */
+.ref-body{display:none;margin-top:18px}
+.ref-body.open{display:block}
+.ref-lede{font-size:14px;line-height:1.8;color:var(--sub);max-width:980px;margin:0 0 8px}
 .datanote{padding:22px 0 26px;border-bottom:1px solid var(--rule)}
 .dn-head{display:flex;justify-content:space-between;align-items:center;gap:16px}
 .dn-head h2{margin:0;font-size:15px;font-weight:700;letter-spacing:0}
@@ -383,51 +388,10 @@ table.mx tr.all th.rh{border-top:2px solid var(--ink)}
   </div>
 </section>
 
-<!-- 4: 満足度 -->
-<section class="alt">
-  <div class="wrap">
-    <div class="chap">03</div>
-    <h2 class="sec">満足度も、2 階を回った人で高め</h2>
-    <p class="sec-lede">事後アンケートの体験満足度で、回答者 <span data-k2="N"></span> 人を「とても高まった」<span data-k2="nH"></span> 人と「やや高まった・どちらでもない」<span data-k2="nL"></span> 人に分けました（それより低い回答はなし）。点 ＝ スポット、線 ＝ 同じ人が押したスポットの組、線の太さ ＝ 満足度です。</p>
-    <div class="card">
-      <h3>スポットの組み合わせと満足度</h3>
-      <p class="cap">線の太さ ＝ その組を押した人のうち「とても高まった」の割合（5 人以上の組）。点の大きさ ＝ 押した回答者の数。ボタンで、満足度の高い人・低めの人それぞれの組み合わせに切り替え</p>
-      <div class="seg" role="group" aria-label="線の太さの切り替え">
-        <button class="sw" type="button" data-v="sat" aria-pressed="true">満足度で見る</button>
-        <button class="sw" type="button" data-v="H" aria-pressed="false">「とても高まった」<span data-k2="nH"></span> 人</button>
-        <button class="sw" type="button" data-v="L" aria-pressed="false">「やや高まった・どちらでもない」<span data-k2="nL"></span> 人</button>
-      </div>
-      <div id="satnet"></div>
-      <div class="legend" id="satlegend"></div>
-    </div>
-    <div class="card">
-      <h3>「とても高まった」の割合</h3>
-      <p class="cap">点線 ＝ 回答者全体（<span data-k2="allpct"></span>%）。★ ＝ 差が確か（フィッシャーの正確確率検定で p &lt; 0.05）</p>
-      <div id="c-satgroup"></div>
-    </div>
-  </div>
-</section>
-
-<!-- 4: 満足度の高い人の取得スポット -->
-<section>
-  <div class="wrap">
-    <div class="chap">04</div>
-    <h2 class="sec">満足度の高い人の多くは、2 階の 3 台で押していた</h2>
-    <p class="sec-lede">組み合わせは見ずに、スポットごとに「押した人の割合」を比べました。「とても高まった」<span data-k6="nH"></span> 人の <span data-k6="p2F"></span>% が 2 階の台を 1 つ以上押しています（「やや高まった・どちらでもない」<span data-k6="nL"></span> 人では <span data-k6="p2FL"></span>%）。</p>
-    <div class="card">
-      <h3>スポットごとの、押した人の割合</h3>
-      <p class="cap">紫 ＝「とても高まった」<span data-k6="nH"></span> 人のうち押した人、グレー ＝「やや高まった・どちらでもない」<span data-k6="nL"></span> 人のうち押した人。「とても高まった」人が 3 人以上押したスポット（全 <span data-k6="all"></span> スポット中 <span data-k6="shown"></span>）を、人数の多い順に表示</p>
-      <div class="spb" id="spb"></div>
-      <div class="legend"><span class="k"><i></i>とても高まった</span><span class="k"><i class="g"></i>やや高まった・どちらでもない</span></div>
-    </div>
-    <div class="blk"><span class="tag">確認できること</span><p>上位 3 つはすべて 2 階の台（ワークショップ①・ステージ・ワークショップ②）。1F の出展ブース（DROP 受付を除く）は、どれも押した人が 3 割以下です。人数が少ないため、スポットごとの差は傾向として見てください。</p></div>
-  </div>
-</section>
-
 <!-- 5 -->
 <section class="alt">
   <div class="wrap">
-    <div class="chap">05</div>
+    <div class="chap">03</div>
     <h2 class="sec">一方で、南館1F と TERRACE には人が届いていない</h2>
     <p class="sec-lede">南館1F に寄ったのは 38%。品川で働く人ほど北館 COMMONS で済ませ、土曜は寄っても 1.8 ブースで終わっていました。</p>
 <div class="card">
@@ -488,6 +452,46 @@ table.mx tr.all th.rh{border-top:2px solid var(--ink)}
 
 <!-- データと集計の決め（共通部品：大きな項目にしない・初期は閉じる） -->
 <hr class="thick">
+<aside class="datanote refnote" aria-labelledby="ref-h">
+  <div class="wrap">
+    <div class="dn-head">
+      <h2 id="ref-h">参考：満足度とスタンプのスポット</h2>
+      <button class="tg" type="button" aria-expanded="false" aria-controls="ref-body">表示する ＋</button>
+    </div>
+    <div class="ref-body" id="ref-body">
+    <p class="ref-lede">事後アンケートの体験満足度で、回答者 <span data-k2="N"></span> 人を「とても高まった」<span data-k2="nH"></span> 人と「やや高まった・どちらでもない」<span data-k2="nL"></span> 人に分けました（それより低い回答はなし）。点 ＝ スポット、線 ＝ 同じ人が押したスポットの組、線の太さ ＝ 満足度です。人数が少ないため、どれも傾向として見てください。</p>
+    <div class="card">
+      <h3>スポットの組み合わせと満足度</h3>
+      <p class="cap">線の太さ ＝ その組を押した人のうち「とても高まった」の割合（5 人以上の組）。点の大きさ ＝ 押した回答者の数。上の段のボタンで、満足度の高い人・低めの人それぞれの組み合わせに切り替え。下の段のボタンで、15 ポイントの台（2 階）と DROP 受付を外して、1F のブース同士の組み合わせだけを見られる</p>
+      <div class="seg" role="group" aria-label="線の太さの切り替え">
+        <button class="sw" type="button" data-v="sat" aria-pressed="true">満足度で見る</button>
+        <button class="sw" type="button" data-v="H" aria-pressed="false">「とても高まった」<span data-k2="nH"></span> 人</button>
+        <button class="sw" type="button" data-v="L" aria-pressed="false">「やや高まった・どちらでもない」<span data-k2="nL"></span> 人</button>
+      </div>
+      <div class="seg seg-x" role="group" aria-label="外すスポット">
+        <span class="seg-lab">外すスポット</span>
+        <button class="sw" type="button" data-x="F15" aria-pressed="false">15 ポイントの台（2 階のステージ・ワークショップ①②）</button>
+        <button class="sw" type="button" data-x="DROP" aria-pressed="false">DROP 受付</button>
+      </div>
+      <div id="satnet"></div>
+      <p class="note" id="satnote"></p>
+      <div class="legend" id="satlegend"></div>
+    </div>
+    <div class="card">
+      <h3>「とても高まった」の割合</h3>
+      <p class="cap">点線 ＝ 回答者全体（<span data-k2="allpct"></span>%）。★ ＝ 差が確か（フィッシャーの正確確率検定で p &lt; 0.05）</p>
+      <div id="c-satgroup"></div>
+    </div>
+    <div class="card">
+      <h3>スポットごとの、押した人の割合</h3>
+      <p class="cap">紫 ＝「とても高まった」<span data-k6="nH"></span> 人のうち押した人、グレー ＝「やや高まった・どちらでもない」<span data-k6="nL"></span> 人のうち押した人。「とても高まった」人が 3 人以上押したスポット（全 <span data-k6="all"></span> スポット中 <span data-k6="shown"></span>）を、人数の多い順に表示</p>
+      <div class="spb" id="spb"></div>
+      <div class="legend"><span class="k"><i></i>とても高まった</span><span class="k"><i class="g"></i>やや高まった・どちらでもない</span></div>
+    </div>
+    </div>
+  </div>
+</aside>
+
 <aside class="datanote" aria-labelledby="dn-h">
   <div class="wrap">
     <div class="dn-head">
@@ -500,8 +504,8 @@ table.mx tr.all th.rh{border-top:2px solid var(--ink)}
       <dt>対象と除外</dt><dd>スタンプは運営 4 アカウントの 16 個と開催時間外（11/20 20:00〜11/21 11:00）の 39 個を除いた 334 個・74 人。参加者 90 人 ＝ スタンプか投稿をした人（運営を除く）。投稿は 90 件で数え、エリア別とテーマ判定は本文を読む分析の 80 件</dd>
       <dt>エリア</dt><dd>北館1F ＝ COMMONS・TERRACE（DROP 受付 308 を含む）、南館1F ＝ PARKSIDE（500・600 番台）、2 階 ＝ 北館2F のステージと南館2F のワークショップ（700 番台）。図の「その他」＝ 北館1F</dd>
       <dt>ポイント</dt><dd>1F のブース 10pt、2F の台 15pt。50pt で景品。景品の条件は運営の設定を確認のこと</dd>
-      <dt>満足度</dt><dd>事後アンケート No4「CULTURE SNACK 自体の体験満足度」。スタンプを押した回答者 49 人。3 人以上の組み合わせを線にし、割合は 5 人以上の組だけ出す（分析ルール 2.4）。305・306 は 1 つとして数える</dd>
-      <dt>取得スポット（04）</dt><dd>満足度と同じ回答者 49 人（「とても高まった」34 人、「やや高まった・どちらでもない」15 人）。スポットごとに、1 回以上押した人の数を数える（組み合わせは見ない）。305・306 は 1 つ、DROP 受付（308）は北館1F として数える。「とても高まった」人が 3 人以上押したスポットを表示</dd>
+      <dt>満足度（参考）</dt><dd>事後アンケート No4「CULTURE SNACK 自体の体験満足度」。スタンプを押した回答者 49 人。3 人以上の組み合わせを線にし、割合は 5 人以上の組だけ出す（分析ルール 2.4）。305・306 は 1 つとして数える</dd>
+      <dt>取得スポット（参考）</dt><dd>満足度と同じ回答者 49 人（「とても高まった」34 人、「やや高まった・どちらでもない」15 人）。スポットごとに、1 回以上押した人の数を数える（組み合わせは見ない）。305・306 は 1 つ、DROP 受付（308）は北館1F として数える。「とても高まった」人が 3 人以上押したスポットを表示</dd>
       <dt>マトリクス</dt><dd>来場者の区分は登録時アンケートの勤務先・住まいで判定（分析ルール 3 章）。別のイベントで登録した人は「不明」。出展者の種類・体験の形式は AI 分類の案（運営の確認前）。倍率は分析ルール 5.3 の「出展数の割に」</dd>
       <dt>投稿の掲載</dt><dd>02 の投稿一覧は、2 階と南館1F の投稿（本文を読む分析の対象 15 件）のうち、テーマに届いた 6 件。すべて全体公開。写真は運営の確認シート（CS2026_DROP投稿×ブース紐づけ）から取り出したもの。投稿者名は出さない</dd>
       <dt>読み方の注意</dt><dd>数値はスタンプラリー参加者の行動で、来場者全体の回遊ではない。どれも相関で、施策は次回に確かめる仮説。件数が少ない比較は検定で確かとは言えない</dd>
@@ -654,19 +658,26 @@ function inkOn(v,mx){ return heatPct(v,mx)>48 ? 'var(--box)' : 'var(--ink)'; }
     {x:20,y:230,w:590,h:460,t:'北館1F（COMMONS・DROP 受付）'},
     {x:650,y:230,w:330,h:460,t:'南館1F（PARKSIDE）'}];
   const nodes = Object.fromEntries(D2.nodes.map(n=>[n.id,n]));
-  const edges = D2.edges.filter(e=>POS[e.a]&&POS[e.b]);
+  const EDGES = D2.edges.filter(e=>POS[e.a]&&POS[e.b]);
+  const XSET = {F15:['ステージパフォーマンス','ワークショップ①','ワークショップ②'], DROP:['308']};
+  const EX = {F15:false, DROP:false};
+  let VIEW='sat';
   const rN = n=>7+3.4*Math.sqrt(n);
   const allShare = D2.nH/D2.N;
 
   function draw(view){
+    VIEW=view;
+    const ex=new Set(Object.keys(EX).filter(k=>EX[k]).flatMap(k=>XSET[k]));
+    const edges=EDGES.filter(e=>!ex.has(e.a)&&!ex.has(e.b));
+    const shown=new Set(edges.flatMap(e=>[e.a,e.b]));
     const W=1000,H=710;
     let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="スポットの組み合わせと満足度のネットワーク">`;
     ZONES.forEach(z=>{ s+=`<rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" fill="var(--box)" stroke="var(--rule)" stroke-width="1.5"/>`; });
     let top='';
-    ZONES.forEach(z=>{ top+=`<text x="${z.x+12}" y="${z.y+22}" font-size="13" font-weight="700" fill="var(--sub)" paint-order="stroke" stroke="var(--box)" stroke-width="5">${z.t}</text>`; });
+    ZONES.forEach((z,i)=>{ const off=EX.F15&&i<2; top+=`<text x="${z.x+12}" y="${z.y+22}" font-size="13" font-weight="700" fill="var(--sub)" paint-order="stroke" stroke="var(--box)" stroke-width="5">${z.t}${off?'　— 外しています':''}</text>`; });
     s+=`<text x="630" y="700" text-anchor="middle" font-size="12" fill="var(--sub)">PARK</text>`;
     // 線
-    const maxH = Math.max(...edges.map(e=>e.h/D2.nH)), maxL = Math.max(...edges.map(e=>(e.n-e.h)/D2.nL)), maxG=Math.max(maxH,maxL);
+    const maxH = Math.max(0.01,...edges.map(e=>e.h/D2.nH)), maxL = Math.max(0.01,...edges.map(e=>(e.n-e.h)/D2.nL)), maxG=Math.max(maxH,maxL);
     const order = [...edges].sort((a,b)=>a.n-b.n);
     order.forEach(e=>{
       const [x1,y1]=POS[e.a],[x2,y2]=POS[e.b];
@@ -689,7 +700,7 @@ function inkOn(v,mx){ return heatPct(v,mx)>48 ? 'var(--box)' : 'var(--ink)'; }
     });
     // 点
     Object.entries(POS).forEach(([id,[x,y]])=>{
-      const n=nodes[id]; if(!n) return;
+      const n=nodes[id]; if(!n||!shown.has(id)) return;
       let val = view==='sat' ? n.n : view==='H' ? n.h : n.n-n.h;
       const r = rN(view==='sat'?n.n:Math.max(val,0.5)*(view==='H'?D2.N/D2.nH:D2.N/D2.nL)*0.9);
       const sh=n.h/n.n;
@@ -700,6 +711,10 @@ function inkOn(v,mx){ return heatPct(v,mx)>48 ? 'var(--box)' : 'var(--ink)'; }
     });
     s+=top+'</svg>';
     document.getElementById('satnet').innerHTML=s;
+    const n5=edges.filter(e=>e.n>=5).length, exl=[EX.F15?'15 ポイントの台':'',EX.DROP?'DROP 受付':''].filter(Boolean);
+    document.getElementById('satnote').textContent = exl.length
+      ? `${exl.join('・')}を外して表示中：線 ${edges.length} 本（全 ${EDGES.length} 本）。うち 5 人以上の組み合わせは ${n5} 本${n5?'':'で、割合を出せる組み合わせは残りません'}。外したスポットと組んでいた線は消えますが、残った線の人数は変わりません。`
+      : `線 ${edges.length} 本（3 人以上が押した組み合わせ）。うち 5 人以上は ${n5} 本。`;
     document.querySelectorAll('#satnet .se, #satnet .sn').forEach(g=>bindTip(g, decodeURIComponent(g.dataset.t)));
     const lg=document.getElementById('satlegend');
     lg.innerHTML = view==='sat'
@@ -709,6 +724,9 @@ function inkOn(v,mx){ return heatPct(v,mx)>48 ? 'var(--box)' : 'var(--ink)'; }
   document.querySelectorAll('button.sw[data-v]').forEach(b=>b.addEventListener('click',()=>{
     document.querySelectorAll('button.sw[data-v]').forEach(x=>x.setAttribute('aria-pressed', x===b));
     draw(b.dataset.v);
+  }));
+  document.querySelectorAll('button.sw[data-x]').forEach(b=>b.addEventListener('click',()=>{
+    const on=b.getAttribute('aria-pressed')!=='true'; b.setAttribute('aria-pressed',on); EX[b.dataset.x]=on; draw(VIEW);
   }));
   draw('sat');
 
