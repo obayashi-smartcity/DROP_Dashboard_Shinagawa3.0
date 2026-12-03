@@ -250,6 +250,14 @@ section.alt .idea-box{background:var(--box)}
 @media (max-width:860px){.idea-box,.plan,.facts4{grid-template-columns:1fr}.plan .s,.facts4 .s{border-right:0;margin-right:0;border-bottom:1px solid var(--rule)}}
 .mx-ctl{display:flex;flex-wrap:wrap;gap:6px 36px;margin-bottom:8px}
 .mx-l{font-size:13px;font-weight:700;color:var(--sub);align-self:center;margin-right:4px}
+.mx-how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:4px 0 10px}
+.mx-how>div{border-top:3px solid var(--rule);padding:8px 10px 10px;background:var(--panel);opacity:.6}
+.mx-how>div.on{border-top-color:var(--accent);opacity:1}
+.mx-how dt{font-size:13px;font-weight:700;margin-bottom:3px}
+.mx-how dd{margin:0;font-size:12.5px;line-height:1.7;color:var(--sub)}
+.mx-how dd b{color:var(--ink);font-weight:700}
+table.mx td small.mx-s{display:block;font-size:11px;font-weight:500;opacity:.8}
+@media (max-width:860px){.mx-how{grid-template-columns:1fr 1fr}}
 table.mx{border-collapse:separate;border-spacing:4px;width:100%;margin-top:6px}
 table.mx th{border:0;text-align:center;font-size:14px;color:var(--ink);padding:6px 4px;white-space:nowrap}
 table.mx th.rh{text-align:left;font-size:14.5px}
@@ -299,15 +307,15 @@ table.mx tr.all th.rh{border-top:2px solid var(--ink)}
 <header class="band">
   <div class="wrap">
     <div class="label">回遊性の分析｜スタンプラリー参加者 74 人と投稿 80 件から</div>
-    <h1>スタンプラリーは、ポイント集めになりがちだった
-      <span class="sub">それでも 2 階で体験した人の投稿は、テーマに届いていた。次回は「体験」に人を運ぶ設計へ</span></h1>
+    <h1>2 階には一定の来訪。ただし回遊は 50pt 到達で止まり、南館1F への波及は限定的
+      <span class="sub">2 階の投稿はテーマ到達率が相対的に高い（件数が少なく、傾向にとどまる）。次回は「点数」ではなく「体験」と「エリア」を軸に回遊を設計する</span></h1>
     <div class="counts">
-      <div class="c"><div class="l">50pt ちょうどで終えた人</div><div class="v"><span data-k="points.stopped_at_50"></span><small>/ <span data-k="points.reached"></span> 人</small></div><div class="d">50pt に届いた人のうち</div></div>
-      <div class="c"><div class="l">2F の 3 台を回る時間</div><div class="v"><span data-k="twoF.median_min"></span><small>分</small></div><div class="d">中央値</div></div>
-      <div class="c"><div class="l">2F の投稿がテーマに届いた割合</div><div class="v acc"><span data-k4="p2F"></span><small>%</small></div><div class="d">北館1F <span data-k4="pN1"></span>%・南館1F <span data-k4="pS1"></span>%</div></div>
-      <div class="c"><div class="l">南館1F に寄った人</div><div class="v"><span data-k="reach.南館1F.pct"></span><small>%</small></div><div class="d">北館1F は <span data-k="extra.n1pct"></span>%</div></div>
+      <div class="c"><div class="l">50pt 到達時点で終了</div><div class="v"><span data-k="points.stopped_at_50"></span><small>/ <span data-k="points.reached"></span> 人</small></div><div class="d">50pt 到達者のうち</div></div>
+      <div class="c"><div class="l">2F 3 台の所要時間</div><div class="v"><span data-k="twoF.median_min"></span><small>分</small></div><div class="d">中央値</div></div>
+      <div class="c"><div class="l">2F 投稿のテーマ到達率</div><div class="v acc"><span data-k4="p2F"></span><small>%</small></div><div class="d">9 件中 5 件（北館1F <span data-k4="pN1"></span>%・南館1F <span data-k4="pS1"></span>%）</div></div>
+      <div class="c"><div class="l">南館1F 到達率</div><div class="v"><span data-k="reach.南館1F.pct"></span><small>%</small></div><div class="d">北館1F：<span data-k="extra.n1pct"></span>%</div></div>
     </div>
-    <div class="scope">スタンプは参加者 74 人・334 個（運営と開催時間外を除く）。投稿は本文を読む分析の対象 80 件。来場者全体の回遊ではありません。</div>
+    <div class="scope">スタンプは参加者 74 人・334 個（運営と開催時間外を除く）。投稿は本文分析の対象 80 件。来場者全体の回遊を示すものではない。</div>
   </div>
 </header>
 
@@ -316,9 +324,9 @@ table.mx tr.all th.rh{border-top:2px solid var(--ink)}
     <div class="em">
       <h2>まとめると</h2>
       <div class="scen">
-        <div class="s"><span class="k">1 ｜ 現状</span><h4>スタンプラリーは、ポイント集めになりがちだった</h4><div class="big"><span data-k="points.stopped_at_50"></span><small>/ <span data-k="points.reached"></span> 人</small></div><p>が 50pt ちょうどで終了。2F の 3 台は 5.6 分で通過</p></div>
-        <div class="s"><span class="k">2 ｜ 発見</span><h4>それでも、2 階で体験した人の投稿はテーマに届いていた</h4><div class="big acc"><span data-k4="p2F"></span><small>%</small></div><p>2 階の投稿のうちテーマに届いた割合（北館1F <span data-k4="pN1"></span>%、南館1F <span data-k4="pS1"></span>%）</p></div>
-        <div class="s"><span class="k">3 ｜ 次回</span><h4>ポイントではなく「体験」に人を運ぶ</h4><ul><li>2F のスタンプは体験のあとに押す</li><li>ゴールを「エリアをそろえる」に</li><li>土曜の昼に南館1F の目的をつくる</li></ul></div>
+        <div class="s"><span class="k">1 ｜ 現状</span><h4>2 階に一定の来訪。ただし回遊は 50pt 到達で終了する傾向</h4><div class="big"><span data-k="points.stopped_at_50"></span><small>/ <span data-k="points.reached"></span> 人</small></div><p>が 50pt 到達時点で終了。到達者のうち <span data-k="points.reached_no_S1"></span> 人は南館1F 未訪問</p></div>
+        <div class="s"><span class="k">2 ｜ 発見</span><h4>2 階の投稿は、テーマ到達率が相対的に高い</h4><div class="big acc"><span data-k4="p2F"></span><small>%</small></div><p>2 階の投稿 9 件のテーマ到達率（北館1F <span data-k4="pN1"></span>%、南館1F <span data-k4="pS1"></span>%）。件数が少なく、統計的な差は確認できない</p></div>
+        <div class="s"><span class="k">3 ｜ 次回</span><h4>「点数」ではなく「体験」と「エリア」を軸に回遊を設計</h4><ul><li>2F スタンプを体験後の取得に変更</li><li>達成条件をエリア横断に変更</li><li>土曜昼に南館1F の来訪目的を設置</li></ul></div>
       </div>
     </div>
   </div>
@@ -330,21 +338,21 @@ table.mx tr.all th.rh{border-top:2px solid var(--ink)}
 <section class="alt">
   <div class="wrap">
     <div class="chap">01</div>
-    <h2 class="sec">スタンプラリーは、ポイント集めになりがちだった</h2>
-    <p class="sec-lede">2F の 3 台（各 15pt）と 1F の 1 か所で、4 個 55pt に届きます。参加者は 4〜5 個で止まり、2F の台は体験しなくても押されていました。</p>
+    <h2 class="sec">回遊は 50pt 到達で終了する傾向</h2>
+    <p class="sec-lede">2F の 3 台（各 15pt）と 1F の 1 か所の計 4 個で 55pt に到達する設計である。参加者の多くは 4〜5 個で取得を終えている。2F の台はワークショップ非開催の金曜にも取得されており、体験を伴わない取得が一定数含まれるとみられる。</p>
     <div class="grid2">
       <div class="card">
-        <h3>1 人が押したスタンプの数</h3>
-        <p class="cap">紫 ＝ 50pt に届く最少の数（4 個・5 個）</p>
+        <h3>1 人あたりの取得個数</h3>
+        <p class="cap">紫 ＝ 50pt 到達に必要な最少個数（4〜5 個）</p>
         <div id="c-ndist"></div>
       </div>
       <div class="card">
-        <h3>ポイント集めの記録</h3>
+        <h3>取得行動の概要</h3>
         <ul class="facts">
-          <li><b><span data-k="points.stopped_at_50"></span> / <span data-k="points.reached"></span> 人</b>が 50pt に届いたスタンプで終了</li>
-          <li><b><span data-k="points.reached_no_S1"></span> / <span data-k="points.reached"></span> 人</b>が南館1F に寄らずに 50pt に届いた</li>
-          <li>ワークショップのない金曜に、WS の台で <b><span data-k="twoF.fri_ws_stamps"></span> 個</b>（<span data-k="twoF.fri_ws_people"></span> 人）</li>
-          <li>2F の 3 台を押した <span data-k="twoF.all3"></span> 人のうち <b><span data-k="twoF.consecutive3"></span> 人</b>が続けて押し、中央値 <b><span data-k="twoF.median_min"></span> 分</b></li>
+          <li><b><span data-k="points.stopped_at_50"></span> / <span data-k="points.reached"></span> 人</b>が 50pt 到達時点で取得を終了</li>
+          <li><b><span data-k="points.reached_no_S1"></span> / <span data-k="points.reached"></span> 人</b>が南館1F を経由せずに 50pt に到達</li>
+          <li>ワークショップ非開催の金曜に、WS の台で <b><span data-k="twoF.fri_ws_stamps"></span> 個</b>（<span data-k="twoF.fri_ws_people"></span> 人）を取得</li>
+          <li>2F の 3 台を取得した <span data-k="twoF.all3"></span> 人のうち <b><span data-k="twoF.consecutive3"></span> 人</b>が連続して取得（所要時間の中央値 <b><span data-k="twoF.median_min"></span> 分</b>）</li>
         </ul>
       </div>
     </div>
@@ -355,32 +363,32 @@ table.mx tr.all th.rh{border-top:2px solid var(--ink)}
 <section>
   <div class="wrap">
     <div class="chap">02</div>
-    <h2 class="sec">それでも、2 階で体験した人の投稿は、テーマに届いていた</h2>
-    <p class="sec-lede">2 階はスタンプが多いのに、投稿は少数でした。ただ、その投稿の半数以上はコクヨの 3 テーマに届いています。行って体験すれば、テーマに届く場所です。</p>
+    <h2 class="sec">2 階の投稿は、テーマ到達率が相対的に高い</h2>
+    <p class="sec-lede">2 階はスタンプ取得数に比して投稿が 9 件と少ない。一方、そのうち 5 件がコクヨの 3 テーマに到達している。件数が少なく他エリアとの差は統計的に確認できないが、体験がテーマにつながりやすい場所である可能性がある。</p>
     <div class="card">
       <h3>スタンプ → 投稿 → テーマ到達（エリア別）</h3>
-      <p class="cap">紫 ＝ 2 階。点線 ＝ 投稿全体でテーマに届いた割合（<span data-k4="pAll"></span>%）</p>
+      <p class="cap">紫 ＝ 2 階。点線 ＝ 投稿全体のテーマ到達率（<span data-k4="pAll"></span>%）</p>
       <div class="fun" id="fun"></div>
-      <p class="note" style="margin-top:12px">その他 ＝ スタンプのある北館1F。スタンプのない PARK とブースを特定しない投稿も含めた「その他すべて」では、テーマに届いた割合は <span data-k4="pOtherAll"></span>%（<span data-k4="otherAllTxt"></span>）。件数が少ないため、差は検定で確かとは言えない（2 階とその他すべて：p = <span data-k4="p"></span>）</p>
+      <p class="note" style="margin-top:12px">その他 ＝ スタンプのある北館1F。スタンプのない PARK およびブースを特定しない投稿を含めた「その他すべて」のテーマ到達率は <span data-k4="pOtherAll"></span>%（<span data-k4="otherAllTxt"></span>）。件数が少なく、差は統計的に確認できない（2 階とその他すべて：p = <span data-k4="p"></span>）</p>
     </div>
     <div class="grid2">
       <div class="card">
-        <h3>スタンプを押した人と投稿した人</h3>
-        <p class="cap">参加した 90 人。紫 ＝ 両方した人</p>
+        <h3>スタンプ取得者と投稿者の関係</h3>
+        <p class="cap">参加者 90 人。紫 ＝ 両方を行った人</p>
         <div class="stack" id="stack"></div>
-        <p class="note" style="margin-top:12px">本文を読む分析の 80 件のうち、<span data-k5="postsByStampers"></span> 件はスタンプも押した人の投稿、<span data-k5="postsByNon"></span> 件は投稿だけの人の投稿</p>
+        <p class="note" style="margin-top:12px">本文分析の対象 80 件のうち、<span data-k5="postsByStampers"></span> 件はスタンプ取得者、<span data-k5="postsByNon"></span> 件は投稿のみの参加者によるもの</p>
       </div>
       <div class="card">
-        <h3>その場所で押した人のうち、その場所について投稿した人</h3>
+        <h3>エリア別：取得者のうち同エリアについて投稿した人</h3>
         <p class="cap">紫 ＝ 2 階</p>
-        <table id="t-rel"><thead><tr><th>エリア</th><th>押した人</th><th>そのエリアについて投稿</th><th>割合</th></tr></thead><tbody></tbody></table>
+        <table id="t-rel"><thead><tr><th>エリア</th><th>取得者</th><th>同エリアについて投稿</th><th>割合</th></tr></thead><tbody></tbody></table>
       </div>
     </div>
-    <div class="blk"><span class="tag">確認できること</span><p>2 階で押した 51 人のうち、2 階について投稿したのは 8 人（16%）だけで、ほとんどは押して通り過ぎていました。2 階について投稿した 9 人のうち 8 人は 2 階で押した人です。その投稿には「話す」「つくる」「見る・聴く」が多く、②属性横断でのつながりに届いた投稿は 9 件中 <span data-k4="theme2"></span> 件（全体では 80 件中 <span data-k4="theme2All"></span> 件）でした。</p></div>
+    <div class="blk"><span class="tag">確認できること</span><p>2 階でスタンプを取得した 51 人のうち、2 階について投稿したのは 8 人（16%）にとどまる。2 階について投稿した 9 人のうち 8 人は 2 階での取得者である。投稿内容は「話す」「つくる」「見る・聴く」が多く、② 属性横断でのつながりに到達した投稿は 9 件中 <span data-k4="theme2"></span> 件（全体では 80 件中 <span data-k4="theme2All"></span> 件）。</p></div>
     <div class="posts-fold">
       <div class="fold-head">
-        <div><h3>2 階と南館 1F で、テーマに届いた投稿（<span id="posts-n"></span> 件）</h3>
-        <p>DROP に全体公開された投稿。本文と写真は投稿のまま。投稿者名は出していません</p></div>
+        <div><h3>2 階・南館 1F のテーマ到達投稿（<span id="posts-n"></span> 件）</h3>
+        <p>DROP に全体公開された投稿。本文・写真は原文のまま掲載し、投稿者名は非表示</p></div>
         <button class="tg" type="button" aria-expanded="false" aria-controls="foldPosts">表示する ＋</button>
       </div>
       <div class="fold-body" id="foldPosts"><div id="posts"></div></div>
@@ -392,15 +400,15 @@ table.mx tr.all th.rh{border-top:2px solid var(--ink)}
 <section class="alt">
   <div class="wrap">
     <div class="chap">03</div>
-    <h2 class="sec">一方で、南館1F と TERRACE には人が届いていない</h2>
-    <p class="sec-lede">南館1F に寄ったのは 38%。品川で働く人ほど北館 COMMONS で済ませ、土曜は寄っても 1.8 ブースで終わっていました。</p>
+    <h2 class="sec">南館1F・TERRACE への波及は限定的</h2>
+    <p class="sec-lede">到達率は南館1F が 38%、TERRACE が 14% にとどまる。品川ワーカー（10 人）は北館 COMMONS での取得が多く、土曜は南館1F 到達者の回遊ブース数が少ない傾向がみられる。いずれも人数が少なく、検定は行っていない。</p>
 <div class="card">
       <h3>エリア別の到達率</h3>
-      <p class="cap">74 人のうち、そのエリアで 1 個以上押した人。紫 ＝ 届いていないエリア</p>
+      <p class="cap">74 人のうち、当該エリアで 1 個以上取得した人の割合。紫 ＝ 到達率の低いエリア</p>
       <div id="floor"></div>
     <div class="card">
-      <h3>来場者 × 出展者のマトリクス（出展数の割に何倍押されたか）</h3>
-      <p class="cap">セル ＝ その区分のスタンプのうち列の占める割合 ÷ 1F の 63 ブースのうち列の占める割合。2F の台と DROP 受付は除く。灰色の文字 ＝ 10 人未満の区分（参考）</p>
+      <h3>来場者 × 出展者のマトリクス（取得の偏り）</h3>
+      <p class="cap">1F の 63 ブースでの取得スタンプ（2F の台と DROP 受付を除く）。比較方法は A〜D で切替。灰色の文字 ＝ 10 人未満の区分（参考値）</p>
       <div class="mx-ctl">
         <div class="seg" role="group" aria-label="縦軸の切り替え"><span class="mx-l">縦：来場者</span>
           <button class="sw mr" type="button" data-r="2" aria-pressed="true">2 区分</button>
@@ -409,14 +417,25 @@ table.mx tr.all th.rh{border-top:2px solid var(--ink)}
           <button class="sw mc" type="button" data-c="area" aria-pressed="true">エリア</button>
           <button class="sw mc" type="button" data-c="type" aria-pressed="false">出展者の種類</button>
           <button class="sw mc" type="button" data-c="format" aria-pressed="false">体験の形式</button></div>
+        <div class="seg" role="group" aria-label="比較方法の切替"><span class="mx-l">比較方法</span>
+          <button class="sw mm" type="button" data-m="A" aria-pressed="true">A</button>
+          <button class="sw mm" type="button" data-m="B" aria-pressed="false">B</button>
+          <button class="sw mm" type="button" data-m="C" aria-pressed="false">C</button>
+          <button class="sw mm" type="button" data-m="D" aria-pressed="false">D</button></div>
       </div>
+      <dl class="mx-how" id="mx-how">
+        <div data-m="A"><dt>A　出展数比</dt><dd>ブース数に対して取得が多いか。<br><b>1 超 ＝ ブース数以上に取得が集中</b></dd></div>
+        <div data-m="B"><dt>B　全体比</dt><dd>当該区分の取得割合が、全体と比べて高いか。<br><b>全体の人気を除いた、区分ごとの選好</b></dd></div>
+        <div data-m="C"><dt>C　来訪者数比</dt><dd>当該エリアを訪れた人の割合が、全体と比べて高いか。<br><b>取得数の多い個人の影響を受けにくい</b></dd></div>
+        <div data-m="D"><dt>D　1 人 1 票換算</dt><dd>A を 1 人 1 票に換算したもの。<br><b>取得数の多い個人の影響を除いた A</b></dd></div>
+      </dl>
       <div id="mx"></div>
-      <div class="legend"><span class="k"><i class="sq" style="background:var(--accent)"></i>1.3 倍以上</span><span class="k"><i class="sq" style="background:var(--accent-wash)"></i>1.1〜1.3 倍</span><span class="k"><i class="sq" style="background:var(--panel);outline:1px solid var(--rule)"></i>0.7〜1.1 倍</span><span class="k"><i class="sq" style="background:var(--muted)"></i>0.7 倍以下</span><span>検定はしていない（人数が少ないため傾向として読む）</span></div>
+      <div class="legend"><span class="k"><i class="sq" style="background:var(--accent)"></i>1.3 倍以上</span><span class="k"><i class="sq" style="background:var(--accent-wash)"></i>1.1〜1.3 倍</span><span class="k"><i class="sq" style="background:var(--panel);outline:1px solid var(--rule)"></i>0.7〜1.1 倍</span><span class="k"><i class="sq" style="background:var(--muted)"></i>0.7 倍以下</span><span>検定は未実施（人数が少ないため、傾向として扱う）</span></div>
     </div>
     <div class="grid2">
       <div class="card">
-        <h3>金曜と土曜のくらべ</h3>
-        <p class="cap">土曜は南館1F に寄っても、回ったブースが少ない</p>
+        <h3>金曜・土曜の比較</h3>
+        <p class="cap">土曜は南館1F 到達者の回遊ブース数が少ない傾向（南館1F 到達者は金曜 12 人・土曜 16 人のため、傾向として扱う）</p>
         <table id="t-day"><thead><tr><th></th><th>金曜（夕方〜夜）</th><th>土曜（昼）</th></tr></thead><tbody></tbody></table>
       </div>
     </div>
@@ -428,22 +447,22 @@ table.mx tr.all th.rh{border-top:2px solid var(--ink)}
 <section class="alt">
   <div class="wrap">
     <div class="em">
-      <h2>次回の施策（仮説）— ポイントではなく「体験」に人を運ぶ</h2>
+      <h2>次回の施策（仮説）—「点数」ではなく「体験」と「エリア」を軸に</h2>
       <div class="ideas">
         <div class="idea">
-          <div class="nm"><span class="k">案 1</span><h3>2F のスタンプは「体験のあと」に押す</h3><span class="t">体験に点を付ける</span></div>
-          <div><p>ワークショップの参加者に渡すカードの QR、演目の終わりに映す QR など、体験した人だけが押せるようにする。2 階で体験した人の投稿はテーマに届いていたので、15pt を「通過」ではなく「体験」に付ける。</p>
-          <div class="ev"><b>根拠：</b>2 階の投稿のうちテーマに届いた割合 56%（9 件中 5 件）。一方、2 階で押した 51 人のうち 2 階について投稿したのは 8 人。<br><b>次回の確かめ方：</b>2 階の投稿の数と、テーマに届いた割合</div></div>
+          <div class="nm"><span class="k">案 1</span><h3>2F スタンプを「体験後の取得」に変更</h3><span class="t">体験に点を付ける</span></div>
+          <div><p>ワークショップ参加者に配布するカードの QR、演目終了時に投影する QR などにより、体験者のみが取得できる仕組みとする。2 階の投稿はテーマ到達率が相対的に高いため、15pt を「通過」ではなく「体験」に付与し、効果を検証する。</p>
+          <div class="ev"><b>根拠：</b>2 階投稿のテーマ到達率 56%（9 件中 5 件。他エリアとの差は統計的に確認できない）。一方、2 階での取得者 51 人のうち、2 階について投稿したのは 8 人。<br><b>検証指標：</b>2 階の投稿数とテーマ到達率</div></div>
         </div>
         <div class="idea">
-          <div class="nm"><span class="k">案 2</span><h3>ゴールを「エリアをそろえる」に変える</h3><span class="t">ポイント設計</span></div>
-          <div><p>達成の条件を「北館1F・南館1F・2F で 1 つずつ」にし、南館1F を通らないとゴールできないようにする。点数を残すなら、南館1F と TERRACE を 15pt にする。</p>
-          <div class="ev"><b>根拠：</b>50pt で終えた 30 人 / 50pt に届いた 57 人。届いた人のうち南館1F なし 34 人。<br><b>次回の確かめ方：</b>南館1F の到達率（今回 38%）、50pt 到達後に押した数</div></div>
+          <div class="nm"><span class="k">案 2</span><h3>達成条件を「エリア横断」に変更</h3><span class="t">ポイント設計</span></div>
+          <div><p>達成条件を「北館1F・南館1F・2F で各 1 つ以上」とし、南館1F の経由を必須とする。点数制を維持する場合は、南館1F と TERRACE を 15pt とする。</p>
+          <div class="ev"><b>根拠：</b>50pt 到達者 57 人のうち 30 人が到達時点で終了。到達者のうち 34 人は南館1F 未訪問。<br><b>検証指標：</b>南館1F の到達率（今回 38%）、50pt 到達後の取得数</div></div>
         </div>
         <div class="idea">
-          <div class="nm"><span class="k">案 3</span><h3>土曜の昼に南館1F の「目的」をつくる</h3><span class="t">時間帯</span></div>
-          <div><p>ワークショップの休憩（14 時台）や昼食の時間に、南館1F で短い企画や時間限定の食物販を行い、2F の合間に降りる理由をつくる。</p>
-          <div class="ev"><b>根拠：</b>南館1F に寄った人が回ったブース数は金曜 2.8 → 土曜 1.8。<br><b>次回の確かめ方：</b>土曜の南館1F で 1 人が回ったブース数</div></div>
+          <div class="nm"><span class="k">案 3</span><h3>土曜昼に南館1F の来訪目的を設置</h3><span class="t">時間帯</span></div>
+          <div><p>ワークショップの休憩時間（14 時台）や昼食時間帯に、南館1F で短時間の企画や時間限定の食物販を実施し、2F からの移動動機をつくる。</p>
+          <div class="ev"><b>根拠：</b>南館1F 到達者の回遊ブース数は金曜 2.8、土曜 1.8（人数が少なく、傾向にとどまる）。<br><b>検証指標：</b>土曜の南館1F における 1 人あたり回遊ブース数</div></div>
         </div>
       </div>
     </div>
@@ -459,17 +478,17 @@ table.mx tr.all th.rh{border-top:2px solid var(--ink)}
       <button class="tg" type="button" aria-expanded="false" aria-controls="ref-body">表示する ＋</button>
     </div>
     <div class="ref-body" id="ref-body">
-    <p class="ref-lede">事後アンケートの体験満足度で、回答者 <span data-k2="N"></span> 人を「とても高まった」<span data-k2="nH"></span> 人と「やや高まった・どちらでもない」<span data-k2="nL"></span> 人に分けました（それより低い回答はなし）。点 ＝ スポット、線 ＝ 同じ人が押したスポットの組、線の太さ ＝ 満足度です。人数が少ないため、どれも傾向として見てください。</p>
+    <p class="ref-lede">事後アンケートの体験満足度により、回答者 <span data-k2="N"></span> 人を「とても高まった」<span data-k2="nH"></span> 人と「やや高まった・どちらでもない」<span data-k2="nL"></span> 人に区分した（それ以下の回答はなし）。点 ＝ スポット、線 ＝ 同一人物が取得したスポットの組、線の太さ ＝ 満足度。人数が少ないため、いずれも傾向として扱う。</p>
     <div class="card">
       <h3>スポットの組み合わせと満足度</h3>
-      <p class="cap">線の太さ ＝ その組を押した人のうち「とても高まった」の割合（5 人以上の組）。点の大きさ ＝ 押した回答者の数。上の段のボタンで、満足度の高い人・低めの人それぞれの組み合わせに切り替え。下の段のボタンで、15 ポイントの台（2 階）と DROP 受付を外して、1F のブース同士の組み合わせだけを見られる</p>
+      <p class="cap">線の太さ ＝ その組の取得者のうち「とても高まった」の割合（5 人以上の組）。点の大きさ ＝ 取得した回答者数。上段のボタンで満足度別の組み合わせに切替、下段のボタンで 15 ポイントの台（2 階）と DROP 受付を除外し、1F ブース間の組み合わせのみを表示</p>
       <div class="seg" role="group" aria-label="線の太さの切り替え">
         <button class="sw" type="button" data-v="sat" aria-pressed="true">満足度で見る</button>
         <button class="sw" type="button" data-v="H" aria-pressed="false">「とても高まった」<span data-k2="nH"></span> 人</button>
         <button class="sw" type="button" data-v="L" aria-pressed="false">「やや高まった・どちらでもない」<span data-k2="nL"></span> 人</button>
       </div>
-      <div class="seg seg-x" role="group" aria-label="外すスポット">
-        <span class="seg-lab">外すスポット</span>
+      <div class="seg seg-x" role="group" aria-label="除外するスポット">
+        <span class="seg-lab">除外するスポット</span>
         <button class="sw" type="button" data-x="F15" aria-pressed="false">15 ポイントの台（2 階のステージ・ワークショップ①②）</button>
         <button class="sw" type="button" data-x="DROP" aria-pressed="false">DROP 受付</button>
       </div>
@@ -479,12 +498,12 @@ table.mx tr.all th.rh{border-top:2px solid var(--ink)}
     </div>
     <div class="card">
       <h3>「とても高まった」の割合</h3>
-      <p class="cap">点線 ＝ 回答者全体（<span data-k2="allpct"></span>%）。★ ＝ 差が確か（フィッシャーの正確確率検定で p &lt; 0.05）</p>
+      <p class="cap">点線 ＝ 回答者全体（<span data-k2="allpct"></span>%）。★ ＝ 統計的に有意（フィッシャーの正確確率検定、p &lt; 0.05）</p>
       <div id="c-satgroup"></div>
     </div>
     <div class="card">
       <h3>スポットごとの、押した人の割合</h3>
-      <p class="cap">紫 ＝「とても高まった」<span data-k6="nH"></span> 人のうち押した人、グレー ＝「やや高まった・どちらでもない」<span data-k6="nL"></span> 人のうち押した人。「とても高まった」人が 3 人以上押したスポット（全 <span data-k6="all"></span> スポット中 <span data-k6="shown"></span>）を、人数の多い順に表示</p>
+      <p class="cap">紫 ＝「とても高まった」<span data-k6="nH"></span> 人のうちの取得者、グレー ＝「やや高まった・どちらでもない」<span data-k6="nL"></span> 人のうちの取得者。「とても高まった」人が 3 人以上取得したスポット（全 <span data-k6="all"></span> スポット中 <span data-k6="shown"></span>）を人数順に表示</p>
       <div class="spb" id="spb"></div>
       <div class="legend"><span class="k"><i></i>とても高まった</span><span class="k"><i class="g"></i>やや高まった・どちらでもない</span></div>
     </div>
@@ -499,16 +518,16 @@ table.mx tr.all th.rh{border-top:2px solid var(--ink)}
       <button class="tg" type="button" aria-expanded="false" aria-controls="dn-body">表示する ＋</button>
     </div>
     <dl class="dn-body" id="dn-body">
-      <dt>集計のルール</dt><dd>「CULTURE_SNACK_DROP_分析ルール.md」（2026-12-02）に従う</dd>
+      <dt>集計のルール</dt><dd>「CULTURE_SNACK_DROP_分析ルール.md」（2026-12-02）に準拠</dd>
       <dt>元データ</dt><dd>スタンプ：3_Data_preparation / culture-snack-2026 の mart_action_stamp と derived の cs2026_stamp_spot_tags。投稿：mart_action_drop、運営の確認シートの場所（cs2026_post_labels の place_code）、5_Datamart の cs2026_mart_post_theme（テーマ判定。投稿分析の最終版と同じ）。アンケート：登録時アンケートと事後アンケート（特典応募時）</dd>
       <dt>対象と除外</dt><dd>スタンプは運営 4 アカウントの 16 個と開催時間外（11/20 20:00〜11/21 11:00）の 39 個を除いた 334 個・74 人。参加者 90 人 ＝ スタンプか投稿をした人（運営を除く）。投稿は 90 件で数え、エリア別とテーマ判定は本文を読む分析の 80 件</dd>
       <dt>エリア</dt><dd>北館1F ＝ COMMONS・TERRACE（DROP 受付 308 を含む）、南館1F ＝ PARKSIDE（500・600 番台）、2 階 ＝ 北館2F のステージと南館2F のワークショップ（700 番台）。図の「その他」＝ 北館1F</dd>
-      <dt>ポイント</dt><dd>1F のブース 10pt、2F の台 15pt。50pt で景品。景品の条件は運営の設定を確認のこと</dd>
+      <dt>ポイント</dt><dd>1F のブース 10pt、2F の台 15pt。50pt で景品。景品条件は運営設定を要確認</dd>
       <dt>満足度（参考）</dt><dd>事後アンケート No4「CULTURE SNACK 自体の体験満足度」。スタンプを押した回答者 49 人。3 人以上の組み合わせを線にし、割合は 5 人以上の組だけ出す（分析ルール 2.4）。305・306 は 1 つとして数える</dd>
       <dt>取得スポット（参考）</dt><dd>満足度と同じ回答者 49 人（「とても高まった」34 人、「やや高まった・どちらでもない」15 人）。スポットごとに、1 回以上押した人の数を数える（組み合わせは見ない）。305・306 は 1 つ、DROP 受付（308）は北館1F として数える。「とても高まった」人が 3 人以上押したスポットを表示</dd>
-      <dt>マトリクス</dt><dd>来場者の区分は登録時アンケートの勤務先・住まいで判定（分析ルール 3 章）。別のイベントで登録した人は「不明」。出展者の種類・体験の形式は AI 分類の案（運営の確認前）。倍率は分析ルール 5.3 の「出展数の割に」</dd>
+      <dt>マトリクス</dt><dd>来場者の区分は登録時アンケートの勤務先・住まいで判定（分析ルール 3 章）。別のイベントで登録した人は「不明」。出展者の種類・体験の形式は AI 分類の案（運営の確認前）。倍率は A〜D で切替。A＝出展数比、B＝来場者全体との比較（分析ルール 5.3 の 2 種類）、C＝1 回以上取得した人の割合を全体と比較（5.2 の人数ベース）、D＝1 人ずつの列割合の平均を出展数割合で除した値（A から取得数の多い個人の影響を除いたもの）。いずれの方法でも検定は未実施（2区分の表のカイ二乗検定は 出展者の種類 p=0.26・エリア p=0.15）</dd>
       <dt>投稿の掲載</dt><dd>02 の投稿一覧は、2 階と南館1F の投稿（本文を読む分析の対象 15 件）のうち、テーマに届いた 6 件。すべて全体公開。写真は運営の確認シート（CS2026_DROP投稿×ブース紐づけ）から取り出したもの。投稿者名は出さない</dd>
-      <dt>読み方の注意</dt><dd>数値はスタンプラリー参加者の行動で、来場者全体の回遊ではない。どれも相関で、施策は次回に確かめる仮説。件数が少ない比較は検定で確かとは言えない</dd>
+      <dt>読み方の注意</dt><dd>数値はスタンプラリー参加者の行動であり、来場者全体の回遊を示すものではない。いずれも相関であり、施策は次回検証すべき仮説である。件数の少ない比較は統計的に確認できない</dd>
       <dt>集計スクリプト</dt><dd>cs2026_kaiyu_aggregate.py（回遊）、sat.py（満足度）・sat_spot.py（取得スポット）、funnel.py・rel.py（スタンプと投稿）、posts.py（投稿の掲載）</dd>
     </dl>
   </div>
@@ -519,6 +538,7 @@ table.mx tr.all th.rh{border-top:2px solid var(--ink)}
 <script>
 const D = {"base": {"stamps": 334, "people": 74, "per_person": 4.5, "fri": 124, "sat": 210}, "reach": [{"zone": "北館1F", "label": "北館1F（COMMONS・TERRACE）", "people": 43, "pct": 58.1}, {"zone": "DROP", "label": "DROPブース（308・受付）", "people": 41, "pct": 55.4}, {"zone": "北館2F", "label": "北館2F ステージ", "people": 43, "pct": 58.1}, {"zone": "南館2F", "label": "南館2F ワークショップ", "people": 46, "pct": 62.2}, {"zone": "南館1F", "label": "南館1F PARKSIDE", "people": 28, "pct": 37.8}], "reach_extra": {"north1F_incl_drop": 61, "any2F": 51, "all3_2F": 34}, "area_1F": [{"area": "北館1F TERRACE", "booths": 12, "stamps": 11, "people": 10, "pct": 13.5, "per_booth": 0.9, "booths_per_visitor": 1.1}, {"area": "北館1F COMMONS", "booths": 27, "stamps": 97, "people": 40, "pct": 54.1, "per_booth": 3.6, "booths_per_visitor": 2.4}, {"area": "南館1F PARKSIDE", "booths": 25, "stamps": 62, "people": 28, "pct": 37.8, "per_booth": 2.5, "booths_per_visitor": 2.2}], "spot_people": {"booth1F_mean": 2.7, "booth1F_max": 15, "booth1F_zero": 16, "booth1F_n": 64, "spot2F": {"ステージパフォーマンス": 43, "ワークショップ①": 46, "ワークショップ②": 34}}, "points": {"reached": 57, "not_reached": 17, "k50": {"4": 31, "5": 26}, "after": {"0": 30, "1": 19, "2": 3, "3": 3, "4": 1, "7": 1}, "stopped_at_50": 30, "shortcut": 28, "reached_no_S1": 34, "n_dist": {"1": 6, "2": 5, "3": 5, "4": 21, "5": 19, "6": 11, "7": 3, "8": 2, "9": 1, "12": 1}}, "s1_by_group": [{"group": "2F の3台を全部押した", "n": 34, "S1": 9, "pct": 26.5}, {"group": "2F の3台を全部は押していない", "n": 40, "S1": 19, "pct": 47.5}, {"group": "50pt で終えた", "n": 30, "S1": 7, "pct": 23.3}, {"group": "50pt のあとも押した", "n": 27, "S1": 16, "pct": 59.3}, {"group": "50pt に届かなかった", "n": 17, "S1": 5, "pct": 29.4}], "s1_timing": {"before50": 55, "after50": 7}, "types": {"2F 3台×南館1F なし": 23, "50pt 未達": 17, "2F 3台未満×南館1F あり": 14, "2F 3台未満×南館1F なし": 11, "2F 3台×南館1F あり": 9}, "twoF": {"fri_ws_stamps": 23, "fri_ws_people": 14, "fri_stage_before17": 4, "fri_stage": 12, "sat_ws_14h": 9, "all3": 34, "consecutive3": 30, "median_min": 5.6, "within10": 22, "q1": 2.8, "q3": 12.6}, "moves": {"total": 258, "zones": ["北館1F", "DROP", "北館2F", "南館2F", "南館1F"], "labels": ["北館1F（COMMONS・TERRACE）", "DROPブース（308・受付）", "北館2F ステージ", "南館2F ワークショップ", "南館1F PARKSIDE"], "matrix": [[58, 3, 4, 8, 11], [16, 0, 7, 7, 2], [7, 2, 0, 24, 1], [6, 3, 21, 23, 4], [7, 1, 4, 6, 33]], "median_gap": [[1.0, 1.4, 8.8, 14.5, 9.5], [0.8, null, 2.9, 16.7, 42.7], [10.3, 6.5, null, 2.6, 2.9], [7.3, 8.9, 2.8, 1.8, 4.5], [7.0, 4.6, 18.5, 3.6, 1.1]]}, "first_zone": {"DROP": 32, "南館2F": 12, "北館1F": 12, "南館1F": 11, "北館2F": 7}, "into_S1": {"北館1F": 11, "南館2F": 4, "DROP": 2, "北館2F": 1}, "out_S2": {"南館2F": 23, "北館2F": 21, "北館1F": 6, "南館1F": 4, "DROP": 3}, "ws_stamps": 80, "days": [{"day": "金", "people": 32, "stamps": 124, "reach": {"北館1F": 50.0, "DROP": 53.1, "北館2F": 37.5, "南館2F": 43.8, "南館1F": 37.5}, "share": {"北館1F": 31.5, "DROP": 13.7, "北館2F": 9.7, "南館2F": 18.5, "南館1F": 26.6}, "s1_people": 12, "s1_stamps": 33}, {"day": "土", "people": 44, "stamps": 210, "reach": {"北館1F": 61.4, "DROP": 54.5, "北館2F": 70.5, "南館2F": 72.7, "南館1F": 36.4}, "share": {"北館1F": 32.9, "DROP": 11.4, "北館2F": 14.8, "南館2F": 27.1, "南館1F": 13.8}, "s1_people": 16, "s1_stamps": 29}], "hourly": {"slots": ["金 16時", "金 17時", "金 18時", "金 19時", "土 11時", "土 12時", "土 13時", "土 14時", "土 15時", "土 16時", "土 17時"], "zones": ["北館1F", "DROP", "北館2F", "南館2F", "南館1F"], "labels": ["北館1F（COMMONS・TERRACE）", "DROPブース（308・受付）", "北館2F ステージ", "南館2F ワークショップ", "南館1F PARKSIDE"], "matrix": [[8, 8, 4, 8, 14], [26, 7, 5, 8, 13], [0, 0, 0, 0, 0], [5, 2, 3, 7, 6], [5, 7, 7, 14, 3], [28, 7, 10, 13, 10], [12, 2, 9, 15, 4], [11, 6, 2, 9, 7], [12, 1, 3, 6, 5], [1, 1, 0, 0, 0], [0, 0, 0, 0, 0]]}, "posts": {"total": 80, "by_zone": [{"zone": "北館1F", "posts": 25, "stamps": 108}, {"zone": "屋外（PARK）", "posts": 17, "stamps": null}, {"zone": "南館1F", "posts": 6, "stamps": 62}, {"zone": "北館2F", "posts": 3, "stamps": 43}, {"zone": "南館2F", "posts": 6, "stamps": 80}, {"zone": "ブースを特定しない投稿", "posts": 23, "stamps": null}]}, "park": {"park_booths": 24, "posters": 13, "posters_S1": 2, "others": 61, "others_S1": 26}, "segments": [{"seg": "コクヨ社員", "n": 9, "S1": 4, "any2F": 8}, {"seg": "品川ワーカー", "n": 5, "S1": 2, "any2F": 5}, {"seg": "住民", "n": 7, "S1": 1, "any2F": 6}, {"seg": "来訪者", "n": 39, "S1": 16, "any2F": 26}, {"seg": "不明", "n": 14, "S1": 5, "any2F": 6}], "companion": [{"c": "家族と一緒に", "n": 17, "S1": 9}, {"c": "一人で", "n": 14, "S1": 6}, {"c": "友人・恋人と一緒に", "n": 10, "S1": 2}, {"c": "同僚と一緒に", "n": 7, "S1": 0}]};
 const D2 = {"N": 49, "nH": 34, "nL": 15, "answers": {"とても高まった": 34, "やや高まった": 14, "どちらでもない": 1}, "nodes": [{"id": "302", "label": "302 株式会社STABLES from ニュウマン高輪MIMURE／sakejump takanawa", "area": "③COMMONS", "n": 3, "h": 1}, {"id": "303", "label": "303 日本新聞インキ株式会社／よしなに商店", "area": "③COMMONS", "n": 3, "h": 2}, {"id": "304", "label": "304 コクヨ株式会社／ヨコク研究所", "area": "③COMMONS", "n": 12, "h": 8}, {"id": "305", "label": "305・306 京浜急行電鉄株式会社／みうらストアby「これも京急！？」", "area": "③COMMONS", "n": 11, "h": 5}, {"id": "308", "label": "308 DROP 受付", "area": "③COMMONS", "n": 32, "h": 18}, {"id": "401", "label": "401 PARERGO®｜パレルゴ", "area": "③COMMONS", "n": 7, "h": 4}, {"id": "403", "label": "403 マサノノザッカ", "area": "③COMMONS", "n": 5, "h": 3}, {"id": "405", "label": "405 CRATEs", "area": "③COMMONS", "n": 3, "h": 1}, {"id": "411", "label": "411 cococaRa", "area": "③COMMONS", "n": 4, "h": 3}, {"id": "417", "label": "417 『覗く』街を見るZINE", "area": "③COMMONS", "n": 5, "h": 3}, {"id": "418", "label": "418 ねこだもん", "area": "③COMMONS", "n": 4, "h": 3}, {"id": "419", "label": "419 DOG CAT FISH", "area": "③COMMONS", "n": 6, "h": 4}, {"id": "505", "label": "505 占い処天観屋", "area": "④PARKSIDE", "n": 4, "h": 3}, {"id": "506", "label": "506 インテリアショップ アンダイ", "area": "④PARKSIDE", "n": 4, "h": 3}, {"id": "511", "label": "511 アトリエはっち", "area": "④PARKSIDE", "n": 3, "h": 0}, {"id": "522", "label": "522 品川で「つながる」地域の特産展／金谷貴央", "area": "④PARKSIDE", "n": 5, "h": 5}, {"id": "ステージパフォーマンス", "label": "ステージ（2F）", "area": "⑤HALL［CORE］", "n": 31, "h": 24}, {"id": "ワークショップ①", "label": "ワークショップ①（2F）", "area": "⑥OPEN LAB.", "n": 35, "h": 27}, {"id": "ワークショップ②", "label": "ワークショップ②（2F）", "area": "⑥OPEN LAB.", "n": 25, "h": 19}], "edges": [{"a": "ステージパフォーマンス", "b": "ワークショップ①", "n": 28, "h": 22}, {"a": "ステージパフォーマンス", "b": "ワークショップ②", "n": 25, "h": 19}, {"a": "ワークショップ①", "b": "ワークショップ②", "n": 25, "h": 19}, {"a": "308", "b": "ワークショップ①", "n": 19, "h": 12}, {"a": "308", "b": "ステージパフォーマンス", "n": 17, "h": 11}, {"a": "308", "b": "ワークショップ②", "n": 13, "h": 8}, {"a": "305", "b": "308", "n": 10, "h": 4}, {"a": "304", "b": "ステージパフォーマンス", "n": 9, "h": 8}, {"a": "304", "b": "ワークショップ①", "n": 8, "h": 7}, {"a": "304", "b": "ワークショップ②", "n": 7, "h": 6}, {"a": "308", "b": "403", "n": 5, "h": 3}, {"a": "401", "b": "ワークショップ①", "n": 5, "h": 3}, {"a": "304", "b": "308", "n": 5, "h": 1}, {"a": "308", "b": "401", "n": 4, "h": 2}, {"a": "401", "b": "403", "n": 4, "h": 2}, {"a": "308", "b": "419", "n": 4, "h": 2}, {"a": "401", "b": "411", "n": 4, "h": 3}, {"a": "305", "b": "417", "n": 4, "h": 2}, {"a": "308", "b": "417", "n": 4, "h": 2}, {"a": "308", "b": "418", "n": 4, "h": 3}, {"a": "419", "b": "ステージパフォーマンス", "n": 4, "h": 3}, {"a": "308", "b": "405", "n": 3, "h": 1}, {"a": "403", "b": "ワークショップ①", "n": 3, "h": 2}, {"a": "305", "b": "419", "n": 3, "h": 2}, {"a": "302", "b": "305", "n": 3, "h": 1}, {"a": "303", "b": "ステージパフォーマンス", "n": 3, "h": 2}, {"a": "305", "b": "ステージパフォーマンス", "n": 3, "h": 3}, {"a": "305", "b": "ワークショップ①", "n": 3, "h": 2}, {"a": "506", "b": "522", "n": 3, "h": 3}, {"a": "506", "b": "ワークショップ①", "n": 3, "h": 3}, {"a": "522", "b": "ワークショップ①", "n": 3, "h": 3}, {"a": "304", "b": "305", "n": 3, "h": 1}, {"a": "401", "b": "ステージパフォーマンス", "n": 3, "h": 1}, {"a": "403", "b": "ステージパフォーマンス", "n": 3, "h": 2}, {"a": "417", "b": "419", "n": 3, "h": 2}, {"a": "505", "b": "ステージパフォーマンス", "n": 3, "h": 2}, {"a": "308", "b": "511", "n": 3, "h": 0}, {"a": "308", "b": "522", "n": 3, "h": 3}, {"a": "308", "b": "506", "n": 3, "h": 2}], "nodes_all": 45, "pairs_all": 250, "groups": [{"group": "DROP 受付で押した", "n": 32, "h": 18, "p": 0.008}, {"group": "DROP 受付で押していない", "n": 17, "h": 16, "p": 0.008}, {"group": "2F の3台を全部押した", "n": 25, "h": 19, "p": 0.364}, {"group": "2F の3台を全部は押していない", "n": 24, "h": 15, "p": 0.364}, {"group": "南館1F に寄った", "n": 17, "h": 12, "p": 1.0}, {"group": "南館1F に寄っていない", "n": 32, "h": 22, "p": 1.0}]};
+const D3X = {"4": [{"name": "コクヨ社員", "people": 6, "stamps": 16, "hit": {"type": [6, 2, 2, 1], "format": [6, 3], "area": [6, 0, 4]}, "pp": {"type": [0.68333, 0.14444, 0.13889, 0.03333], "format": [0.82778, 0.17222], "area": [0.65, 0.0, 0.35]}, "cells": {"type": [10, 3, 2, 1], "format": [13, 3], "area": [9, 0, 7]}}, {"name": "品川ワーカー", "people": 4, "stamps": 18, "hit": {"type": [3, 3, 0, 1], "format": [4, 2], "area": [4, 0, 2]}, "pp": {"type": [0.5, 0.45, 0.0, 0.05], "format": [0.9, 0.1], "area": [0.825, 0.0, 0.175]}, "cells": {"type": [9, 7, 0, 2], "format": [15, 3], "area": [16, 0, 2]}}, {"name": "住民", "people": 5, "stamps": 19, "hit": {"type": [5, 3, 1, 0], "format": [5, 3], "area": [4, 1, 1]}, "pp": {"type": [0.55333, 0.41333, 0.03333, 0.0], "format": [0.70667, 0.29333], "area": [0.7, 0.1, 0.2]}, "cells": {"type": [7, 11, 1, 0], "format": [11, 8], "area": [12, 1, 6]}}, {"name": "来訪者", "people": 28, "stamps": 83, "hit": {"type": [19, 17, 7, 9], "format": [25, 17], "area": [19, 6, 16]}, "pp": {"type": [0.42619, 0.35179, 0.0994, 0.12262], "format": [0.69286, 0.30714], "area": [0.51607, 0.05536, 0.42857]}, "cells": {"type": [34, 30, 8, 11], "format": [57, 26], "area": [40, 7, 36]}}, {"name": "不明", "people": 12, "stamps": 34, "hit": {"type": [10, 4, 3, 3], "format": [12, 7], "area": [7, 3, 5]}, "pp": {"type": [0.49722, 0.19444, 0.1, 0.20833], "format": [0.73472, 0.26528], "area": [0.49722, 0.18333, 0.31944]}, "cells": {"type": [16, 7, 4, 7], "format": [22, 12], "area": [20, 3, 11]}}, {"name": "全体", "people": 55, "stamps": 170, "hit": {"type": [43, 29, 13, 14], "format": [52, 32], "area": [40, 10, 28]}, "pp": {"type": [0.48667, 0.30758, 0.09061, 0.11515], "format": [0.73303, 0.26697], "area": [0.56576, 0.07727, 0.35697]}, "cells": {"type": [76, 58, 15, 21], "format": [118, 52], "area": [97, 11, 62]}}], "2": [{"name": "品川ワーカー（コクヨ社員を含む）", "people": 10, "stamps": 34, "hit": {"type": [9, 5, 2, 2], "format": [10, 5], "area": [10, 0, 6]}, "pp": {"type": [0.61, 0.26667, 0.08333, 0.04], "format": [0.85667, 0.14333], "area": [0.72, 0.0, 0.28]}, "cells": {"type": [19, 10, 2, 3], "format": [28, 6], "area": [25, 0, 9]}}, {"name": "それ以外（住民・来訪者）", "people": 33, "stamps": 102, "hit": {"type": [24, 20, 8, 9], "format": [30, 20], "area": [23, 7, 17]}, "pp": {"type": [0.44545, 0.36111, 0.08939, 0.10404], "format": [0.69495, 0.30505], "area": [0.54394, 0.06212, 0.39394]}, "cells": {"type": [41, 41, 9, 11], "format": [68, 34], "area": [52, 8, 42]}}, {"name": "不明", "people": 12, "stamps": 34, "hit": {"type": [10, 4, 3, 3], "format": [12, 7], "area": [7, 3, 5]}, "pp": {"type": [0.49722, 0.19444, 0.1, 0.20833], "format": [0.73472, 0.26528], "area": [0.49722, 0.18333, 0.31944]}, "cells": {"type": [16, 7, 4, 7], "format": [22, 12], "area": [20, 3, 11]}}, {"name": "全体", "people": 55, "stamps": 170, "hit": {"type": [43, 29, 13, 14], "format": [52, 32], "area": [40, 10, 28]}, "pp": {"type": [0.48667, 0.30758, 0.09061, 0.11515], "format": [0.73303, 0.26697], "area": [0.56576, 0.07727, 0.35697]}, "cells": {"type": [76, 58, 15, 21], "format": [118, 52], "area": [97, 11, 62]}}]};
 const D3 = {"cols": {"type": {"cats": ["コクヨ社員の出展", "個人クリエイター", "地域団体", "企業コラボ"], "booths": [26, 26, 7, 4]}, "format": {"cats": ["物販・展示", "食物販"], "booths": [48, 15]}, "area": {"cats": ["COMMONS（北館）", "TERRACE（北館）", "PARKSIDE（南館）"], "booths": [26, 12, 25]}}, "rows": {"4": [{"name": "コクヨ社員", "people": 6, "stamps": 16, "cells": {"type": [10, 3, 2, 1], "format": [13, 3], "area": [9, 0, 7]}}, {"name": "品川ワーカー", "people": 4, "stamps": 18, "cells": {"type": [9, 7, 0, 2], "format": [15, 3], "area": [16, 0, 2]}}, {"name": "住民", "people": 5, "stamps": 19, "cells": {"type": [7, 11, 1, 0], "format": [11, 8], "area": [12, 1, 6]}}, {"name": "来訪者", "people": 28, "stamps": 83, "cells": {"type": [34, 30, 8, 11], "format": [57, 26], "area": [40, 7, 36]}}, {"name": "不明", "people": 12, "stamps": 34, "cells": {"type": [16, 7, 4, 7], "format": [22, 12], "area": [20, 3, 11]}}, {"name": "全体", "people": 55, "stamps": 170, "cells": {"type": [76, 58, 15, 21], "format": [118, 52], "area": [97, 11, 62]}}], "2": [{"name": "品川ワーカー（コクヨ社員を含む）", "people": 10, "stamps": 34, "cells": {"type": [19, 10, 2, 3], "format": [28, 6], "area": [25, 0, 9]}}, {"name": "それ以外（住民・来訪者）", "people": 33, "stamps": 102, "cells": {"type": [41, 41, 9, 11], "format": [68, 34], "area": [52, 8, 42]}}, {"name": "不明", "people": 12, "stamps": 34, "cells": {"type": [16, 7, 4, 7], "format": [22, 12], "area": [20, 3, 11]}}, {"name": "全体", "people": 55, "stamps": 170, "cells": {"type": [76, 58, 15, 21], "format": [118, 52], "area": [97, 11, 62]}}]}, "seg_people": {"来訪者": 39, "不明": 14, "コクヨ社員": 9, "住民": 7, "品川ワーカー": 5}};
 const D4 = {"rows": [{"g": "2F", "label": "2階（ステージ・ワークショップ）", "stamps": 123, "posts": 9, "reached": 5}, {"g": "S1", "label": "南館1F（PARKSIDE）", "stamps": 62, "posts": 6, "reached": 1}, {"g": "N1", "label": "その他（北館1F：COMMONS・TERRACE・DROP 受付）", "stamps": 149, "posts": 25, "reached": 11}], "total": {"posts": 80, "reached": 28, "stamps": 334}, "other_all": {"posts": 65, "reached": 22}, "nostamp": {"posts": 40, "reached": 11}, "p_2F_vs_rest": 0.27, "twoF_theme2": 4, "all_theme2": 10};
 const D5 = {"both": 60, "stampOnly": 14, "postOnly": 16, "postsByStampers": 66, "postsByNon": 14, "areas": [{"label": "2 階", "stampers": 51, "postedAbout": 8, "postersAbout": 9}, {"label": "南館1F", "stampers": 28, "postedAbout": 3, "postersAbout": 6}, {"label": "その他（北館1F）", "stampers": 61, "postedAbout": 19, "postersAbout": 24}]};
@@ -601,7 +621,7 @@ function hbar(el, rows, {max, fmt, lw, ref}={}){
   const full=[]; for(let i=1;i<=Math.max(...keys);i++) full.push(i);
   const mx = Math.max(...Object.values(nd));
   const el = $('#c-ndist');
-  el.innerHTML = `<div class="cols">${full.map(k=>{const v=nd[k]||0; return `<div class="c" data-k="${k}"><div class="t">${v||''}</div><div class="b ${k===4||k===5?'focus':''}" style="height:${v?Math.max(2,140*v/mx):0}px"></div></div>`}).join('')}</div><div class="xl">${full.map(k=>`<span>${k}</span>`).join('')}</div><div class="note" style="text-align:center">押したスタンプの数（個）</div>`;
+  el.innerHTML = `<div class="cols">${full.map(k=>{const v=nd[k]||0; return `<div class="c" data-k="${k}"><div class="t">${v||''}</div><div class="b ${k===4||k===5?'focus':''}" style="height:${v?Math.max(2,140*v/mx):0}px"></div></div>`}).join('')}</div><div class="xl">${full.map(k=>`<span>${k}</span>`).join('')}</div><div class="note" style="text-align:center">取得個数（個）</div>`;
   el.querySelectorAll('.c').forEach(c=>bindTip(c, `${c.dataset.k} 個：${nd[c.dataset.k]||0} 人`));
 })();
 
@@ -618,11 +638,11 @@ function inkOn(v,mx){ return heatPct(v,mx)>48 ? 'var(--box)' : 'var(--ink)'; }
 (function(){
   const [f,s]=D.days; const tb=$('#t-day tbody');
   const rows=[
-    ['スタンプを押した人', f.people+' 人', s.people+' 人'],
-    ['南館1F に寄った人の割合', f.reach['南館1F']+'%', s.reach['南館1F']+'%', true],
-    ['南館1F に寄った人が回ったブース数', (f.s1_stamps/f.s1_people).toFixed(1), (s.s1_stamps/s.s1_people).toFixed(1), true],
-    ['北館2F（ステージ）に寄った人', f.reach['北館2F']+'%', s.reach['北館2F']+'%'],
-    ['南館2F（WS）に寄った人', f.reach['南館2F']+'%', s.reach['南館2F']+'%'],
+    ['スタンプ取得者', f.people+' 人', s.people+' 人'],
+    ['南館1F 到達率', f.reach['南館1F']+'%', s.reach['南館1F']+'%', true],
+    ['南館1F 到達者の回遊ブース数', (f.s1_stamps/f.s1_people).toFixed(1), (s.s1_stamps/s.s1_people).toFixed(1), true],
+    ['北館2F（ステージ）到達率', f.reach['北館2F']+'%', s.reach['北館2F']+'%'],
+    ['南館2F（WS）到達率', f.reach['南館2F']+'%', s.reach['南館2F']+'%'],
   ];
   rows.forEach(r=>{const tr=document.createElement('tr'); if(r[3]) tr.className='hl'; tr.innerHTML=`<td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td>`; tb.appendChild(tr);});
   if(!document.getElementById('t-hour')) return;
@@ -674,7 +694,7 @@ function inkOn(v,mx){ return heatPct(v,mx)>48 ? 'var(--box)' : 'var(--ink)'; }
     let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="スポットの組み合わせと満足度のネットワーク">`;
     ZONES.forEach(z=>{ s+=`<rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" fill="var(--box)" stroke="var(--rule)" stroke-width="1.5"/>`; });
     let top='';
-    ZONES.forEach((z,i)=>{ const off=EX.F15&&i<2; top+=`<text x="${z.x+12}" y="${z.y+22}" font-size="13" font-weight="700" fill="var(--sub)" paint-order="stroke" stroke="var(--box)" stroke-width="5">${z.t}${off?'　— 外しています':''}</text>`; });
+    ZONES.forEach((z,i)=>{ const off=EX.F15&&i<2; top+=`<text x="${z.x+12}" y="${z.y+22}" font-size="13" font-weight="700" fill="var(--sub)" paint-order="stroke" stroke="var(--box)" stroke-width="5">${z.t}${off?'　— 除外中':''}</text>`; });
     s+=`<text x="630" y="700" text-anchor="middle" font-size="12" fill="var(--sub)">PARK</text>`;
     // 線
     const maxH = Math.max(0.01,...edges.map(e=>e.h/D2.nH)), maxL = Math.max(0.01,...edges.map(e=>(e.n-e.h)/D2.nL)), maxG=Math.max(maxH,maxL);
@@ -686,7 +706,7 @@ function inkOn(v,mx){ return heatPct(v,mx)>48 ? 'var(--box)' : 'var(--ink)'; }
       if(view==='sat'){
         if(e.n>=5){ const sh=e.h/e.n; w=1+11*sh; col = sh>=allShare ? 'var(--accent)' : 'var(--muted)'; label=Math.round(100*sh)+'%';
           tip=`${nm}<br>押した人 ${e.n} 人のうち「とても高まった」${e.h} 人（${Math.round(100*sh)}%）`; }
-        else { w=1.5; col='var(--muted)'; dash=' stroke-dasharray="5 4"'; tip=`${nm}<br>押した人 ${e.n} 人（5 人未満のため割合は出さない）`; }
+        else { w=1.5; col='var(--muted)'; dash=' stroke-dasharray="5 4"'; tip=`${nm}<br>押した人 ${e.n} 人（5 人未満のため割合は算出せず）`; }
       } else {
         const c = view==='H' ? e.h : e.n-e.h, base = view==='H' ? D2.nH : D2.nL;
         if(!c) return;
@@ -713,12 +733,12 @@ function inkOn(v,mx){ return heatPct(v,mx)>48 ? 'var(--box)' : 'var(--ink)'; }
     document.getElementById('satnet').innerHTML=s;
     const n5=edges.filter(e=>e.n>=5).length, exl=[EX.F15?'15 ポイントの台':'',EX.DROP?'DROP 受付':''].filter(Boolean);
     document.getElementById('satnote').textContent = exl.length
-      ? `${exl.join('・')}を外して表示中：線 ${edges.length} 本（全 ${EDGES.length} 本）。うち 5 人以上の組み合わせは ${n5} 本${n5?'':'で、割合を出せる組み合わせは残りません'}。外したスポットと組んでいた線は消えますが、残った線の人数は変わりません。`
-      : `線 ${edges.length} 本（3 人以上が押した組み合わせ）。うち 5 人以上は ${n5} 本。`;
+      ? `${exl.join('・')}を除外して表示：線 ${edges.length} 本（全 ${EDGES.length} 本）、うち 5 人以上の組み合わせ ${n5} 本${n5?'':'（割合を算出できる組み合わせなし）'}。除外したスポットを含む線は非表示とし、残りの線の人数は変わらない。`
+      : `線 ${edges.length} 本（3 人以上が取得した組み合わせ）、うち 5 人以上 ${n5} 本。`;
     document.querySelectorAll('#satnet .se, #satnet .sn').forEach(g=>bindTip(g, decodeURIComponent(g.dataset.t)));
     const lg=document.getElementById('satlegend');
     lg.innerHTML = view==='sat'
-      ? `<span class="k"><i></i>「とても高まった」の割合が全体（${allpct}%）以上。太いほど割合が高い</span><span class="k"><i class="g"></i>全体より低い</span><span class="k"><i class="d"></i>押した人が 3〜4 人（割合は出さない）</span><span>点の色も同じ基準（5 人以上のスポット）</span>`
+      ? `<span class="k"><i></i>「とても高まった」の割合が全体（${allpct}%）以上。太いほど割合が高い</span><span class="k"><i class="g"></i>全体より低い</span><span class="k"><i class="d"></i>取得者 3〜4 人（割合は算出せず）</span><span>点の色も同じ基準（5 人以上のスポット）</span>`
       : `<span class="k"><i style="border-top-color:${view==='H'?'var(--accent)':'var(--ink)'}"></i>太さ ＝ ${view==='H'?'「とても高まった」'+D2.nH:'「やや高まった」「どちらでもない」'+D2.nL} 人のうち、その組み合わせを押した人の割合（2 つの見方で同じ尺度）。数字 ＝ 人数</span>`;
   }
   document.querySelectorAll('button.sw[data-v]').forEach(b=>b.addEventListener('click',()=>{
@@ -738,32 +758,45 @@ function inkOn(v,mx){ return heatPct(v,mx)>48 ? 'var(--box)' : 'var(--ink)'; }
 })();
 
 // ================= 来場者 × 出展者のマトリクス =================
+// A 出展数の割に／B 来場者全体とくらべて／C 人数で／D 1人を同じ重みで（D3X：人数・1人ずつの割合の平均）
 (function(){
   if(!D3) return;
-  let R='2', C='area';
+  let R='2', C='area', M='A';
   function color(v){ if(v==null) return ['var(--panel)','var(--sub)'];
     if(v>=1.3) return ['var(--accent)','#fff']; if(v>=1.1) return ['var(--accent-wash)','var(--ink)'];
     if(v<=0.7) return ['var(--muted)','var(--ink)']; return ['var(--panel)','var(--ink)']; }
+  const pc=x=>Math.round(100*x);
   function draw(){
     const cols=D3.cols[C], tot=cols.booths.reduce((a,b)=>a+b,0);
+    const X=D3X[R], all=X.find(x=>x.name==='全体');
     let h='<table class="mx"><thead><tr><th></th>'+cols.cats.map((c,i)=>`<th>${c}<small>${cols.booths[i]} ブース</small></th>`).join('')+'</tr></thead><tbody>';
     D3.rows[R].forEach(r=>{
-      const ppl = r.name==='全体' ? null : r.people;
+      const x=X.find(o=>o.name===r.name);
       const cls = r.name==='全体' ? 'all' : (r.people<10 ? 'ref' : '');
       h+=`<tr class="${cls}"><th class="rh">${r.name}<small>${r.people} 人・${r.stamps} 個</small></th>`;
       r.cells[C].forEach((c,i)=>{
-        const v = r.stamps ? (c/r.stamps)/(cols.booths[i]/tot) : null; const [bg,fg]=color(v);
-        const tip = `${r.name} × ${cols.cats[i]}<br>スタンプ ${r.stamps} 個のうち ${c} 個（${r.stamps?Math.round(100*c/r.stamps):0}%）／出展数の割合 ${Math.round(100*cols.booths[i]/tot)}%<br>→ ${v==null?'－':v.toFixed(2)} 倍`;
-        h+=`<td style="background:${bg};color:${fg}" data-t="${encodeURIComponent(tip)}">${v==null?'－':v.toFixed(2)}</td>`;
+        const bs=cols.booths[i]/tot, sh=r.stamps?c/r.stamps:null, ash=all.cells[C][i]/all.stamps;
+        const hit=x.hit[C][i], ph=x.people?hit/x.people:null, aph=all.hit[C][i]/all.people, pp=x.pp[C][i];
+        let v=null, tip='';
+        if(M==='A'){ v=sh==null?null:sh/bs; tip=`スタンプ ${r.stamps} 個のうち ${c} 個（${pc(sh)}%）÷ 出展数の割合 ${pc(bs)}%`; }
+        if(M==='B'){ v=sh==null?null:sh/ash; tip=`スタンプ ${r.stamps} 個のうち ${c} 個（${pc(sh)}%）÷ 全員のスタンプでの割合 ${pc(ash)}%`; }
+        if(M==='C'){ v=ph==null?null:ph/aph; tip=`${x.people} 人のうち ${hit} 人が1回以上押した（${pc(ph)}%）÷ 全員での割合 ${pc(aph)}%`; }
+        if(M==='D'){ v=pp/bs; tip=`1人ずつの「列の割合」の平均 ${pc(pp)}% ÷ 出展数の割合 ${pc(bs)}%`; }
+        const [bg,fg]=color(v);
+        const t2=`${r.name} × ${cols.cats[i]}（${M}）<br>${tip}<br>→ ${v==null?'－':v.toFixed(2)} 倍`;
+        const sub = M==='C' ? `<small class="mx-s">${pc(ph)}%</small>` : '';
+        h+=`<td style="background:${bg};color:${fg}" data-t="${encodeURIComponent(t2)}">${v==null?'－':v.toFixed(2)}${sub}</td>`;
       });
       h+='</tr>';
     });
     h+='</tbody></table>';
     document.getElementById('mx').innerHTML=h;
     document.querySelectorAll('#mx td').forEach(td=>bindTip(td, decodeURIComponent(td.dataset.t)));
+    document.querySelectorAll('#mx-how > div').forEach(d=>d.classList.toggle('on',d.dataset.m===M));
   }
   document.querySelectorAll('button.mr').forEach(b=>b.addEventListener('click',()=>{R=b.dataset.r; document.querySelectorAll('button.mr').forEach(x=>x.setAttribute('aria-pressed',x===b)); draw();}));
   document.querySelectorAll('button.mc').forEach(b=>b.addEventListener('click',()=>{C=b.dataset.c; document.querySelectorAll('button.mc').forEach(x=>x.setAttribute('aria-pressed',x===b)); draw();}));
+  document.querySelectorAll('button.mm').forEach(b=>b.addEventListener('click',()=>{M=b.dataset.m; document.querySelectorAll('button.mm').forEach(x=>x.setAttribute('aria-pressed',x===b)); draw();}));
   draw();
 })();
 
@@ -775,7 +808,7 @@ function inkOn(v,mx){ return heatPct(v,mx)>48 ? 'var(--box)' : 'var(--ink)'; }
     p:F.p_2F_vs_rest, theme2:F.twoF_theme2, theme2All:F.all_theme2};
   document.querySelectorAll('[data-k4]').forEach(el=>el.textContent=k4[el.dataset.k4]);
   const mxS=Math.max(...F.rows.map(r=>r.stamps)), rate=r=>100*r.posts/r.stamps, mxR=Math.max(...F.rows.map(rate))*1.15;
-  let h=`<div class="hd"></div><div class="hd">① スタンプ数<small>そのエリアで押されたスタンプ</small></div><div class="hd">② 投稿の割合<small>スタンプ 100 個あたりの投稿</small></div><div class="hd">③ テーマに届いた割合<small>そのエリアの投稿のうち</small></div>`;
+  let h=`<div class="hd"></div><div class="hd">① スタンプ数<small>当該エリアでの取得数</small></div><div class="hd">② 投稿率<small>スタンプ 100 個あたりの投稿数</small></div><div class="hd">③ テーマ到達率<small>当該エリアの投稿のうち</small></div>`;
   F.rows.forEach((r,i)=>{
     const f=i===0?'f':''; const th=100*r.reached/r.posts;
     const cell=(w,val,sub,tip,ref)=>`<div class="cl ${f}" data-t="${encodeURIComponent(tip)}"><div class="tr">${ref!=null?`<div class="rf" style="left:${ref}%"></div>`:''}<div class="bb ${f}" style="width:${Math.max(1,w)}%"></div></div><div class="vv"><b>${val}</b> ${sub}</div></div>`;
@@ -789,7 +822,7 @@ function inkOn(v,mx){ return heatPct(v,mx)>48 ? 'var(--box)' : 'var(--ink)'; }
   // スタンプと投稿の関係
   const R=D5, tot=R.both+R.stampOnly+R.postOnly;
   const st=document.getElementById('stack');
-  const segs=[['b',R.both,'両方'],['s',R.stampOnly,'スタンプだけ'],['p',R.postOnly,'投稿だけ']];
+  const segs=[['b',R.both,'両方'],['s',R.stampOnly,'スタンプのみ'],['p',R.postOnly,'投稿のみ']];
   st.innerHTML=segs.map(([c,n,l])=>`<div class="${c}" style="width:${100*n/tot}%" data-t="${encodeURIComponent(l+'：'+n+' 人')}"><b>${n}</b></div>`).join('');
   st.insertAdjacentHTML('afterend', `<div class="legend">${segs.map(([c,n,l])=>`<span class="k"><i class="sq" style="background:${c==='b'?'var(--accent)':c==='s'?'var(--muted)':'var(--panel)'};${c==='p'?'outline:1px solid var(--rule)':''}"></i>${l} ${n} 人</span>`).join('')}</div>`);
   st.querySelectorAll('div').forEach(d=>bindTip(d, decodeURIComponent(d.dataset.t)));
@@ -807,7 +840,7 @@ const POSTS=[{"id": "D022", "at": "2026-11-20 18:20", "area": "2F", "zone": "北
   [['2F','2 階（北館2F ステージ・南館2F ワークショップ）'],['S1','南館 1F（PARKSIDE）']].forEach(([k,lab])=>{
     const ps=POSTS.filter(p=>p.area===k), n=D4.rows.find(r=>r.g===k).posts;
     const g=document.createElement('div'); g.className='pgrp';
-    g.innerHTML=`<h4>${lab}<small>投稿 ${n} 件のうち、テーマに届いた ${ps.length} 件</small></h4><div class="posts"></div>`;
+    g.innerHTML=`<h4>${lab}<small>投稿 ${n} 件中、テーマ到達 ${ps.length} 件</small></h4><div class="posts"></div>`;
     const box=g.querySelector('.posts');
     ps.forEach(p=>{ const a=document.createElement('article'); a.className='post'+(p.themes.length?' hit':'')+(p.target?'':' ann');
       const chips=p.themes.length?p.themes.map(x=>`<span class="t${'①②③'.indexOf(x[0])+1}">${esc(x)}</span>`).join(''):`<span class="off">${p.target?'テーマ外':'出展者・出演者の告知（分析の対象外）'}</span>`;
