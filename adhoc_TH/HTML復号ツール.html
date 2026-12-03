@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HTML復号ツール</title>
+<style>
+:root{color-scheme:light dark;--ink:light-dark(#000,#f4f4f4);--sub:light-dark(#555,#b4b4b4);--bg:light-dark(#fff,#0c0c0c);--panel:light-dark(#f2f2f2,#161616);--rule:light-dark(#ddd,#2c2c2c);--accent:light-dark(#9b2fd4,#c77bf5)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.8 "Zen Kaku Gothic New","Meiryo",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:48px 24px 64px}
+h1{font-size:28px;font-weight:900;margin:0 0 4px;letter-spacing:-.015em}
+.lead{color:var(--sub);margin:0 0 28px}
+ol{padding:0;margin:0;list-style:none;counter-reset:s}
+li{border-top:2px solid var(--ink);padding:16px 0 22px;counter-increment:s}
+li::before{content:counter(s);font-weight:800;color:var(--accent);margin-right:10px}
+label{font-weight:700}
+input[type=password],input[type=file]{display:block;margin-top:8px;font:inherit;padding:8px 10px;border:1.5px solid var(--ink);border-radius:0;background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box}
+button{font:inherit;font-weight:700;background:var(--ink);color:var(--bg);border:0;border-radius:0;padding:10px 22px;cursor:pointer}
+button:hover{background:var(--accent);color:#fff}
+.note{font-size:13px;color:var(--sub);margin:6px 0 0}
+#log{margin-top:24px;background:var(--panel);padding:14px 16px;font-size:13px;white-space:pre-wrap;min-height:3em}
+.ok{color:var(--accent);font-weight:700}
+</style></head><body><div class="wrap">
+<h1>HTML復号ツール</h1>
+<p class="lead">パスワードで保護したレポートHTMLを、修正のために暗号化前の状態に戻す。処理はこのブラウザの中だけで行い、パスワードはどこにも送らない・保存しない。</p>
+<ol>
+<li><label for="files">暗号化されたHTMLを選ぶ（複数可）</label>
+<input id="files" type="file" accept=".html" multiple>
+<p class="note">adhoc_TH の CS2026_投稿分析.html／CS2026_回遊性分析.html／CS2026_投稿分析_プレゼン.html など。暗号化されていないファイルは飛ばす。</p></li>
+<li><label for="pw">パスワード</label>
+<input id="pw" type="password" autocomplete="off"></li>
+<li><button id="go" type="button">復号して保存する</button>
+<p class="note">保存先のフォルダを選ぶ画面が出るので、adhoc_TH の中の <b>_plain</b> フォルダを選ぶ（GitHub に上がらない設定済み）。同じファイル名で保存する。保存先を選べないブラウザでは、ダウンロードフォルダに保存する。</p></li>
+</ol>
+<div id="log" role="status" aria-live="polite"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id), log=m=>{$('log').textContent+=m+'\n'};
+const u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+function parse(src){
+  const m=src.match(/const D=\{s:"([^"]+)",i:"([^"]+)",c:"([^"]+)",n:(\d+)\}/);
+  return m?{s:m[1],i:m[2],c:m[3],n:+m[4]}:null;
+}
+async function decrypt(D,pw){
+  const k0=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+  const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u(D.s),iterations:D.n,hash:'SHA-256'},k0,{name:'AES-GCM',length:256},false,['decrypt']);
+  return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u(D.i)},k,u(D.c)));
+}
+$('go').addEventListener('click',async()=>{
+  $('log').textContent='';
+  const files=[...$('files').files], pw=$('pw').value;
+  if(!files.length){log('HTMLを選んでください。');return}
+  if(!pw){log('パスワードを入力してください。');return}
+  let dir=null;
+  if(window.showDirectoryPicker){
+    try{dir=await showDirectoryPicker({id:'cs2026plain',mode:'readwrite'})}
+    catch(e){log('保存先の選択が取り消されました。');return}
+  }
+  let n=0;
+  for(const f of files){
+    const D=parse(await f.text());
+    if(!D){log('飛ばした（暗号化されていない）：'+f.name);continue}
+    let h;
+    try{h=await decrypt(D,pw)}catch(e){log('復号できない（パスワードが違う可能性）：'+f.name);continue}
+    if(dir){
+      const fh=await dir.getFileHandle(f.name,{create:true});
+      const w=await fh.createWritable(); await w.write(h); await w.close();
+    }else{
+      const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([h],{type:'text/html'}));a.download=f.name;a.click();
+    }
+    n++; log('保存した：'+f.name+'（'+Math.round(h.length/1024)+' KB）');
+  }
+  $('pw').value='';
+  if(n) log('\n'+n+' 件を保存した。Claude に「_plain に置いた」と伝えてください。');
+});
+</script></body></html>
