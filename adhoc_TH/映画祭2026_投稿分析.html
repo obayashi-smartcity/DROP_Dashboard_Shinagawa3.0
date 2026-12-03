@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>映画祭2026_投稿分析</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-sankey@0.12.3/dist/d3-sankey.min.js"></script>
+<style>
+
+:root{
+  color-scheme:light dark;
+  --ink:light-dark(#000000,#f4f4f4);
+  --sub:light-dark(#555555,#b4b4b4);
+  --bg:light-dark(#ffffff,#0c0c0c);
+  --panel:light-dark(#f2f2f2,#161616);
+  --rule:light-dark(#dddddd,#2c2c2c);
+  --box:light-dark(#ffffff,#141414);
+  --accent:light-dark(#9b2fd4,#c77bf5);
+  --accent2:#ba42f2;
+  --accent-wash:light-dark(#f5eafc,#25132f);
+  --muted:light-dark(#b4bbbf,#5b666c);
+  --t1:light-dark(#257de0,#338ced);
+  --t2:light-dark(#f47230,#e76624);
+  --t3:light-dark(#00b894,#00a888);
+}
+*{box-sizing:border-box;border-radius:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New",system-ui,"Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;font-weight:400;font-size:16px;line-height:1.85;word-break:auto-phrase;line-break:strict}
+h1,h2,h3,h4{font-weight:900;letter-spacing:-.015em;text-wrap:balance;margin:0}
+p{max-width:980px}
+b{font-weight:700}
+.wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+.big{font-family:"Outfit","Zen Kaku Gothic New",sans-serif;font-weight:800}
+.nowrap{white-space:nowrap}
+
+/* トップの帯：ライトは薄いグレー＋下端の黒い太線、ダークは黒 */
+.band{background:light-dark(#f2f2f2,#000000);border-bottom:4px solid var(--ink);padding:84px 0 52px}
+.band .label{font-size:14px;font-weight:700;display:flex;align-items:center;gap:10px}
+.band .label::before{content:"";width:12px;height:12px;background:var(--accent);display:inline-block}
+.band h1{font-size:46px;line-height:1.35;margin:22px 0 0;max-width:1000px}
+.band h1 .sub{display:block;font-size:24px;line-height:1.55;margin-top:14px;font-weight:700}
+.band .lede{font-size:17px;margin:28px 0 0}
+.band .lede b{background:linear-gradient(transparent 60%,var(--accent-wash) 60%)}
+.counts{display:flex;flex-wrap:wrap;border-top:2px solid var(--ink);margin-top:40px;width:fit-content;max-width:100%}
+.counts .c{padding:14px 28px 4px 0;margin-right:28px;border-right:1px solid var(--rule)}
+.counts .c:last-child{border-right:0;margin-right:0}
+.counts .l{font-size:13px;font-weight:700;color:var(--sub);white-space:nowrap}
+.counts .v{font-family:"Outfit",sans-serif;font-weight:800;font-size:26px;line-height:1.3}
+.counts .v small{font-family:"Zen Kaku Gothic New",sans-serif;font-size:13px;font-weight:700;margin-left:3px}
+.counts .v.acc{color:var(--accent)}
+.counts .d{font-size:12.5px;color:var(--sub);white-space:nowrap}
+.scope{font-size:13px;color:var(--sub);margin-top:18px}
+
+/* 太い区切り線 */
+hr.thick{height:12px;border:0;margin:0;background:var(--ink)}
+hr.thick.acc{background:var(--accent)}
+
+/* セクション */
+section{padding:96px 0}
+section.alt{background:var(--panel)}
+.chap{display:flex;align-items:center;gap:10px;font-family:"Outfit",sans-serif;font-weight:800;font-size:15px;color:var(--accent);letter-spacing:.04em}
+.chap::before{content:"";width:12px;height:12px;background:var(--accent)}
+section h2.sec{font-size:36px;line-height:1.4;margin-top:14px}
+section h2.sec::after{content:"";display:block;width:72px;height:6px;background:var(--ink);margin-top:22px}
+.sec-lede{font-size:16.5px;margin:26px 0 40px}
+.card{border-top:2px solid var(--ink);padding:20px 0 0;margin-top:44px}
+.grid2>.card{margin-top:0}
+.card h3{font-size:20px;line-height:1.5;margin-bottom:6px}
+.cap{font-size:13px;color:var(--sub);margin:0 0 18px}
+.note{font-size:13px;color:var(--sub)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:44px}
+
+/* 確認できること・仮説 */
+.blk{display:grid;grid-template-columns:9em 1fr;gap:20px;padding:20px 24px;margin-top:36px;background:var(--panel);border-left:6px solid var(--ink)}
+section.alt .blk{background:var(--box)}
+.blk.hyp{border-left-color:var(--accent)}
+.blk .tag{align-self:start;justify-self:start;background:var(--ink);color:var(--bg);font-size:13px;font-weight:700;padding:3px 12px;white-space:nowrap}
+.blk.hyp .tag{background:var(--accent);color:#fff}
+.blk p{margin:0}
+.blk+.blk{margin-top:12px}
+
+/* 強調ブロック（まとめると・企画への示唆） */
+.em{background:var(--box);border:2px solid var(--ink);border-top:8px solid var(--accent);padding:40px 44px 36px}
+.em>h2{font-size:32px;display:flex;align-items:center;gap:14px}
+.em>h2::before{content:"";width:16px;height:16px;background:var(--accent);flex:none}
+.em .lead{font-size:16.5px;margin:16px 0 0}
+.sum{display:grid;grid-template-columns:repeat(4,1fr);margin-top:30px;border-top:2px solid var(--ink)}
+.sum .s{padding:18px 22px 4px 0;margin-right:22px;border-right:1px solid var(--rule)}
+.sum .s:last-child{border-right:0;margin-right:0}
+.sum .big{font-size:34px;line-height:1.25}
+.sum .big small{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:14px;margin-left:2px}
+.sum .big.acc{color:var(--accent)}
+.sum h4{font-size:16px;margin:8px 0 6px;line-height:1.55}
+.sum p{font-size:13.5px;color:var(--sub);margin:0}
+.ideas{margin-top:30px}
+.idea{display:grid;grid-template-columns:19em 1fr;gap:32px;border-left:6px solid var(--accent);padding:22px 0 22px 24px;border-top:1px solid var(--rule)}
+.idea:first-child{border-top:0}
+.idea .nm .k{font-family:"Outfit",sans-serif;font-weight:800;font-size:14px;color:var(--accent);display:block;letter-spacing:.04em}
+.idea .nm h3{font-size:21px;line-height:1.5;margin-top:4px}
+.idea .nm .t{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:700;border:1.5px solid var(--ink);padding:1px 10px}
+.idea p{margin:0 0 10px}
+.idea .ev{font-size:13.5px;color:var(--sub);border-top:1px solid var(--rule);padding-top:10px}
+.idea .ev b{color:var(--ink)}
+
+/* 表 */
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:10px 10px;border-bottom:1px solid var(--rule);text-align:right;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left;white-space:nowrap}
+th{font-weight:700;color:var(--sub);font-size:13px;border-bottom:2px solid var(--ink);white-space:nowrap}
+tr.hl td{background:var(--accent-wash)}
+tr.ref td{color:var(--sub)}
+table.txt td{text-align:left;vertical-align:top}
+
+/* グラフ */
+.hbar .row{display:grid;grid-template-columns:var(--lw,13em) 1fr 7em;align-items:center;gap:12px;height:38px}
+.hbar .lab{font-size:14px;text-align:right;white-space:nowrap}
+.hbar .track{position:relative;height:100%;border-left:2px solid var(--ink)}
+.hbar .gl{position:absolute;top:0;bottom:0;width:1px;background:var(--rule)}
+.hbar .ref{position:absolute;top:2px;bottom:2px;width:0;border-left:2px dashed var(--ink)}
+.hbar .bar{position:absolute;left:0;top:50%;transform:translateY(-50%);height:18px;background:var(--muted)}
+.hbar .bar.focus{background:var(--accent)}
+.hbar .val{font-size:13px;white-space:nowrap}
+.hbar .val b{font-family:"Outfit",sans-serif;font-weight:800;font-size:16px}
+.hbar .val small{color:var(--sub)}
+.cols{display:flex;align-items:flex-end;gap:10px;height:210px;border-bottom:2px solid var(--ink);padding:0 4px}
+.cols .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;cursor:default}
+.cols .c .b{width:100%;max-width:24px;background:var(--muted)}
+.cols .c .b.focus{background:var(--accent)}
+.cols .c .t{font-family:"Outfit",sans-serif;font-weight:800;font-size:14px;margin-bottom:4px}
+.xl{display:flex;gap:10px;padding:6px 4px 0}
+.xl span{flex:1;text-align:center;font-size:13px;color:var(--sub);font-family:"Outfit",sans-serif}
+.heat td{text-align:center;min-width:56px;font-family:"Outfit",sans-serif;font-weight:600}
+.heat td.z{text-align:left;font-family:inherit;font-weight:700;white-space:nowrap}
+.heat td.cell{border:2px solid var(--bg)}
+section.alt .heat td.cell{border-color:var(--panel)}
+.heat th{text-align:center}
+.types{display:grid;grid-template-columns:14em 1fr 1fr;gap:10px;font-size:14px}
+.types .h{color:var(--sub);font-size:13px;font-weight:700;align-self:end}
+.types .rh{font-size:14px;font-weight:700;align-self:center}
+.types .box{padding:16px 18px;background:var(--panel);min-height:92px}
+.types .box .big{font-size:32px}
+.types .box .big small{font-family:"Zen Kaku Gothic New",sans-serif;font-size:14px;font-weight:700;margin-left:2px}
+.types .box.focus{background:var(--accent-wash);outline:3px solid var(--accent);outline-offset:-3px}
+.types .box.focus .big{color:var(--accent)}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:8px 12px;opacity:0;transition:opacity .08s;max-width:320px;z-index:9;line-height:1.55}
+
+/* 切り替え・開閉のボタン */
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}
+button.tg,button.sw{font:inherit;font-weight:700;font-size:13.5px;background:var(--ink);color:var(--bg);border:0;padding:9px 18px;cursor:pointer;white-space:nowrap}
+button.sw{background:transparent;color:var(--ink);border:1.6px solid var(--ink);padding:7.4px 16.4px}
+button.sw[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+button.tg:hover,button.sw:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.fold-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.fold-body{display:none;margin-top:20px}
+/* 代表的な投稿 */
+.posts-fold{margin-top:36px;border-top:2px solid var(--ink);padding-top:20px}
+.posts-fold .fold-head h3{margin:0;font-size:18px}
+.posts-fold .fold-head p{margin:4px 0 0;font-size:13px;color:var(--sub)}
+.posts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+@media (max-width:1000px){.posts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.posts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pgrp+.pgrp{margin-top:32px}
+.pgrp h4{font-size:16px;margin:0 0 12px;display:flex;align-items:baseline;gap:12px}
+.pgrp h4 small{font-size:13px;font-weight:700;color:var(--sub)}
+.post{background:var(--box);border:2px solid var(--rule);display:flex;flex-direction:column}
+.post.hit{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.post.ann{border-style:dashed}
+.post .who{font-size:11.5px;line-height:1.5;color:var(--sub)}
+.post .who b{color:var(--ink);font-weight:700}
+.post .th span.off{border-color:var(--rule);color:var(--sub)}
+.post img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--panel)}
+.post .pb{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.post .where{font-size:12px;font-weight:700;line-height:1.5;letter-spacing:.02em}
+.post .where b{display:inline-block;white-space:nowrap;background:var(--accent);color:#fff;padding:0 6px;margin-right:6px;font-weight:700}
+.post .where i{font-style:normal}
+/* 本文は写真に重ねる：下から黒のグラデーションを敷き、白文字＋影で、どの写真でも読めるようにする */
+.post .ph{position:relative;overflow:hidden;background:#000}
+.post .ph blockquote{position:absolute;left:0;right:0;bottom:0;margin:0;padding:44px 12px 10px;color:#fff;font-size:13px;line-height:1.5;font-weight:700;
+  background:linear-gradient(to top,rgba(0,0,0,.88) 0%,rgba(0,0,0,.78) 45%,rgba(0,0,0,.45) 75%,rgba(0,0,0,0) 100%);
+  text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 1px rgba(0,0,0,.9)}
+.post .ph blockquote span{display:block}
+.post .th{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto}
+.post .th span{border:1.5px solid var(--accent);color:var(--accent);font-size:11px;line-height:1.5;font-weight:700;padding:1px 6px}
+.post .th span.t1{border-color:var(--t1);color:var(--t1)}.post .th span.t2{border-color:var(--t2);color:var(--t2)}.post .th span.t3{border-color:var(--t3);color:var(--t3)}
+.post .why{font-size:11px;line-height:1.5;color:var(--sub)}
+.fold-body.open{display:block}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--sub);margin-top:10px;align-items:center}
+.legend .k{display:inline-flex;align-items:center;gap:8px}
+.legend i{display:inline-block;width:34px;height:0;border-top:6px solid var(--accent)}
+.legend i.g{border-top-color:var(--muted)}
+.legend i.d{border-top:2px dashed var(--muted)}
+ul.facts{margin:6px 0 0;padding-left:1.2em}
+ul.facts li{margin:6px 0;max-width:980px}
+.seg-x{margin-top:-6px;align-items:center}
+.seg-lab{font-size:13px;font-weight:700;margin-right:4px}
+/* データと集計の決め（共通部品） */
+.ref-body{display:none;margin-top:18px}
+.ref-body.open{display:block}
+.ref-lede{font-size:14px;line-height:1.8;color:var(--sub);max-width:980px;margin:0 0 8px}
+.datanote{padding:22px 0 26px;border-bottom:1px solid var(--rule)}
+.dn-head{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.dn-head h2{margin:0;font-size:15px;font-weight:700;letter-spacing:0}
+.dn-body{display:none;grid-template-columns:8em minmax(0,980px);gap:10px 24px;margin:18px 0 0;font-size:13px;line-height:1.75}
+.dn-body.open{display:grid}
+.dn-body dt{font-weight:700}
+.dn-body dd{margin:0;color:var(--sub)}
+@media (max-width:640px){.dn-body{grid-template-columns:1fr;gap:2px}.dn-body dd{margin-bottom:10px}}
+footer{padding:20px 0 64px;font-size:13px;color:var(--sub)}
+@media (max-width:860px){.wrap{padding:0 20px}.band h1{font-size:30px}section h2.sec{font-size:27px}.grid2,.sum{grid-template-columns:1fr}.sum .s{border-right:0;border-bottom:1px solid var(--rule);margin-right:0}.idea{grid-template-columns:1fr;gap:10px}.blk{grid-template-columns:1fr;gap:8px}.hbar .row{grid-template-columns:9em 1fr 6em}.types{grid-template-columns:7em 1fr 1fr}}
+@media print{section.alt{background:none}.card,.em,.idea{break-inside:avoid}.fold-body{display:block}button.tg{display:none}}
+
+/* 愛着の3要素の色（CS2026 の3テーマと同じ3色を、①②③の識別にだけ使う） */
+:root{--e1:var(--t1);--e2:var(--t2);--e3:var(--t3)}
+.sum.s5{grid-template-columns:repeat(4,1fr)}
+.sum .k{font-size:12.5px;font-weight:700;color:var(--sub);display:block}
+/* 要素のカード */
+.tcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:40px}
+.tc{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:0;min-width:0;border-top:6px solid var(--c);padding-top:16px}
+.tc .big{font-size:44px;line-height:1.1;color:var(--c)}
+.tc .big small{font-family:"Zen Kaku Gothic New",sans-serif;font-size:14px;font-weight:700;color:var(--sub);margin-left:4px}
+.tc .nm{font-size:14px;font-weight:700;white-space:nowrap;margin-top:6px}
+.tc h3{font-size:18px;line-height:1.5;margin:12px 0 6px}
+.tc>p{font-size:13.5px;line-height:1.7;color:var(--sub);margin:0 0 14px}
+.tc .bars h4{font-size:12.5px;margin:12px 0 4px;color:var(--sub)}
+.tc .br{display:grid;grid-template-columns:9.3em 1fr 2em;align-items:center;gap:8px;font-size:12.5px;height:22px}
+.tc .br .l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tc .br .t{height:10px;background:var(--panel);position:relative}
+section.alt .tc .br .t{background:var(--box)}
+.tc .br .t i{position:absolute;left:0;top:0;bottom:0;background:var(--c)}
+.tc .br .v{font-family:"Outfit",sans-serif;font-weight:800;text-align:right}
+.tc .exw{margin-top:18px;align-self:start;min-width:0}
+.tc .ex .post{min-width:0}
+.tc .ex{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:14px}
+.tc .exw[hidden],#ex-more[hidden],#ex-more-w[hidden]{display:none}
+.tc .exm{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:12px}
+.tc .exn{font-size:12.5px;color:var(--sub);margin-top:8px}
+@media print{.tc .exw[hidden]{display:block}}
+.tc .zero{font-size:13.5px;color:var(--sub);background:var(--panel);padding:14px 16px;line-height:1.7}
+section.alt .tc .zero{background:var(--box)}
+.tc.off{--c:var(--muted)}
+.tc.off .big{color:var(--ink)}
+@media (max-width:1100px){.tcards{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.tcards{grid-template-columns:1fr}}
+.tc .ex .post .ph blockquote{font-size:12.5px;line-height:1.5;padding:40px 12px 10px}
+.tc .ex .post .ph blockquote .cl{white-space:pre-line;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden;max-height:9em}
+.tc .ex .post .pb{height:152px;flex:none;gap:5px;overflow:hidden}
+.tc .ex .post .where{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tc .ex .post .th{margin-top:0;height:50px;align-content:flex-start;overflow:hidden}
+.tc .ex .post .why{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.post .th span.e1{border-color:var(--e1);color:var(--e1)}.post .th span.e2{border-color:var(--e2);color:var(--e2)}.post .th span.e3{border-color:var(--e3);color:var(--e3)}
+.post .ph a.ol{position:absolute;top:8px;left:8px;color:#fff;font-size:11.5px;font-weight:700}
+/* 判定基準 */
+.crit{margin-top:18px;border-top:2px solid var(--ink)}
+.crit .row{display:grid;grid-template-columns:15em 1fr;gap:24px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.crit .row .h{border-left:6px solid var(--c);padding-left:12px;font-weight:700;white-space:nowrap}
+.crit .row .h small{display:block;font-weight:400;color:var(--sub);font-size:12.5px;white-space:normal}
+.crit .sh{display:inline-block;background:var(--ink);color:var(--bg);font-size:12px;font-weight:700;padding:1px 10px;margin:0 0 6px}
+.crit ul{margin:0 0 10px;padding:0;list-style:none;font-size:14px}
+.crit li{position:relative;padding-left:20px;margin:3px 0}
+.crit li::before{content:"";position:absolute;left:0;top:.85em;width:12px;height:3px;background:var(--c)}
+/* サンキー */
+#sk{width:100%;height:auto;display:block}
+#sk text{font-family:"Zen Kaku Gothic New",sans-serif;font-size:13px;fill:var(--ink)}
+#sk .colh{font-weight:700;fill:var(--sub);font-size:12.5px}
+#sk .lnk{fill:none}
+/* ネットワーク（行動×コンテンツ） */
+#cn{width:100%;height:auto;display:block}
+#cn text{font-family:"Zen Kaku Gothic New",sans-serif;font-size:13px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+section.alt #cn text{stroke:var(--panel)}
+/* 散布図 */
+#sc{width:100%;height:auto;display:block}
+#sc text{font-family:"Zen Kaku Gothic New",sans-serif;font-size:12.5px;fill:var(--ink)}
+#sc .ax{fill:var(--sub);font-family:"Outfit",sans-serif;font-size:12px}
+#sc .q{fill:var(--sub);font-size:12px;font-weight:700}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:10px}
+.tri h4{font-size:15px;margin:0 0 8px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+.tri p{font-size:13.5px;margin:4px 0}
+.tri .lyr{font-size:12px;color:var(--sub);font-weight:700;margin-top:10px}
+@media (max-width:860px){.tri{grid-template-columns:1fr}.crit .row{grid-template-columns:1fr}}
+td .sw{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+</style>
+</head>
+<body>
+<div id="tip"></div>
+
+<header class="band">
+  <div class="wrap">
+    <div class="label">投稿分析｜品川国際映画祭2026 一般の投稿 38 件から、街への愛着を読む</div>
+    <h1>「いつもの品川」が違って見える体験が、愛着の入口となっている可能性
+      <span class="sub">愛着は「街の見え方・気持ちの変化」に集中し、再訪・滞在は毎年来る人の言葉に限られる。関わり・発信の意向は投稿に現れなかった</span></h1>
+    <p class="lede">一般の投稿 38 件のうち、街への愛着の関心・意向が書かれた投稿は <b>18 件（47%）</b>、投稿者 18 人中 9 人である。そのうち 13 件が ① 街の見え方・気持ちの変化で、10 件が「品川の見方が変わる」。10 件中 9 件は「いつもの」「通い慣れた」「働く場所」など、ふだんの品川との対比で書かれている。</p>
+    <div class="counts">
+      <div class="c"><div class="l">一般の投稿</div><div class="v">38<small>件</small></div><div class="d">投稿者 18 人（運営を除く）</div></div>
+      <div class="c"><div class="l">愛着に届いた投稿</div><div class="v acc">18<small>件</small></div><div class="d">47%（投稿者 9 人）</div></div>
+      <div class="c"><div class="l">① 街の見え方・気持ちの変化</div><div class="v" style="color:var(--e1)">13<small>件</small></div><div class="d">投稿者 8 人</div></div>
+      <div class="c"><div class="l">② 再訪・滞在の意向</div><div class="v" style="color:var(--e2)">6<small>件</small></div><div class="d">投稿者 3 人</div></div>
+      <div class="c"><div class="l">③ 関わり・発信の意向</div><div class="v" style="color:var(--e3)">0<small>件</small></div><div class="d">投稿者 0 人</div></div>
+    </div>
+    <div class="scope">愛着の要素は「映画祭2025_共起NW_261105」の第 4 層「愛着の関心・意向」のノードを 3 つにまとめたもの。判定は投稿本文だけによる分析者の一次案（人による確認前）。</div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="em">
+      <h2>まとめると</h2>
+      <p class="lead">愛着に届いた投稿の多くは、映画祭の上映・光・音楽にふれて「いつもの品川」が違って見えたことを書いている。一方、景色を「きれい」と眺めるだけの投稿は愛着に届いておらず、人に伝える・関わるといった意向は 1 件も現れなかった。</p>
+      <div class="sum">
+        <div class="s"><span class="k">1 ｜ 現状</span><div class="big acc">18<small>/ 38 件</small></div><h4>愛着に届いた投稿は半数弱</h4><p>投稿者では 18 人中 9 人。複数回投稿した人では 10 人中 6 人、1 回だけの人では 8 人中 3 人</p></div>
+        <div class="s"><span class="k">2 ｜ 発見</span><div class="big" style="color:var(--e1)">10<small>/ 13 件</small></div><h4>① は「品川の見方が変わる」が中心</h4><p>① に届いた 13 件のうち 10 件。感じたことは「特別」が 6 件</p></div>
+        <div class="s"><span class="k">3 ｜ 発見</span><div class="big">0<small>/ 5 件</small></div><h4>「きれい」で終わる投稿は届かない</h4><p>「きれい」と書いた 5 件はいずれも愛着に届いていない。「特別」は 7 件中 6 件が届いた</p></div>
+        <div class="s"><span class="k">4 ｜ 課題</span><div class="big">0<small>件</small></div><h4>③ 関わり・発信の意向が現れない</h4><p>人に話したい・応援したい・誰かを連れてきたいは 0 件。その場の人と感情を共有した投稿（2 件）も、外へ向かう言葉にはなっていない</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="thick">
+
+<!-- 01 -->
+<section class="alt">
+  <div class="wrap">
+    <div class="chap">01</div>
+    <h2 class="sec">3 つの愛着の要素は、それぞれ何から生まれたか</h2>
+    <p class="sec-lede">共起NW資料（映画祭2025_共起NW_261105）の「愛着の関心・意向」のノードを、分析ルール（5.3）の区分に合わせて 3 つの要素にまとめ、投稿ごとに判定した。カードの棒は、その要素に届いた投稿のうち、各コンテンツ・行動・感じたことが出た件数である。</p>
+    <div class="fold-head" style="border-top:2px solid var(--ink);padding-top:18px">
+      <div><h3 style="font-size:18px;margin:0">「愛着に届いた」の判定基準</h3><p class="note" style="margin:4px 0 0">共起NW資料の第 4 層の定義と、3 要素へのまとめ方</p></div>
+      <button class="tg" type="button" aria-expanded="false" aria-controls="crit">表示する ＋</button>
+    </div>
+    <div class="fold-body" id="crit">
+      <div class="crit">
+        <div class="row" style="--c:var(--ink)"><div class="h">共通の条件<small>4 層の第 4 層「愛着の関心・意向」</small></div><div>
+          <span class="sh">対象</span><ul><li>街・地域・エリア（品川、セントラルガーデン、映画祭の場）と、その関わり方</li></ul>
+          <span class="sh">時点と語尾</span><ul><li>体験のあとに続く関心・意向である</li><li>「なる」「変わる」「感じる」「思う」「〜たい」で言い切れる</li><li>本文に書かれたものだけ（写真や推論では付けない）。映画祭そのものへの感想だけのものは入れない</li></ul></div></div>
+        <div class="row" style="--c:var(--e1)"><div class="h">① 街の見え方・気持ちの変化<small>品川の見え方や、品川への気持ちが変わった</small></div><div><span class="sh">ノード</span><ul id="crit-e1"></ul></div></div>
+        <div class="row" style="--c:var(--e2)"><div class="h">② 再訪・滞在の意向<small>また来たい、もっと居たい、毎年の楽しみ</small></div><div><span class="sh">ノード</span><ul id="crit-e2"></ul><p class="note" style="margin:0">「毎年の楽しみになる」は今回追加した想定外ノード。「今年も」「毎年恒例」「風物詩」「待ってました」を含む（分析ルール 5.3 で「再訪・滞在」に入れる表現）</p></div></div>
+        <div class="row" style="--c:var(--e3)"><div class="h">③ 関わり・発信の意向<small>人に伝える、誘う、応援する、参加する</small></div><div><span class="sh">ノード</span><ul id="crit-e3"></ul></div></div>
+      </div>
+    </div>
+    <div class="fold-head" style="border-top:2px solid var(--ink);padding-top:18px;margin-top:40px">
+      <div><h3 style="font-size:18px;margin:0">各要素の投稿</h3><p class="note" style="margin:4px 0 0">4 つの列の投稿をまとめて表示する（全体公開の投稿のみ。各列最大 10 件）</p></div>
+      <button class="tg" type="button" id="ex-tg" aria-expanded="false">投稿を表示する ＋</button>
+    </div>
+    <div class="tcards" id="tcards"></div>
+    <div id="ex-more-w" hidden style="margin-top:18px"><button class="sw" type="button" id="ex-more"></button></div>
+    <p class="note" style="margin-top:22px">1 件が ① と ② の両方に届くことがある（1 件）。感じたこと ＝ 分析ルール 5.3 の選択肢（心地よい・あたたかい・楽しい・わくわく・特別・きれい・癒される）に本文の表現をそろえたもの。投稿は「投稿を表示する」で 4 列まとめて開き、「さらに表示」で各列最大 10 件まで増やせる。載せるのは全体公開の投稿だけ。写真が表示できないときは、投稿の写真へのリンクを出す。</p>
+  </div>
+</section>
+
+<!-- 02 -->
+<section>
+  <div class="wrap">
+    <div class="chap">02</div>
+    <h2 class="sec">「特別」と感じた投稿が愛着に届き、「きれい」は届いていない</h2>
+    <p class="sec-lede">コンテンツ → 行動 → 感じたこと → 愛着の要素の流れを示す。色の付いた流れが愛着に届いた投稿、薄い流れが届かなかった投稿である。感じたことのうち「特別」は 7 件中 6 件が届いた一方、「きれい」は 5 件すべてが届いていない。「特別に変わる」のように、見え方の変化を書く表現と重なるため、差の一部は判定の仕方から生じている。</p>
+    <div class="card">
+      <h3>コンテンツ → 行動 → 感じたこと → 愛着の要素</h3>
+      <p class="cap">1 件の投稿に複数のノードがあるときは、重みを等分した（線の太さの合計 ＝ 38 件）。各列のノードは、愛着に届いた割合の高い順に上から並べた</p>
+      <svg id="sk" viewBox="0 0 1100 640" role="img" aria-label="サンキー図"></svg>
+      <div class="legend"><span class="k"><i style="border-top-color:var(--e1)"></i>① 街の見え方・気持ちの変化に届いた</span><span class="k"><i style="border-top-color:var(--e2)"></i>② 再訪・滞在の意向に届いた</span><span class="k"><i class="g"></i>愛着に届かなかった</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="alt">
+  <div class="wrap">
+    <div class="chap">03</div>
+    <h2 class="sec">次の企画のためのネットワーク：「眺める」だけでは届きにくい</h2>
+    <p class="sec-lede">行動とコンテンツが同じ投稿に出た組み合わせを線で結んだ。最も多いイルミネーション × 景色を眺める（9 件）は、愛着に届いたのが 3 件にとどまる。景色を眺めて届かなかった 9 件のうち 5 件は「きれい」で終わっている。一方、写真を撮る（2 件中 2 件）・瞬間に立ち会う（1 件中 1 件）・ゆっくり過ごす（5 件中 3 件）など、その場に身を置き、加わる行動の投稿は、届いた割合が相対的に高い（件数が少なく、傾向にとどまる）。</p>
+    <div class="seg" role="group" aria-label="愛着の要素">
+      <button class="sw" type="button" data-cn="all" aria-pressed="true">すべての愛着</button>
+      <button class="sw" type="button" data-cn="e1" aria-pressed="false">① 街の見え方・気持ちの変化</button>
+      <button class="sw" type="button" data-cn="e2" aria-pressed="false">② 再訪・滞在の意向</button>
+    </div>
+    <div class="card" style="margin-top:6px">
+      <h3>行動 × コンテンツ</h3>
+      <p class="cap">● ＝ 行動、■ ＝ コンテンツ。外側の薄い形 ＝ 投稿数、内側の形 ＝ 愛着に届いた投稿数。実線 ＝ 届いた投稿を含む組み合わせ、破線 ＝ 含まない組み合わせ。線の太さ ＝ 組み合わせの投稿数</p>
+      <svg id="cn" viewBox="0 0 1100 700" role="img" aria-label="行動とコンテンツのネットワーク"></svg>
+    </div>
+    <div class="fold-head" style="border-top:2px solid var(--ink);padding-top:18px;margin-top:40px">
+      <div><h3 style="font-size:18px;margin:0">届いた投稿にだけ出るもの・届かなかった投稿にだけ出るもの・両方に出るもの</h3></div>
+      <button class="tg" type="button" aria-expanded="false" aria-controls="tri">表示する ＋</button>
+    </div>
+    <div class="fold-body" id="tri"><div class="tri" id="tri-in"></div></div>
+  </div>
+</section>
+
+<!-- 04 -->
+<section>
+  <div class="wrap">
+    <div class="chap">04</div>
+    <h2 class="sec">件数 × 愛着への届き方：「景色を眺める」は多いが届きにくい</h2>
+    <p class="sec-lede">ノードごとに、出た投稿数（横）と、同じ投稿に愛着も出た割合（縦）を並べた。景色を眺めるは 14 件と最多だが、届いた割合は 36% で全体（47%）を下回る。右上のショートムービー・音楽ライブ・イルミネーションは、件数も届いた割合も全体を上回る。</p>
+    <div class="card">
+      <h3>ノードごとの、出た投稿数と愛着への到達</h3>
+      <p class="cap">紫 ＝ 景色を眺める。■ ＝ コンテンツ、● ＝ 行動。点線 ＝ 全体（38 件中 18 件、47%）。同じ位置のノードはまとめて表示</p>
+      <svg id="sc" viewBox="0 0 1100 560" role="img" aria-label="散布図"></svg>
+      <p class="note">k/n ＝ そのノードが出た投稿 n 件のうち、愛着も同じ投稿に出た件数 k。1〜3 件のノードは大小を読みすぎない。共起であり、因果は示さない。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 05 -->
+<section class="alt">
+  <div class="wrap">
+    <div class="chap">05</div>
+    <h2 class="sec">アンケートでは全員が再訪意欲の高まりを回答。投稿に再訪・滞在が現れたのは 3 人</h2>
+    <p class="sec-lede">特典応募時アンケートに答えた投稿者 13 人は、全員が「品川エリアへの再訪意欲が高まった」（とても 8 人・やや 5 人）と答えている。一方、投稿に再訪・滞在の言葉が出たのは 3 人で、愛着そのものが投稿に出なかった 4 人も、3 人が「とても高まった」と答えている。選択式で聞けば高く出る再訪意欲と、自分の言葉で書かれる愛着には差がある。</p>
+    <div class="card">
+      <h3>投稿者ごとの、投稿に出た愛着とアンケートの回答</h3>
+      <p class="cap">アンケートに答えた投稿者 13 人（運営を除く。投稿していない回答者 1 人は含めない）</p>
+      <table id="ut"><thead><tr><th>投稿に出た愛着</th><th>人数</th><th>再訪意欲：とても高まった</th><th>やや高まった</th><th>効果：街やセントラルガーデンの魅力を発見できた</th></tr></thead><tbody></tbody></table>
+      <p class="note" style="margin-top:12px">人数が少なく、統計的には確認できない。品川への愛着そのものをたずねる設問はなく、再訪意欲で代用している（分析ルール 7.2）。</p>
+    </div>
+  </div>
+</section>
+
+<hr class="thick acc">
+
+<section>
+  <div class="wrap">
+    <div class="em">
+      <h2>企画への示唆（仮説）</h2>
+      <p class="lead">件数が少ないため、いずれも次回の企画で確かめる仮説である。</p>
+      <div class="ideas">
+        <div class="idea"><div class="nm"><span class="k">案 1</span><h3>「いつもの品川」との対比を仕掛ける</h3><span class="t">① 街の見え方・気持ちの変化</span></div><div>
+          <p>愛着に届いた投稿の中心は「品川の見方が変わる」（10 件）で、10 件中 9 件がふだんの品川を書いたうえで違いを述べている。通勤路・オフィス前など「いつもの場所」が映画祭で変わる瞬間を、DROP のお題や会場の案内で示すと、見え方の変化を言葉にしやすくなる可能性がある。</p>
+          <p class="ev"><b>根拠</b>　品川の見方が変わる 10 / 38 件。「いつもの景色が特別に変わる」「いつもは働く場所 今は映画の場所」<br><b>検証指標</b>　「品川の見方が変わる」が出た投稿の割合、① の投稿者数</p></div></div>
+        <div class="idea"><div class="nm"><span class="k">案 2</span><h3>「眺める」景色に、視点を足す</h3><span class="t">① 街の見え方・気持ちの変化</span></div><div>
+          <p>景色を眺めるは最多の 14 件だが、届いたのは 5 件で、届かなかった 9 件のうち 5 件は「きれい」で終わる。写真を撮る（2 件中 2 件）、上から眺めたいという声（1 件）もある。撮影の視点や、高層ビル街と会場を一緒に見る場所を示し、「きれい」から「いつもと違う」への気づきを促す。</p>
+          <p class="ev"><b>根拠</b>　景色を眺める 5 / 14 件、「きれい」0 / 5 件、「特別」6 / 7 件。「空から眺めたら どんな感じだろう」<br><b>検証指標</b>　景色を眺める投稿のうち愛着に届いた割合</p></div></div>
+        <div class="idea"><div class="nm"><span class="k">案 3</span><h3>人に伝える・応援する入口をつくる</h3><span class="t">③ 関わり・発信の意向</span></div><div>
+          <p>関わり・発信の意向は 0 件だった。上映後の拍手や、知らない人と同じ場面で笑う体験（2 件）は書かれているが、人に話す・応援する言葉にはなっていない。作品への応援投票、感想を一言残す場、友人を誘う仕組みなど、その場の共感を外へ向ける入口を置く。</p>
+          <p class="ev"><b>根拠</b>　③ 0 / 38 件、その場の人と感情を共有する 2 件。「知らない誰かと、同じ場面で笑った。」<br><b>検証指標</b>　③ に届いた投稿の件数</p></div></div>
+        <div class="idea"><div class="nm"><span class="k">案 4</span><h3>「毎年の楽しみ」を育てる</h3><span class="t">② 再訪・滞在の意向</span></div><div>
+          <p>再訪・滞在の 6 件のうち 4 件は「今年も」「毎年恒例」「風物詩」で、書いたのは期間中に複数回投稿した 3 人に限られる。前年の投稿を振り返る展示や、期間中に再訪したくなる日替わりの企画で、初めての来場者にも「また来たい」を書く理由をつくる。</p>
+          <p class="ev"><b>根拠</b>　② 6 件・投稿者 3 人。「今年も待ってました！ 品川冬の風物詩！」<br><b>検証指標</b>　② の投稿者数、初めての来場者の ② の有無</p></div></div>
+        <div class="idea"><div class="nm"><span class="k">案 5</span><h3>席と食で、ステージを聴く時間を伸ばす</h3><span class="t">② 再訪・滞在の意向</span></div><div>
+          <p>ゆっくり過ごす（5 件中 3 件）と飲みながら観る・聴く（6 件中 3 件）の投稿から「品川に長くいたい」が出ている。一方、飲食だけの投稿（飲み食いする 1 件）は届いていない。ステージ前の席と温かい飲食を組み合わせ、居心地のよい滞在の時間をつくる。</p>
+          <p class="ev"><b>根拠</b>　「ここはもう少し、居心地よくいさせてください…」「年末のセントラルガーデンを心地よく過ごします」<br><b>検証指標</b>　ゆっくり過ごすが出た投稿の件数と、② の割合</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="thick">
+<aside class="datanote" aria-labelledby="dn-h">
+  <div class="wrap">
+    <div class="dn-head">
+      <h2 id="dn-h">データと集計の決め</h2>
+      <button class="tg" type="button" aria-expanded="false" aria-controls="dn-body">表示する ＋</button>
+    </div>
+    <dl class="dn-body" id="dn-body">
+      <dt>集計のルール</dt><dd>対象と除外は「品川映画祭DROP_分析ルール.md」（2026-12-01）、4 層の定義とノードは「映画祭2025_共起NW_261105」に従う。レポートの構成は CS2026_投稿分析（最終版）に合わせた</dd>
+      <dt>元データ</dt><dd>3_Data_preparation / shinagawa-cinema-2026 の mart_action_drop（本文 word1〜5・写真のサムネイル）、int_event_master（スポット名）、survey の「品川国際映画祭_アンケート分析用_20261125_100907_個人情報削除.xlsx」（シート「カンマ区切り」）</dd>
+      <dt>対象と除外</dt><dd>映画祭の投稿 61 件から運営メンバーの 23 件を除いた一般の投稿 38 件・18 人。P18 と P19 は同じ投稿者・同じ本文で、2 件として数える。アンケートは特典応募時に答えた 16 人から運営 2 人を除いた 14 人のうち、投稿した 13 人</dd>
+      <dt>愛着の判定</dt><dd>投稿本文から 4 層のノード（コンテンツ・最初の関心・行動・愛着の関心・意向）と感じたことを付け、愛着の関心・意向のノードを 3 要素にまとめた（01 の判定基準）。付けたのは分析者（Claude）の一次案で、人による確認はまだ。写真は読んでいない（作業環境から画像を開けなかったため）</dd>
+      <dt>サンキー図</dt><dd>コンテンツ・行動・感じたことが書かれていない投稿は「記述なし」とした。1 件の投稿に複数のノードがあるときは、組み合わせの数で重みを等分した</dd>
+      <dt>掲載のルール</dt><dd>本文・写真は全体公開（open_range ＝ 1）の投稿だけ。限定公開の 3 件は件数に入れる。本文は word1〜5 の区切りで改行し、書き換えない。投稿者名は出さない</dd>
+      <dt>読み方の注意</dt><dd>いずれも共起であり因果は示さない。愛着が出なかったことは、書かれなかった可能性を含む。件数が少なく、比較は統計的に確認できない（検定は未実施）。「品川の見方が変わる」と「いつもの」「特別」の結び付きの一部は、判定の仕方から生じている</dd>
+      <dt>集計スクリプト</dt><dd>labels.py（ノードの付与）、build_data.py（集計・HTML 用データ）。図はデータから HTML の中で計算している</dd>
+    </dl>
+  </div>
+</aside>
+<footer><div class="wrap">作成：2026-12-03｜202611_品川分析PJ｜品川国際映画祭2026 投稿分析（社内確認用）</div></footer>
+
+<script>
+const D = {"posts": [{"id": "P01", "u": "U01", "at": "11/09 19:46", "hour": 19, "pub": true, "spot": "MAIN THEATER", "words": ["今年も始まりました", "品川国際映画祭", "今年はどんな作品に", "出会えるかな？"], "thumb": "https://adpf-poc.com/machiapps/userdata/photos/machi/bca1871d-58f7-4857-93e9-e16e83c6b7bf_thumbnail.jpeg", "C": ["ショートムービー"], "I": ["作品に出会いたい"], "A": [], "R": ["毎年の楽しみになる"], "F": ["わくわく"], "E": ["e2"], "why": "「今年も始まりました」＝毎年の楽しみ／「どんな作品に出会えるかな」＝作品に出会いたい"}, {"id": "P02", "u": "U02", "at": "11/09 19:51", "hour": 19, "pub": true, "spot": "DRINK&FOOD", "words": ["熱量を取りました", "急に冷えたのでね", "このあとビール飲んだら", "また冷えたのね", "なのでまた熱量を"], "thumb": "https://adpf-poc.com/machiapps/userdata/photos/machi/0feebb88-4c05-4944-adac-5f63779687dd_thumbnail.jpeg", "C": ["フード・ドリンク"], "I": [], "A": ["飲み食いする"], "R": [], "F": ["あたたかい"], "E": [], "why": ""}, {"id": "P03", "u": "U01", "at": "11/09 19:54", "hour": 19, "pub": true, "spot": "MAIN THEATER", "words": ["テントの", "優しい光と", "イルミネーションの", "きらめきが", "映画祭を彩ります"], "thumb": "https://adpf-poc.com/machiapps/userdata/photos/machi/13cdc847-60f0-46e4-8a46-617f3036b741_thumbnail.jpeg", "C": ["会場のしつらえ", "イルミネーション"], "I": [], "A": ["景色を眺める"], "R": [], "F": ["きれい"], "E": [], "why": ""}, {"id": "P04", "u": "U02", "at": "11/09 20:15", "hour": 20, "pub": true, "spot": "MAIN THEATER", "words": ["冷える夜でも", "飲むルーティン", "溶ける灯りに", "消える僕をも", "映すスクリーン"], "thumb": "https://adpf-poc.com/machiapps/userdata/photos/machi/5e61ceb8-8417-47ce-9614-7673c20c9a1c_thumbnail.jpeg", "C": ["フード・ドリンク", "ショートムービー"], "I": [], "A": ["飲みながら観る・聴く"], "R": [], "F": [], "E": [], "why": ""}, {"id": "P05", "u": "U02", "at": "11/09 20:19", "hour": 20, "pub": true, "spot": "MAIN THEATER", "words": ["寒い夜は", "街ギラギラで", "雨上がりの", "地面キラキラ", "映る青と黄"], "thumb": "https://adpf-poc.com/machiapps/userdata/photos/machi/db6b9982-45aa-4e50-8d17-ac553f7addc9_thumbnail.jpeg", "C": ["イルミネーション"], "I": [], "A": ["景色を眺める"], "R": [], "F": ["きれい"], "E": [], "why": ""}, {"id": "P06", "u": "U01", "at": "11/10 12:42", "hour": 12, "pub": true, "spot": "DRINK&FOOD", "words": ["日中は閉じられたテント", "某ドラマのバルカ共和国の", "建物のようで異国感漂う", "そして夜には幕が開いて", "洒落た飲食店になります"], "thumb": "https://adpf-poc.com/machiapps/userdata/photos/machi/769a92bf-2bb8-4100-9cc4-8e53772d199c_thumbnail.jpeg", "C": ["会場のしつらえ", "フード・ドリンク"], "I": [], "A": ["景色を眺める"], "R": [], "F": ["特別"], "E": [], "why": ""}, {"id": "P07", "u": "U03", "at": "11/11 17:35", "hour": 17, "pub": true, "spot": "", "words": ["品川国際映画祭", "始まる前の", "夕焼け", "昨日より", "暖かくなりそうな気配"], "thumb": "https://adpf-poc.com/machiapps/userdata/photos/machi/0ddbb387-4d52-4dac-b464-0ad4a469d600_thumbnail.jpeg", "C": [], "I": [], "A": ["景色を眺める"], "R": [], "F": [], "E": [], "why": ""}, {"id": "P08", "u": "U03", "at": "11/11 17:39", "hour": 17, "pub": true, "spot": "", "words": ["リハーサルから", "人が集まってきてる", "いい音楽には垣根がないね"], "thumb": "https://adpf-poc.com/machiapps/userdata/photos/machi/f43f6b79-b933-4b0f-9a92-f6504267d90d_thumbnail.jpeg", "C": ["音楽ライブ"], "I": [], "A": ["立ち止まって聴く"], "R": [], "F": [], "E": [], "why": ""}, {"id": "P09", "u": "U04", "at": "11/11 18:28", "hour": 18, "pub": true, "spot": "", "words": ["寒いけどあったかい", "いつもの場所でレゲエが流れ", "通り過ぎの人が足を止める", "子供が多い！", "老若男女"], "thumb": "https://adpf-poc.com/machiapps/userdata/photos/machi/37d5fb01-346f-449e-95a4-11c9cb74ca8b_thumbnail.jpeg", "C": ["音楽ライブ"], "I": [], "A": ["立ち止まって聴く"], "R": ["品川の見方が変わる"], "F": ["あたたかい"], "E": ["e1"], "why": "「いつもの場所でレゲエが流れ」＝いつもの場所の見え方が変わる"}, {"id": "P10", "u": "U05", "at": "11/11 20:05", "hour": 20, "pub": true, "spot": "", "words": ["夜は寝たい私…", "ノリのよい音楽に釣られて", "ふらふら来てみたけど", "なんやかんや楽しんでる！", "秋の夜長に得した気分♪"], "thumb": "https://adpf-poc.com/machiapps/userdata/photos/machi/e0a71ff7-7def-4e2a-b1c3-d69fc8576988_thumbnail.jpeg", "C": ["音楽ライブ"], "I": ["行ってみたい"], "A": ["ふらっと立ち寄って観る"], "R": [], "F": ["楽しい"], "E": [], "why": "「音楽に釣られて ふらふら来てみた」＝行ってみたい"}, {"id": "P11", "u": "U06", "at": "11/11 20:22", "hour": 20, "pub": true, "spot": "MAIN THEATER", "words": ["しごとおわり", "目的もなく立ち寄ったこの空間", "ショートムービーと", "この空気感が", "ここちよかったよ"], "thumb": "https://adpf-poc.com/machiapps/userdata/photos/machi/feef2bd9-056a-4fd9-8451-1c307e6276d9_thumbnail.jpeg", "C": ["ショートムービー", "会場のしつらえ"], "I": [], "A": ["ふらっと立ち寄って観る"], "R": [], "F": ["心地よい"], "E": [], "why": ""}, {"id": "P12", "u": "U07", "at": "11/11 20:25", "hour": 20, "pub": true, "spot": "", "words": ["通い慣れたこの街で", "珍しく切るシャッター", "撮り直すたび出会い直す", "イルミネーションが照らす", "品川にはじめまして。"], "thumb": "https://adpf-poc.com/machiapps/userdata/photos/machi/63a3d654-a192-4041-8217-9874e526cd30_thumbnail.jpeg", "C": ["イルミネーション"], "I": [], "A": ["写真を撮る"], "R": ["品川の見方が変わる"], "F": ["特別"], "E": ["e1"], "why": "「通い慣れたこの街で」「品川にはじめまして。」"}, {"id": "P13", "u": "U07", "at": "11/11 20:29", "hour": 20, "pub": true, "spot": "", "words": ["スクリーンがてらす", "しんけんなかお", "わらいがお", "ほろよいのかお", "いつもとちがう　しながわのよる"], "thumb": "https://adpf-poc.com/machiapps/userdata/photos/machi/5e587244-6c58-47ec-98c9-454d117ec1eb_thumbnail.jpeg", "C": ["ショートムービー"], "I": [], "A": ["景色を眺める"], "R": ["品川の見方が変わる"], "F": ["特別"], "E": ["e1"], "why": "「いつもとちがう しながわのよる」"}, {"id": "P14", "u": "U07", "at": "11/11 21:18", "hour": 21, "pub": true, "spot": "", "words": ["高層ビルの足元に", "やわらかな三角屋根", "品川に出現した違和感に", "思わずこころがおどる", "いつのまにかこんな時間"], "thumb": "https://adpf-poc.com/machiapps/userdata/photos/machi/d31d9163-5a79-4a17-9065-d6e9fc9f3ec6_thumbnail.jpeg", "C": ["会場のしつらえ"], "I": [], "A": ["景色を眺める", "ゆっくり過ごす"], "R": ["品川の見方が変わる"], "F": ["わくわく"], "E": ["e1"], "why": "「品川に出現した違和感に 思わずこころがおどる」"}, {"id": "P15", "u": "U08", "at": "11/11 21:38", "hour": 21, "pub": true, "spot": "", "words": ["この季節限定の", "ひかりに彩られた", "プロムナード", "駅までの帰りみちが", "ちょっと楽しい。。。"], "thumb": "https://adpf-poc.com/machiapps/userdata/photos/machi/14058688-3fe4-482f-8399-28b5d1541eea_thumbnail.jpeg", "C": ["イルミネーション"], "I": [], "A": ["会場を歩く"], "R": ["品川の見方が変わる"], "F": ["楽しい"], "E": ["e1"], "why": "「駅までの帰りみちが ちょっと楽しい」＝ふだんの道の見え方が変わる"}, {"id": "P16", "u": "U09", "at": "11/11 22:45", "hour": 22, "pub": false, "spot": "クリスマスイルミネーション（ウェルカムゲート）", "words": [], "thumb": "", "C": ["ショートムービー", "フード・ドリンク"], "I": [], "A": ["飲みながら観る・聴く"], "R": [], "F": [], "E": [], "why": ""}, {"id": "P17", "u": "U10", "at": "11/11 22:52", "hour": 22, "pub": false, "spot": "CREATOR'S THEATER", "words": [], "thumb": "", "C": ["会場のしつらえ", "クリエイターズトーク"], "I": [], "A": ["映画を観る", "話を聞く"], "R": [], "F": [], "E": [], "why": ""}, {"id": "P18", "u": "U11", "at": "11/12 09:53", "hour": 9, "pub": true, "spot": "", "words": ["夜の広場に広がる映画の世界", "光と音楽が街を彩る", "いつもの景色が特別に変わる", "映画を通じて心が動く瞬間", "品川で見つけた新しい景色"], "thumb": "https://adpf-poc.com/machiapps/userdata/photos/machi/50337064-8b90-408e-9f82-20e88ded19fb_thumbnail.jpeg", "C": ["ショートムービー", "イルミネーション", "音楽ライブ"], "I": [], "A": ["映画を観る", "景色を眺める"], "R": ["品川の見方が変わる"], "F": ["特別"], "E": ["e1"], "why": "「いつもの景色が特別に変わる」「品川で見つけた新しい景色」"}, {"id": "P19", "u": "U11", "at": "11/12 10:00", "hour": 10, "pub": true, "spot": "", "words": ["夜の広場に広がる映画の世界", "光と音楽が街を彩る", "いつもの景色が特別に変わる", "映画を通じて心が動く瞬間", "品川で見つけた新しい景色"], "thumb": "https://adpf-poc.com/machiapps/userdata/photos/machi/1dd48b09-9686-4035-9640-f81f1d2b326b_thumbnail.jpeg", "C": ["ショートムービー", "イルミネーション", "音楽ライブ"], "I": [], "A": ["映画を観る", "景色を眺める"], "R": ["品川の見方が変わる"], "F": ["特別"], "E": ["e1"], "why": "「いつもの景色が特別に変わる」「品川で見つけた新しい景色」（P18と同じ本文）"}, {"id": "P20", "u": "U11", "at": "11/12 10:11", "hour": 10, "pub": true, "spot": "", "words": ["しんと冷えた夜の空気", "暖かなイルミネーションの光", "映画の音楽が広場に響く", "心はウキウキ弾みだして", "退勤後に出会えた小さな幸せ"], "thumb": "https://adpf-poc.com/machiapps/userdata/photos/machi/be805248-fb80-43de-88e3-3559db189480_thumbnail.jpeg", "C": ["イルミネーション", "ショートムービー"], "I": [], "A": ["映画を観る", "景色を眺める"], "R": [], "F": ["わくわく", "あたたかい"], "E": [], "why": ""}, {"id": "P21", "u": "U12", "at": "11/12 18:17", "hour": 18, "pub": true, "spot": "MAIN THEATER", "words": ["いつもは働く場所", "今は映画の場所", "普通と違う時なんだから", "普通と違う角度から", "みんなと違うのは心地良いかも？"], "thumb": "https://adpf-poc.com/machiapps/userdata/photos/machi/858ace4a-3b33-4f89-a100-87ac1f7457f0_thumbnail.jpeg", "C": ["ショートムービー"], "I": [], "A": ["写真を撮る"], "R": ["品川の見方が変わる"], "F": ["心地よい"], "E": ["e1"], "why": "「いつもは働く場所 今は映画の場所」"}, {"id": "P22", "u": "U13", "at": "11/12 18:42", "hour": 18, "pub": true, "spot": "", "words": ["品川国際映画祭に今年も来ました〜。", "寒いですが、フードとドリンクで温まり", "にぎやかなミュージックを楽しめば…", "このあとの映画も楽しめそうです！", "年末のセントラルガーデンを心地よく過ごします"], "thumb": "https://adpf-poc.com/machiapps/userdata/photos/machi/13269f48-2970-4cd6-9b74-8c667df7938b_thumbnail.jpeg", "C": ["フード・ドリンク", "音楽ライブ", "ショートムービー"], "I": [], "A": ["飲みながら観る・聴く", "ゆっくり過ごす"], "R": ["毎年の楽しみになる", "品川に長くいたい"], "F": ["心地よい", "楽しい"], "E": ["e2"], "why": "「今年も来ました」＝毎年の楽しみ／「年末のセントラルガーデンを心地よく過ごします」＝品川に長くいたい"}, {"id": "P23", "u": "U08", "at": "11/12 20:51", "hour": 20, "pub": true, "spot": "", "words": ["ステージ、オーディエンス", "イルミネーション、ビルの明かり", "それらをつなぐ彼女の歌声と微笑み", "全てが一体となった", "特別な空間、特別なひととき"], "thumb": "https://adpf-poc.com/machiapps/userdata/photos/machi/800fdfa7-425b-4877-9fd3-c942e8ba00ac_thumbnail.jpeg", "C": ["音楽ライブ", "イルミネーション"], "I": [], "A": ["立ち止まって聴く", "瞬間に立ち会う"], "R": ["地域とのつながりを感じる"], "F": ["特別"], "E": ["e1"], "why": "「ステージ、オーディエンス／イルミネーション、ビルの明かり／全てが一体となった」"}, {"id": "P24", "u": "U08", "at": "11/13 18:20", "hour": 18, "pub": true, "spot": "", "words": ["セントラルガーデンの", "イルミネーション", "空から眺めたら", "どんな感じだろう"], "thumb": "https://adpf-poc.com/machiapps/userdata/photos/machi/408b6c2f-f6b2-416c-8dc8-51e51dd49b10_thumbnail.jpeg", "C": ["イルミネーション"], "I": ["別の視点で眺めたい"], "A": ["景色を眺める"], "R": [], "F": [], "E": [], "why": "「空から眺めたら どんな感じだろう」＝別の視点で眺めたい"}, {"id": "P25", "u": "U08", "at": "11/13 18:26", "hour": 18, "pub": true, "spot": "", "words": ["品川", "つなぐ・つながる", "イルミネーション", "映画祭は明日まで", "非日常を味わえた一週間でした"], "thumb": "https://adpf-poc.com/machiapps/userdata/photos/machi/871ae342-953a-46b0-9a0f-a543955d8080_thumbnail.jpeg", "C": ["イルミネーション"], "I": [], "A": ["景色を眺める", "再び来場する"], "R": ["地域とのつながりを感じる"], "F": ["特別"], "E": ["e1"], "why": "「品川 つなぐ・つながる」／「非日常を味わえた一週間」＝期間中に繰り返し来場"}, {"id": "P26", "u": "U14", "at": "11/13 19:28", "hour": 19, "pub": true, "spot": "MAIN THEATER", "words": ["いつもの品川で、ふと足を止めた夜。", "ビルの谷間に、小さな映画館があった。", "知らない誰かと、同じ場面で笑った。", "映画が終わっても、温もりは消えない。", "この街が、昨日より少し好きになった。"], "thumb": "https://adpf-poc.com/machiapps/userdata/photos/machi/4d849296-47f8-46ca-965a-e29bab7095d7_thumbnail.jpeg", "C": ["ショートムービー", "会場のしつらえ"], "I": [], "A": ["ふらっと立ち寄って観る", "その場の人と感情を共有する"], "R": ["品川の見方が変わる", "ここが好きになる"], "F": ["あたたかい"], "E": ["e1"], "why": "「いつもの品川で、ふと足を止めた夜」「この街が、昨日より少し好きになった」"}, {"id": "P27", "u": "U15", "at": "11/13 20:53", "hour": 20, "pub": true, "spot": "MAIN THEATER", "words": ["仕事がえり", "映画をみる贅沢", "昼間はいそがしかったけど", "映画後の拍手で", "心あたたまる"], "thumb": "https://adpf-poc.com/machiapps/userdata/photos/machi/a9a73901-bbe0-4e7f-81df-988020b35d7b_thumbnail.jpeg", "C": ["ショートムービー"], "I": [], "A": ["映画を観る", "その場の人と感情を共有する"], "R": [], "F": ["あたたかい"], "E": [], "why": ""}, {"id": "P28", "u": "U13", "at": "11/14 13:44", "hour": 13, "pub": true, "spot": "", "words": ["今夜の品川国際映画祭は、暖かい❗️", "やっと映画に集中できそう❗️", "またビールとカレーを買って", "楽しい夜の時間を過ごしましょう〜", "一週間、土曜日まで楽しむぞー❗️"], "thumb": "https://adpf-poc.com/machiapps/userdata/photos/machi/785922e3-00e4-400f-9add-2d1c64d4d32f_thumbnail.jpeg", "C": ["ショートムービー", "フード・ドリンク"], "I": [], "A": ["飲みながら観る・聴く", "再び来場する"], "R": ["品川にまた来たい"], "F": ["楽しい"], "E": ["e2"], "why": "「またビールとカレーを買って」「土曜日まで楽しむぞー」"}, {"id": "P29", "u": "U13", "at": "11/14 13:49", "hour": 13, "pub": true, "spot": "", "words": ["やっぱり土曜日も来ました〜", "ステージでは、ゴスペルの後は、", "エレキギターとバイオリン⁉️", "聴き覚えのある曲の演奏です", "穏やかな時間が過ぎています…☺️"], "thumb": "https://adpf-poc.com/machiapps/userdata/photos/machi/fdaf0ef6-5e25-426a-ad49-190049d025b7_thumbnail.jpeg", "C": ["音楽ライブ"], "I": [], "A": ["再び来場する", "立ち止まって聴く", "ゆっくり過ごす"], "R": [], "F": ["心地よい"], "E": [], "why": ""}, {"id": "P30", "u": "U16", "at": "11/14 14:32", "hour": 14, "pub": true, "spot": "", "words": ["仕事が終わった帰り道", "待ってて 今から行きます！"], "thumb": "https://adpf-poc.com/machiapps/userdata/photos/machi/b8280514-ed39-4131-8415-1a0709ee20fe_thumbnail.jpeg", "C": [], "I": ["行ってみたい"], "A": [], "R": [], "F": ["わくわく"], "E": [], "why": "「待ってて 今から行きます！」＝行ってみたい"}, {"id": "P31", "u": "U16", "at": "11/14 14:44", "hour": 14, "pub": true, "spot": "", "words": ["朝、仕事で来た品川が", "夕方、五感を満たす街になる", "眩いイルミネーションに", "生演奏を聴きながら", "美味しいお酒を嗜む夜"], "thumb": "https://adpf-poc.com/machiapps/userdata/photos/machi/790aee6f-53ad-4208-a4e0-8b6a516776d3_thumbnail.jpeg", "C": ["イルミネーション", "音楽ライブ", "フード・ドリンク"], "I": [], "A": ["飲みながら観る・聴く"], "R": ["品川の見方が変わる"], "F": ["心地よい"], "E": ["e1"], "why": "「朝、仕事で来た品川が 夕方、五感を満たす街になる」"}, {"id": "P32", "u": "U16", "at": "11/14 14:48", "hour": 14, "pub": true, "spot": "", "words": ["今年も待ってました！", "品川冬の風物詩！"], "thumb": "https://adpf-poc.com/machiapps/userdata/photos/machi/e9608a12-5703-4f97-b047-93424331b8c3_thumbnail.jpeg", "C": [], "I": [], "A": [], "R": ["毎年の楽しみになる"], "F": ["わくわく"], "E": ["e2"], "why": "「今年も待ってました！ 品川冬の風物詩！」"}, {"id": "P33", "u": "U17", "at": "11/14 15:18", "hour": 15, "pub": true, "spot": "MAIN THEATER", "words": ["ゴスペルコンサートに参加しに来ました", "友人たちと待ち合わせて合流", "会場は紅葉が美しくて", "季節の移ろいを感じられる素敵なステージでした"], "thumb": "https://adpf-poc.com/machiapps/userdata/photos/machi/4ace45d6-1cac-412e-9089-dd6fbc4a3f2e_thumbnail.jpeg", "C": ["音楽ライブ", "紅葉"], "I": ["生で聴きたい"], "A": ["誰かを誘う", "立ち止まって聴く", "景色を眺める"], "R": [], "F": ["きれい"], "E": [], "why": "「ゴスペルコンサートに参加しに来ました」＝生で聴きたい／「友人たちと待ち合わせて合流」＝誰かを誘う"}, {"id": "P34", "u": "U13", "at": "11/14 15:19", "hour": 15, "pub": true, "spot": "", "words": ["毎年恒例の", "朋優学院吹奏楽部さん", "迫力ある楽曲でしたー", "それにしても、DEEP PURPLE とは❗", "（リアルで聞いていた子はいないだろう…）"], "thumb": "https://adpf-poc.com/machiapps/userdata/photos/machi/25b3450c-3f70-4b67-82b4-2375e1d4a19a_thumbnail.jpeg", "C": ["LOCALステージ"], "I": [], "A": ["立ち止まって聴く"], "R": ["毎年の楽しみになる"], "F": ["わくわく"], "E": ["e2"], "why": "「毎年恒例の 朋優学院吹奏楽部さん」"}, {"id": "P35", "u": "U17", "at": "11/14 15:23", "hour": 15, "pub": true, "spot": "", "words": ["バイオリンとギターのデュオ演奏", "玄米おむすびとミネストローネで暖を取りながら", "しっとりと心地よい時間が流れる"], "thumb": "https://adpf-poc.com/machiapps/userdata/photos/machi/347f4654-0a27-42a9-8c28-64de5ff4a800_thumbnail.jpeg", "C": ["音楽ライブ", "フード・ドリンク"], "I": [], "A": ["飲みながら観る・聴く", "ゆっくり過ごす"], "R": [], "F": ["心地よい"], "E": [], "why": ""}, {"id": "P36", "u": "U13", "at": "11/14 15:35", "hour": 15, "pub": true, "spot": "", "words": ["品川国際映画祭はステージが続いています", "セントラルガーデンの時間も", "ゆっくり過ぎていきます", "明日は雨のようですが", "ここはもう少し、居心地よくいさせてください…"], "thumb": "https://adpf-poc.com/machiapps/userdata/photos/machi/398829ca-be2d-434c-be57-c80473842044_thumbnail.jpeg", "C": ["音楽ライブ"], "I": [], "A": ["ゆっくり過ごす"], "R": ["品川に長くいたい", "自分の居場所だと感じる"], "F": ["心地よい"], "E": ["e1", "e2"], "why": "「ここはもう少し、居心地よくいさせてください…」"}, {"id": "P37", "u": "U18", "at": "11/14 16:29", "hour": 16, "pub": true, "spot": "", "words": ["いい休日", "紅葉とイルミネーション", "中から見てもキレイ"], "thumb": "https://adpf-poc.com/machiapps/userdata/photos/machi/f8f61f90-74d6-4e32-957b-39d02b21acd7_thumbnail.jpeg", "C": ["紅葉", "イルミネーション"], "I": [], "A": ["景色を眺める"], "R": [], "F": ["きれい"], "E": [], "why": ""}, {"id": "P38", "u": "U18", "at": "11/14 16:56", "hour": 16, "pub": false, "spot": "", "words": [], "thumb": "", "C": ["イルミネーション"], "I": [], "A": ["景色を眺める"], "R": [], "F": ["癒される", "きれい"], "E": [], "why": ""}], "users": [{"u": "U01", "n": 3, "reached": 1, "E": ["e2"], "sv": {"eff": "街やセントラルガーデンの魅力を発見できた", "revisit": "とても高まった", "sat": "高まった", "nps": "8", "comp": "同僚と一緒に"}}, {"u": "U02", "n": 3, "reached": 0, "E": [], "sv": {"eff": "街やセントラルガーデンの魅力を発見できた", "revisit": "やや高まった", "sat": "高まった", "nps": "9", "comp": "同僚と一緒に"}}, {"u": "U03", "n": 2, "reached": 0, "E": [], "sv": null}, {"u": "U04", "n": 1, "reached": 1, "E": ["e1"], "sv": {"eff": "街やセントラルガーデンの魅力を発見できた", "revisit": "やや高まった", "sat": "やや高まった", "nps": "7", "comp": "一人で"}}, {"u": "U05", "n": 1, "reached": 0, "E": [], "sv": null}, {"u": "U06", "n": 1, "reached": 0, "E": [], "sv": null}, {"u": "U07", "n": 3, "reached": 3, "E": ["e1"], "sv": {"eff": "街やセントラルガーデンの魅力を発見できた", "revisit": "やや高まった", "sat": "やや高まった", "nps": "5", "comp": "同僚と一緒に"}}, {"u": "U08", "n": 4, "reached": 3, "E": ["e1"], "sv": {"eff": "街やセントラルガーデンの魅力を発見できた", "revisit": "とても高まった", "sat": "高まった", "nps": "10", "comp": "一人で"}}, {"u": "U09", "n": 1, "reached": 0, "E": [], "sv": null}, {"u": "U10", "n": 1, "reached": 0, "E": [], "sv": null}, {"u": "U11", "n": 3, "reached": 2, "E": ["e1"], "sv": {"eff": "街やセントラルガーデンの魅力を発見できた", "revisit": "とても高まった", "sat": "高まった", "nps": "9", "comp": "友人・恋人と一緒に"}}, {"u": "U12", "n": 1, "reached": 1, "E": ["e1"], "sv": {"eff": "街やセントラルガーデンの魅力を発見できた", "revisit": "やや高まった", "sat": "やや高まった", "nps": "7", "comp": "一人で"}}, {"u": "U13", "n": 5, "reached": 4, "E": ["e1", "e2"], "sv": {"eff": "街やセントラルガーデンの魅力を発見できた", "revisit": "とても高まった", "sat": "やや高まった", "nps": "8", "comp": "一人で"}}, {"u": "U14", "n": 1, "reached": 1, "E": ["e1"], "sv": {"eff": "街やセントラルガーデンの魅力を発見できた", "revisit": "とても高まった", "sat": "高まった", "nps": "10", "comp": "家族と一緒に"}}, {"u": "U15", "n": 1, "reached": 0, "E": [], "sv": {"eff": "街やセントラルガーデンの魅力を発見できた", "revisit": "とても高まった", "sat": "高まった", "nps": "10", "comp": "一人で"}}, {"u": "U16", "n": 3, "reached": 2, "E": ["e1", "e2"], "sv": {"eff": "新しいサービスを利用できた・試すことができた", "revisit": "やや高まった", "sat": "高まった", "nps": "7", "comp": "一人で"}}, {"u": "U17", "n": 2, "reached": 0, "E": [], "sv": {"eff": "街やセントラルガーデンの魅力を発見できた", "revisit": "とても高まった", "sat": "高まった", "nps": "8", "comp": "友人・恋人と一緒に"}}, {"u": "U18", "n": 2, "reached": 0, "E": [], "sv": {"eff": "新しいサービスを利用できた・試すことができた", "revisit": "とても高まった", "sat": "やや高まった", "nps": "8", "comp": "一人で"}}], "nodes": [{"id": "フード・ドリンク", "layer": "C", "status": "assumed", "n": 8, "k": 3, "n25": 14, "k25": 5, "elem": null}, {"id": "ショートムービー", "layer": "C", "status": "assumed", "n": 13, "k": 8, "n25": 17, "k25": 10, "elem": null}, {"id": "クリエイターズトーク", "layer": "C", "status": "assumed", "n": 1, "k": 0, "n25": 8, "k25": 1, "elem": null}, {"id": "イルミネーション", "layer": "C", "status": "assumed", "n": 13, "k": 7, "n25": 15, "k25": 10, "elem": null}, {"id": "開幕イベント", "layer": "C", "status": "assumed", "n": 0, "k": 0, "n25": 1, "k25": 1, "elem": null}, {"id": "音楽ライブ", "layer": "C", "status": "assumed", "n": 12, "k": 7, "n25": 2, "k25": 1, "elem": null}, {"id": "LOCALステージ", "layer": "C", "status": "assumed", "n": 1, "k": 1, "n25": 2, "k25": 1, "elem": null}, {"id": "会場のしつらえ", "layer": "C", "status": "unexp2025", "n": 6, "k": 2, "n25": 29, "k25": 12, "elem": null}, {"id": "出店・協賛ブランド", "layer": "C", "status": "unexp2025", "n": 0, "k": 0, "n25": 9, "k25": 2, "elem": null}, {"id": "紅葉", "layer": "C", "status": "unexp2025", "n": 2, "k": 0, "n25": 3, "k25": 2, "elem": null}, {"id": "ワークショップ", "layer": "C", "status": "unexp2025", "n": 0, "k": 0, "n25": 1, "k25": 1, "elem": null}, {"id": "企業の取り組みを知りたい", "layer": "I", "status": "assumed", "n": 0, "k": 0, "n25": 0, "k25": null, "elem": null}, {"id": "仕事・暮らしのヒントを得たい", "layer": "I", "status": "assumed", "n": 0, "k": 0, "n25": 0, "k25": null, "elem": null}, {"id": "味わいたい", "layer": "I", "status": "assumed", "n": 0, "k": 0, "n25": 0, "k25": null, "elem": null}, {"id": "気軽に観たい", "layer": "I", "status": "assumed", "n": 0, "k": 0, "n25": 0, "k25": null, "elem": null}, {"id": "行ってみたい", "layer": "I", "status": "assumed", "n": 2, "k": 0, "n25": 1, "k25": null, "elem": null}, {"id": "人と交わりたい", "layer": "I", "status": "assumed", "n": 0, "k": 0, "n25": 1, "k25": null, "elem": null}, {"id": "特別な瞬間を見たい", "layer": "I", "status": "assumed", "n": 0, "k": 0, "n25": 1, "k25": null, "elem": null}, {"id": "場を楽しみたい", "layer": "I", "status": "assumed", "n": 0, "k": 0, "n25": 0, "k25": null, "elem": null}, {"id": "非日常を見たい", "layer": "I", "status": "assumed", "n": 0, "k": 0, "n25": 0, "k25": null, "elem": null}, {"id": "冬を感じたい", "layer": "I", "status": "assumed", "n": 0, "k": 0, "n25": 0, "k25": null, "elem": null}, {"id": "作品に出会いたい", "layer": "I", "status": "assumed", "n": 1, "k": 1, "n25": 0, "k25": null, "elem": null}, {"id": "賑わいを感じたい", "layer": "I", "status": "assumed", "n": 0, "k": 0, "n25": 0, "k25": null, "elem": null}, {"id": "生で聴きたい", "layer": "I", "status": "assumed", "n": 1, "k": 0, "n25": 0, "k25": null, "elem": null}, {"id": "知り合いを見たい", "layer": "I", "status": "assumed", "n": 0, "k": 0, "n25": 0, "k25": null, "elem": null}, {"id": "地域の活動を知りたい", "layer": "I", "status": "assumed", "n": 0, "k": 0, "n25": 0, "k25": null, "elem": null}, {"id": "一息つきたい", "layer": "I", "status": "assumed", "n": 0, "k": 0, "n25": 0, "k25": null, "elem": null}, {"id": "裏側を知りたい", "layer": "I", "status": "assumed", "n": 0, "k": 0, "n25": 0, "k25": null, "elem": null}, {"id": "別の視点で眺めたい", "layer": "I", "status": "unexp2026", "n": 1, "k": 0, "n25": 0, "k25": null, "elem": null}, {"id": "誰かを誘う", "layer": "A", "status": "assumed", "n": 1, "k": 0, "n25": 0, "k25": null, "elem": null}, {"id": "話を聞く", "layer": "A", "status": "assumed", "n": 1, "k": 0, "n25": 4, "k25": 1, "elem": null}, {"id": "ふらっと立ち寄って観る", "layer": "A", "status": "assumed", "n": 3, "k": 1, "n25": 0, "k25": null, "elem": null}, {"id": "飲み食いする", "layer": "A", "status": "assumed", "n": 1, "k": 0, "n25": 9, "k25": 3, "elem": null}, {"id": "映画を観る", "layer": "A", "status": "assumed", "n": 5, "k": 2, "n25": 14, "k25": 8, "elem": null}, {"id": "ゆっくり過ごす", "layer": "A", "status": "assumed", "n": 5, "k": 3, "n25": 27, "k25": 11, "elem": null}, {"id": "景色を眺める", "layer": "A", "status": "assumed", "n": 14, "k": 5, "n25": 7, "k25": 5, "elem": null}, {"id": "瞬間に立ち会う", "layer": "A", "status": "assumed", "n": 1, "k": 1, "n25": 2, "k25": 1, "elem": null}, {"id": "会場を歩く", "layer": "A", "status": "assumed", "n": 1, "k": 1, "n25": 1, "k25": 0, "elem": null}, {"id": "感想を語り合う", "layer": "A", "status": "assumed", "n": 0, "k": 0, "n25": 0, "k25": null, "elem": null}, {"id": "続けて何本か観る", "layer": "A", "status": "assumed", "n": 0, "k": 0, "n25": 0, "k25": null, "elem": null}, {"id": "立ち止まって聴く", "layer": "A", "status": "assumed", "n": 6, "k": 3, "n25": 2, "k25": 2, "elem": null}, {"id": "その場にいる人と話す", "layer": "A", "status": "assumed", "n": 0, "k": 0, "n25": 0, "k25": null, "elem": null}, {"id": "応援する", "layer": "A", "status": "assumed", "n": 0, "k": 0, "n25": 0, "k25": null, "elem": null}, {"id": "作品を調べる", "layer": "A", "status": "assumed", "n": 0, "k": 0, "n25": 0, "k25": null, "elem": null}, {"id": "飲みながら観る・聴く", "layer": "A", "status": "assumed", "n": 6, "k": 3, "n25": 3, "k25": 1, "elem": null}, {"id": "質問する", "layer": "A", "status": "assumed", "n": 0, "k": 0, "n25": 0, "k25": null, "elem": null}, {"id": "団体・企業を調べる", "layer": "A", "status": "assumed", "n": 0, "k": 0, "n25": 0, "k25": null, "elem": null}, {"id": "写真を撮る", "layer": "A", "status": "unexp2025", "n": 2, "k": 2, "n25": 20, "k25": 11, "elem": null}, {"id": "再び来場する", "layer": "A", "status": "unexp2025", "n": 3, "k": 2, "n25": 2, "k25": 0, "elem": null}, {"id": "じっくり見る", "layer": "A", "status": "unexp2025", "n": 0, "k": 0, "n25": 1, "k25": 0, "elem": null}, {"id": "ワークショップでつくる", "layer": "A", "status": "unexp2025", "n": 0, "k": 0, "n25": 1, "k25": 1, "elem": null}, {"id": "その場の人と感情を共有する", "layer": "A", "status": "unexp2026", "n": 2, "k": 1, "n25": 0, "k25": null, "elem": null}, {"id": "品川に長くいたい", "layer": "R", "status": "assumed", "n": 2, "k": 2, "n25": 2, "k25": null, "elem": "e2"}, {"id": "ふだんも立ち寄りたい", "layer": "R", "status": "assumed", "n": 0, "k": 0, "n25": 1, "k25": null, "elem": "e2"}, {"id": "人に話したい", "layer": "R", "status": "assumed", "n": 0, "k": 0, "n25": 2, "k25": null, "elem": "e3"}, {"id": "品川にまた来たい", "layer": "R", "status": "assumed", "n": 1, "k": 1, "n25": 5, "k25": null, "elem": "e2"}, {"id": "品川の見方が変わる", "layer": "R", "status": "assumed", "n": 10, "k": 10, "n25": 8, "k25": null, "elem": "e1"}, {"id": "地域とのつながりを感じる", "layer": "R", "status": "assumed", "n": 2, "k": 2, "n25": 1, "k25": null, "elem": "e1"}, {"id": "ここが好きになる", "layer": "R", "status": "assumed", "n": 1, "k": 1, "n25": 3, "k25": null, "elem": "e1"}, {"id": "品川を誇らしく思う", "layer": "R", "status": "assumed", "n": 0, "k": 0, "n25": 0, "k25": null, "elem": "e1"}, {"id": "地域が気になる", "layer": "R", "status": "assumed", "n": 0, "k": 0, "n25": 1, "k25": null, "elem": "e1"}, {"id": "運営・出展・出演で参加したい", "layer": "R", "status": "assumed", "n": 0, "k": 0, "n25": 0, "k25": null, "elem": "e3"}, {"id": "自分の居場所だと感じる", "layer": "R", "status": "assumed", "n": 1, "k": 1, "n25": 0, "k25": null, "elem": "e1"}, {"id": "関わりたい", "layer": "R", "status": "assumed", "n": 0, "k": 0, "n25": 0, "k25": null, "elem": "e3"}, {"id": "応援したい", "layer": "R", "status": "assumed", "n": 0, "k": 0, "n25": 1, "k25": null, "elem": "e3"}, {"id": "品川をもっと知りたい", "layer": "R", "status": "assumed", "n": 0, "k": 0, "n25": 0, "k25": null, "elem": "e1"}, {"id": "誰かを連れてきたい", "layer": "R", "status": "assumed", "n": 0, "k": 0, "n25": 0, "k25": null, "elem": "e3"}, {"id": "運営企業を好きになる", "layer": "R", "status": "unexp2025", "n": 0, "k": 0, "n25": 1, "k25": null, "elem": "e3"}, {"id": "毎年の楽しみになる", "layer": "R", "status": "unexp2026", "n": 4, "k": 4, "n25": 0, "k25": null, "elem": "e2"}], "edges": [{"s": "ショートムービー", "t": "作品に出会いたい", "w": 1}, {"s": "作品に出会いたい", "t": "毎年の楽しみになる", "w": 1}, {"s": "フード・ドリンク", "t": "飲み食いする", "w": 1}, {"s": "会場のしつらえ", "t": "景色を眺める", "w": 3}, {"s": "イルミネーション", "t": "景色を眺める", "w": 8}, {"s": "フード・ドリンク", "t": "飲みながら観る・聴く", "w": 6}, {"s": "ショートムービー", "t": "飲みながら観る・聴く", "w": 4}, {"s": "フード・ドリンク", "t": "景色を眺める", "w": 1}, {"s": "音楽ライブ", "t": "立ち止まって聴く", "w": 4}, {"s": "立ち止まって聴く", "t": "品川の見方が変わる", "w": 1}, {"s": "音楽ライブ", "t": "行ってみたい", "w": 1}, {"s": "行ってみたい", "t": "ふらっと立ち寄って観る", "w": 1}, {"s": "ショートムービー", "t": "ふらっと立ち寄って観る", "w": 2}, {"s": "会場のしつらえ", "t": "ふらっと立ち寄って観る", "w": 2}, {"s": "イルミネーション", "t": "写真を撮る", "w": 1}, {"s": "写真を撮る", "t": "品川の見方が変わる", "w": 2}, {"s": "ショートムービー", "t": "景色を眺める", "w": 4}, {"s": "景色を眺める", "t": "品川の見方が変わる", "w": 4}, {"s": "会場のしつらえ", "t": "ゆっくり過ごす", "w": 1}, {"s": "ゆっくり過ごす", "t": "品川の見方が変わる", "w": 1}, {"s": "イルミネーション", "t": "会場を歩く", "w": 1}, {"s": "会場を歩く", "t": "品川の見方が変わる", "w": 1}, {"s": "会場のしつらえ", "t": "映画を観る", "w": 1}, {"s": "会場のしつらえ", "t": "話を聞く", "w": 1}, {"s": "クリエイターズトーク", "t": "映画を観る", "w": 1}, {"s": "クリエイターズトーク", "t": "話を聞く", "w": 1}, {"s": "ショートムービー", "t": "映画を観る", "w": 4}, {"s": "イルミネーション", "t": "映画を観る", "w": 3}, {"s": "音楽ライブ", "t": "映画を観る", "w": 2}, {"s": "音楽ライブ", "t": "景色を眺める", "w": 2}, {"s": "映画を観る", "t": "品川の見方が変わる", "w": 2}, {"s": "ショートムービー", "t": "写真を撮る", "w": 1}, {"s": "フード・ドリンク", "t": "ゆっくり過ごす", "w": 2}, {"s": "音楽ライブ", "t": "飲みながら観る・聴く", "w": 3}, {"s": "音楽ライブ", "t": "ゆっくり過ごす", "w": 4}, {"s": "ショートムービー", "t": "ゆっくり過ごす", "w": 1}, {"s": "飲みながら観る・聴く", "t": "毎年の楽しみになる", "w": 1}, {"s": "飲みながら観る・聴く", "t": "品川に長くいたい", "w": 1}, {"s": "ゆっくり過ごす", "t": "毎年の楽しみになる", "w": 1}, {"s": "ゆっくり過ごす", "t": "品川に長くいたい", "w": 2}, {"s": "音楽ライブ", "t": "瞬間に立ち会う", "w": 1}, {"s": "イルミネーション", "t": "立ち止まって聴く", "w": 1}, {"s": "イルミネーション", "t": "瞬間に立ち会う", "w": 1}, {"s": "立ち止まって聴く", "t": "地域とのつながりを感じる", "w": 1}, {"s": "瞬間に立ち会う", "t": "地域とのつながりを感じる", "w": 1}, {"s": "イルミネーション", "t": "別の視点で眺めたい", "w": 1}, {"s": "別の視点で眺めたい", "t": "景色を眺める", "w": 1}, {"s": "イルミネーション", "t": "再び来場する", "w": 1}, {"s": "景色を眺める", "t": "地域とのつながりを感じる", "w": 1}, {"s": "再び来場する", "t": "地域とのつながりを感じる", "w": 1}, {"s": "ショートムービー", "t": "その場の人と感情を共有する", "w": 2}, {"s": "会場のしつらえ", "t": "その場の人と感情を共有する", "w": 1}, {"s": "ふらっと立ち寄って観る", "t": "品川の見方が変わる", "w": 1}, {"s": "ふらっと立ち寄って観る", "t": "ここが好きになる", "w": 1}, {"s": "その場の人と感情を共有する", "t": "品川の見方が変わる", "w": 1}, {"s": "その場の人と感情を共有する", "t": "ここが好きになる", "w": 1}, {"s": "ショートムービー", "t": "再び来場する", "w": 1}, {"s": "フード・ドリンク", "t": "再び来場する", "w": 1}, {"s": "飲みながら観る・聴く", "t": "品川にまた来たい", "w": 1}, {"s": "再び来場する", "t": "品川にまた来たい", "w": 1}, {"s": "音楽ライブ", "t": "再び来場する", "w": 1}, {"s": "イルミネーション", "t": "飲みながら観る・聴く", "w": 1}, {"s": "飲みながら観る・聴く", "t": "品川の見方が変わる", "w": 1}, {"s": "音楽ライブ", "t": "生で聴きたい", "w": 1}, {"s": "紅葉", "t": "生で聴きたい", "w": 1}, {"s": "生で聴きたい", "t": "誰かを誘う", "w": 1}, {"s": "生で聴きたい", "t": "立ち止まって聴く", "w": 1}, {"s": "生で聴きたい", "t": "景色を眺める", "w": 1}, {"s": "LOCALステージ", "t": "立ち止まって聴く", "w": 1}, {"s": "立ち止まって聴く", "t": "毎年の楽しみになる", "w": 1}, {"s": "ゆっくり過ごす", "t": "自分の居場所だと感じる", "w": 1}, {"s": "紅葉", "t": "景色を眺める", "w": 1}], "elem": {"e1": {"name": "街の見え方・気持ちの変化", "no": "①", "nodes": ["品川の見方が変わる", "ここが好きになる", "地域とのつながりを感じる", "品川を誇らしく思う", "自分の居場所だと感じる", "地域が気になる", "品川をもっと知りたい"]}, "e2": {"name": "再訪・滞在の意向", "no": "②", "nodes": ["品川にまた来たい", "品川に長くいたい", "ふだんも立ち寄りたい", "毎年の楽しみになる"]}, "e3": {"name": "関わり・発信の意向", "no": "③", "nodes": ["人に話したい", "誰かを連れてきたい", "関わりたい", "応援したい", "運営・出展・出演で参加したい", "運営企業を好きになる"]}}, "nonposter_resp": 1, "n_posts": 38, "n_users": 18};
+const P=D.posts, N=P.length, R=P.filter(p=>p.R.length);
+const EL=['e1','e2','e3'], EN={e1:'① 街の見え方・気持ちの変化',e2:'② 再訪・滞在の意向',e3:'③ 関わり・発信の意向'};
+const EC={e1:'var(--e1)',e2:'var(--e2)',e3:'var(--e3)'};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tip=document.getElementById('tip');
+function showTip(e,h){tip.innerHTML=h;tip.style.opacity=1;tip.style.left=Math.min(e.clientX+14,innerWidth-330)+'px';tip.style.top=(e.clientY+14)+'px'}
+function hideTip(){tip.style.opacity=0}
+const cnt=(ps,L)=>{const m={};ps.forEach(p=>p[L].forEach(x=>m[x]=(m[x]||0)+1));return Object.entries(m).sort((a,b)=>b[1]-a[1])};
+
+/* 判定基準のノード */
+EL.forEach(e=>{document.getElementById('crit-'+e).innerHTML=D.elem[e].nodes.map(n=>{const c=P.filter(p=>p.R.includes(n)).length;return `<li>${esc(n)}<span class="note">　2026 年 ${c} 件</span></li>`}).join('')});
+
+/* 01 カード */
+function postCard(id){const p=P.find(x=>x.id===id); if(!p) return '';
+  const img=`<img src="${esc(p.thumb)}" alt="" loading="lazy" onerror="this.style.opacity=0;this.insertAdjacentHTML('afterend','<a class=&quot;ol&quot; href=&quot;${esc(p.thumb)}&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>写真を開く</a>')">`;
+  const tags=p.E.length?p.E.map(e=>`<span class="${e}">${EN[e]}</span>`).join(''):'<span class="off">愛着に届かなかった</span>';
+  const why=p.why?`判定の根拠：${esc(p.why)}`:'愛着の関心・意向の記述なし';
+  return `<article class="post${p.R.length?' hit':''}"><div class="ph">${img}<blockquote><span class="cl">${p.words.map(esc).join('\n')}</span></blockquote></div>
+    <div class="pb"><div class="where" title="${esc(p.C.join('・'))}"><b>${esc(p.spot||'スポット未選択')}</b><i>${esc(p.C.join('・')||'コンテンツの記述なし')}</i></div>
+    <div class="who">2026/${esc(p.at)}</div><div class="th">${tags}</div><div class="why" title="${why}">${why}</div></div></article>`}
+const CARDS=[
+ {e:'e1',h:'ふだんの品川との対比で語られる「見え方の変化」',p:'13 件（投稿者 8 人）。うち 10 件が「品川の見方が変わる」。コンテンツはイルミネーション 7 件・音楽ライブ 6 件・ショートムービー 5 件と分散し、感じたことは「特別」が 6 件と最も多い。',ex:['P26','P31']},
+ {e:'e2',h:'毎年来る人の「今年も」と、居心地のよい滞在',p:'6 件（投稿者 3 人）。うち 4 件が「今年も」「毎年恒例」など毎年の来場を書いた投稿。残る 2 件は、ゆっくり過ごす・飲みながら観る・聴くと一緒に「品川に長くいたい」「また来たい」が出ている。',ex:['P32','P36']},
+ {e:'e3',h:'投稿には現れず',p:'人に話したい・誰かを連れてきたい・応援したい・関わりたいは 0 件。拍手や知らない人と同じ場面で笑う体験（その場の人と感情を共有する 2 件）は書かれているが、人に伝える意向の言葉にはなっていない。',ex:[]},
+ {e:'none',h:'景色を「きれい」と眺め、その場で完結した投稿',p:'20 件。景色を眺めるが 9 件と最も多く、感じたことは「きれい」が 5 件。飲食・音楽を楽しんだ投稿も、満足がその場で終わり、品川への言葉にはなっていない。感じたことが書かれていない投稿も 6 件ある。',ex:['P37','P35']},
+];
+const MAXP=10, FIRST=2, STEP=4;
+CARDS.forEach(c=>{
+  const grp=(c.e==='none'?P.filter(p=>!p.R.length):P.filter(p=>p.E.includes(c.e))).filter(p=>p.pub);
+  c.ids=[...c.ex,...grp.map(p=>p.id).filter(id=>!c.ex.includes(id))].slice(0,MAXP);
+  c.total=grp.length; c.shown=0;
+});
+document.getElementById('tcards').innerHTML=CARDS.map((c,ci)=>{
+  const ps=c.e==='none'?P.filter(p=>!p.R.length):P.filter(p=>p.E.includes(c.e));
+  const col=c.e==='none'?'var(--muted)':EC[c.e];
+  const nm=c.e==='none'?'愛着に届かなかった投稿':EN[c.e];
+  const bars=ps.length?[['C','コンテンツ'],['A','行動'],['F','感じたこと']].map(([L,t])=>`<h4>${t}</h4>`+cnt(ps,L).slice(0,4).map(([k,v])=>`<div class="br"><span class="l" title="${esc(k)}">${esc(k)}</span><span class="t"><i style="width:${v/ps.length*100}%"></i></span><span class="v">${v}</span></div>`).join('')).join(''):`<div class="zero">判定に使ったノード：人に話したい、誰かを連れてきたい、関わりたい、応援したい、運営・出展・出演で参加したい、運営企業を好きになる</div>`;
+  const exw=c.ids.length?`<div class="exw" id="exw${ci}" hidden><div class="ex" id="ex${ci}"></div><div class="exn" id="exn${ci}"></div></div>`:'<div></div>';
+  return `<div class="tc${c.e==='none'?' off':''}" style="--c:${col}"><div class="big">${ps.length}<small>/ ${N} 件</small></div><div class="nm">${nm}</div><h3>${esc(c.h)}</h3><p>${esc(c.p)}</p><div class="bars">${bars}</div>${exw}</div>`;
+}).join('');
+let shownN=0;
+function showAll(n){
+  shownN=n;
+  CARDS.forEach((c,ci)=>{ if(!c.ids.length) return;
+    c.shown=Math.min(n,c.ids.length);
+    document.getElementById('ex'+ci).innerHTML=c.ids.slice(0,c.shown).map(postCard).join('');
+    document.getElementById('exn'+ci).textContent=`${c.shown} / ${c.total} 件を表示${c.total>MAXP?`（最大 ${MAXP} 件）`:''}`;
+  });
+  const rest=Math.max(...CARDS.map(c=>c.ids.length))-n, more=document.getElementById('ex-more');
+  more.hidden=rest<=0; more.textContent=`さらに表示（+${Math.min(STEP,rest)} 件ずつ）`;
+}
+document.getElementById('ex-tg').addEventListener('click',e=>{
+  const b=e.currentTarget, open=b.getAttribute('aria-expanded')!=='true';
+  b.setAttribute('aria-expanded',open); b.textContent=open?'投稿を閉じる －':'投稿を表示する ＋';
+  CARDS.forEach((c,ci)=>{const w=document.getElementById('exw'+ci); if(w) w.hidden=!open});
+  document.getElementById('ex-more-w').hidden=!open;
+  if(open&&!shownN) showAll(FIRST);
+});
+document.getElementById('ex-more').addEventListener('click',()=>showAll(shownN+STEP));
+
+/* 02 サンキー */
+(function(){
+  const cols=[['C','コンテンツ'],['A','行動'],['F','感じたこと'],['E','愛着の要素']];
+  const NONE='記述なし';
+  const nodes={},links={};
+  const nid=(c,x)=>c+'|'+x;
+  const reach={};
+  P.forEach(p=>{
+    const seq=cols.map(([c])=>{ if(c==='E') return p.E.length?p.E:['none']; return p[c].length?p[c]:[NONE]; });
+    const w=1/seq.reduce((a,s)=>a*s.length,1);
+    // 全経路
+    const rec=(i,path)=>{ if(i===seq.length){ const out=path[3]; const key=p.R.length?out:'none';
+        for(let j=0;j<3;j++){const s=nid(cols[j][0],path[j]),t=nid(cols[j+1][0],path[j+1]);const k=s+'>'+t+'>'+key;links[k]=links[k]||{source:s,target:t,value:0,key};links[k].value+=w}
+        return }
+      seq[i].forEach(x=>rec(i+1,path.concat([x]))) };
+    rec(0,[]);
+    cols.forEach(([c],i)=>seq[i].forEach(x=>{const k=nid(c,x);nodes[k]=nodes[k]||{id:k,name:x,col:i,n:0,r:0};}));
+  });
+  // 届いた割合
+  Object.values(nodes).forEach(n=>{const c=cols[n.col][0];
+    const ps=P.filter(p=>c==='E'?(n.name==='none'?!p.E.length:p.E.includes(n.name)):(n.name===NONE?!p[c].length:p[c].includes(n.name)));
+    n.n=ps.length;n.r=ps.filter(p=>p.R.length).length/ps.length;});
+  const W=1100,H=640;
+  const sk=d3.sankey().nodeId(d=>d.id).nodeWidth(14).nodePadding(9).extent([[150,30],[W-200,H-10]])
+    .nodeSort((a,b)=>a.col===3?(['e1','e2','e3','none'].indexOf(a.name)-['e1','e2','e3','none'].indexOf(b.name)):(b.r-a.r||b.n-a.n))
+    .linkSort((a,b)=>(a.key==='none')-(b.key==='none'));
+  const g=sk({nodes:Object.values(nodes).map(d=>({...d})),links:Object.values(links).map(d=>({...d}))});
+  const svg=d3.select('#sk');
+  cols.forEach(([c,t],i)=>{const xs=g.nodes.filter(n=>n.col===i);const x=d3.mean(xs,n=>n.x0);svg.append('text').attr('class','colh').attr('x',x+7).attr('y',16).attr('text-anchor','middle').text(t)});
+  const lc=k=>k==='none'?'var(--muted)':EC[k];
+  svg.append('g').selectAll('path').data(g.links).join('path').attr('class','lnk').attr('d',d3.sankeyLinkHorizontal())
+    .attr('stroke',d=>lc(d.key)).attr('stroke-opacity',d=>d.key==='none'?.28:.55).attr('stroke-width',d=>Math.max(1,d.width))
+    .on('mousemove',(e,d)=>showTip(e,`${esc(d.source.name)} → ${esc(d.target.name==='none'?'届かなかった':(EN[d.target.name]||d.target.name))}<br>${d.key==='none'?'愛着に届かなかった投稿':EN[d.key]+'に届いた投稿'}<br><b>${d.value.toFixed(1)} 件分</b>`)).on('mouseleave',hideTip);
+  const gn=svg.append('g').selectAll('g').data(g.nodes).join('g');
+  gn.append('rect').attr('x',d=>d.x0).attr('y',d=>d.y0).attr('width',d=>d.x1-d.x0).attr('height',d=>Math.max(1,d.y1-d.y0))
+    .attr('fill',d=>d.col===3?(d.name==='none'?'var(--muted)':EC[d.name]):'var(--ink)')
+    .on('mousemove',(e,d)=>showTip(e,`<b>${esc(d.col===3?(d.name==='none'?'愛着に届かなかった':EN[d.name]):d.name)}</b><br>${d.n} 件${d.col<3?`（愛着に届いた割合 ${Math.round(d.r*100)}%）`:''}`)).on('mouseleave',hideTip);
+  gn.append('text').attr('x',d=>d.col===0?d.x0-8:d.x1+8).attr('y',d=>(d.y0+d.y1)/2+4.5).attr('text-anchor',d=>d.col===0?'end':'start')
+    .style('font-weight',d=>d.col===3?700:400).style('fill',d=>d.name===NONE?'var(--sub)':null)
+    .text(d=>d.col===3?(d.name==='none'?`愛着に届かなかった ${d.n}`:`${EN[d.name]} ${d.n}`):`${d.name} ${Math.round(d.r*100)}%`)
+    .each(function(d){ if(d.y1-d.y0<8 && d.col<3) d3.select(this).style('font-size','11.5px') });
+})();
+
+/* 03 ネットワーク（行動×コンテンツ） */
+(function(){
+  const W=1100,H=700;
+  const nm=[],idx={};
+  const add=(L,x)=>{const k=L+'|'+x; if(!idx[k]){idx[k]={id:k,L,name:x};nm.push(idx[k])} return idx[k]};
+  const pairs={};
+  P.forEach(p=>{p.C.forEach(c=>add('C',c));p.A.forEach(a=>add('A',a));
+    p.C.forEach(c=>p.A.forEach(a=>{const k='C|'+c+'>A|'+a;pairs[k]=pairs[k]||{source:'C|'+c,target:'A|'+a,posts:[]};pairs[k].posts.push(p)}))});
+  nm.forEach(n=>{n.posts=P.filter(p=>p[n.L].includes(n.name))});
+  const links=Object.values(pairs);
+  const sim=d3.forceSimulation(nm).force('link',d3.forceLink(links).id(d=>d.id).distance(d=>150-d.posts.length*6).strength(.5))
+    .force('charge',d3.forceManyBody().strength(-1500)).force('x',d3.forceX(d=>d.L==='C'?W*0.36:W*0.64).strength(.12)).force('y',d3.forceY(H/2).strength(.05))
+    .force('col',d3.forceCollide(d=>8+Math.sqrt(d.posts.length)*9+34).strength(1)).stop();
+  for(let i=0;i<400;i++) sim.tick();
+  const pad=60; const xs=d3.extent(nm,d=>d.x), ys=d3.extent(nm,d=>d.y);
+  const sx=d3.scaleLinear().domain(xs).range([pad+20,W-pad-170]), sy=d3.scaleLinear().domain(ys).range([pad,H-pad]);
+  nm.forEach(d=>{d.px=sx(d.x);d.py=sy(d.y)});
+  const svg=d3.select('#cn');
+  const gl=svg.append('g'), gn=svg.append('g');
+  const sz=n=>6+Math.sqrt(n)*8.5;
+  const L=gl.selectAll('line').data(links).join('line').attr('x1',d=>d.source.px).attr('y1',d=>d.source.py).attr('x2',d=>d.target.px).attr('y2',d=>d.target.py)
+    .on('mousemove',(e,d)=>showTip(e,`${esc(d.source.name)} × ${esc(d.target.name)}<br><b>${d.posts.length} 件</b>（愛着に届いた ${d.posts.filter(p=>p.R.length).length} 件）`)).on('mouseleave',hideTip);
+  const G=gn.selectAll('g').data(nm).join('g').attr('transform',d=>`translate(${d.px},${d.py})`)
+    .on('mousemove',(e,d)=>showTip(e,`${d.L==='C'?'コンテンツ':'行動'}｜<b>${esc(d.name)}</b><br>${d.posts.length} 件（愛着に届いた ${d.posts.filter(p=>p.R.length).length} 件）`)).on('mouseleave',hideTip);
+  const shape=(sel,cls)=>sel.each(function(d){const g=d3.select(this);
+    if(d.L==='C'){g.append('rect').attr('class',cls)} else g.append('circle').attr('class',cls)});
+  shape(G,'o'); shape(G,'i');
+  G.append('text').attr('x',d=>sz(d.posts.length)+6).attr('y',4.5).text(d=>d.name);
+  function upd(f){
+    const hit=p=>f==='all'?p.R.length>0:p.E.includes(f);
+    const col=f==='all'?'var(--accent)':EC[f];
+    L.attr('stroke',d=>d.posts.some(hit)?(f==='all'?'var(--muted)':col):'var(--muted)').attr('stroke-dasharray',d=>d.posts.some(hit)?null:'4 4')
+     .attr('stroke-width',d=>1+d.posts.length*1.1).attr('stroke-opacity',d=>d.posts.some(hit)?.9:.6);
+    G.select('.o').each(function(d){const s=sz(d.posts.length),e=d3.select(this);
+      if(d.L==='C') e.attr('x',-s).attr('y',-s).attr('width',2*s).attr('height',2*s); else e.attr('r',s);
+      e.attr('fill',col).attr('fill-opacity',.18).attr('stroke',col).attr('stroke-opacity',.5)});
+    G.select('.i').each(function(d){const k=d.posts.filter(hit).length, s=k?sz(d.posts.length)*Math.sqrt(k/d.posts.length):0,e=d3.select(this);
+      if(d.L==='C') e.attr('x',-s).attr('y',-s).attr('width',2*s).attr('height',2*s); else e.attr('r',s);
+      e.attr('fill',col)});
+  }
+  upd('all');
+  document.querySelectorAll('[data-cn]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-cn]').forEach(x=>x.setAttribute('aria-pressed',x===b));upd(b.dataset.cn)});
+})();
+
+/* 03 3分類 */
+(function(){
+  const lay=[['C','コンテンツ'],['A','行動'],['F','感じたこと']];
+  const box=(title,fn)=>`<div><h4>${title}</h4>${lay.map(([L,t])=>{
+    const a={},b={};P.forEach(p=>p[L].forEach(x=>{(p.R.length?a:b)[x]=((p.R.length?a:b)[x]||0)+1}));
+    const items=fn(a,b); return `<div class="lyr">${t}</div><p>${items.length?items.join('、'):'なし'}</p>`}).join('')}</div>`;
+  document.getElementById('tri-in').innerHTML=
+    box('届いた投稿にだけ出るもの',(a,b)=>Object.keys(a).filter(x=>!b[x]).map(x=>`${esc(x)}（${a[x]}）`))+
+    box('届かなかった投稿にだけ出るもの',(a,b)=>Object.keys(b).filter(x=>!a[x]).map(x=>`${esc(x)}（${b[x]}）`))+
+    box('両方に出るもの（届いた / 届かなかった）',(a,b)=>Object.keys(a).filter(x=>b[x]).sort((x,y)=>(a[y]+b[y])-(a[x]+b[x])).map(x=>`${esc(x)}（${a[x]} / ${b[x]}）`));
+})();
+
+/* 04 散布図 */
+(function(){
+  const W=1100,H=560,m={l:70,r:30,t:44,b:54};
+  const pts=D.nodes.filter(n=>(n.layer==='C'||n.layer==='A')&&n.n>0);
+  const x=d3.scaleLinear().domain([0,15.5]).range([m.l,W-m.r]), y=d3.scaleLinear().domain([0,1]).range([H-m.b,m.t]);
+  const svg=d3.select('#sc');
+  [0,.25,.5,.75,1].forEach(v=>{svg.append('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',y(v)).attr('y2',y(v)).attr('stroke','var(--rule)');
+    svg.append('text').attr('class','ax').attr('x',m.l-10).attr('y',y(v)+4).attr('text-anchor','end').text(v*100+'%')});
+  [0,5,10,15].forEach(v=>svg.append('text').attr('class','ax').attr('x',x(v)).attr('y',H-m.b+20).attr('text-anchor','middle').text(v));
+  svg.append('line').attr('x1',m.l).attr('x2',m.l).attr('y1',m.t).attr('y2',H-m.b).attr('stroke','var(--ink)').attr('stroke-width',2);
+  svg.append('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',H-m.b).attr('y2',H-m.b).attr('stroke','var(--ink)').attr('stroke-width',2);
+  svg.append('text').attr('class','ax').attr('x',W-m.r).attr('y',H-12).attr('text-anchor','end').style('font-family','inherit').text('そのノードが出た投稿数（件）→');
+  svg.append('text').attr('class','ax').attr('x',m.l).attr('y',14).style('font-family','inherit').text('↑ 同じ投稿に愛着も出た割合');
+  const ref=18/38; svg.append('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',y(ref)).attr('y2',y(ref)).attr('stroke','var(--ink)').attr('stroke-dasharray','5 4').attr('stroke-width',1.5);
+  svg.append('text').attr('class','q').attr('x',W-m.r).attr('y',y(ref)-6).attr('text-anchor','end').text('全体 18/38 件（47%）');
+  const grp={}; pts.forEach(n=>{const k=n.n+'/'+n.k;(grp[k]=grp[k]||[]).push(n)});
+  const boxes=[];
+  const hit=(bx)=>boxes.some(o=>bx.x0<o.x1&&bx.x1>o.x0&&bx.y0<o.y1&&bx.y1>o.y0);
+  Object.values(grp).forEach(ns=>{const n0=ns[0];boxes.push({x0:x(n0.n)-8,x1:x(n0.n)+8,y0:y(n0.k/n0.n)-8,y1:y(n0.k/n0.n)+8})});
+  Object.values(grp).sort((a,b)=>b[0].n-a[0].n).forEach(ns=>{
+    const n0=ns[0], cx=x(n0.n), cy=y(n0.k/n0.n);
+    const focus=ns.some(n=>n.id==='景色を眺める'); const col=focus?'var(--accent)':'var(--muted)';
+    ns.forEach(n=>{
+      if(n.layer==='C') svg.append('rect').attr('x',cx-6).attr('y',cy-6).attr('width',12).attr('height',12).attr('fill',col).attr('stroke','var(--bg)');
+      else svg.append('circle').attr('cx',cx).attr('cy',cy).attr('r',6.5).attr('fill',col).attr('stroke','var(--bg)');});
+    const lab=ns.map(n=>(ns.length>1?(n.layer==='C'?'■':'●'):'')+n.id).join(' ')+(ns.length>1?' 各 ':' ')+n0.k+'/'+n0.n;
+    const wdt=lab.length*12.6+4, right=n0.n<11;
+    let ly=cy, ok=false;
+    for(const dy of [0,-18,18,-36,36,-54,54,-72,72]){
+      const yy=cy+dy; if(yy<m.t-6||yy>H-m.b+2) continue;
+      const bx=right?{x0:cx+10,x1:cx+10+wdt,y0:yy-9,y1:yy+7}:{x0:cx-10-wdt,x1:cx-10,y0:yy-9,y1:yy+7};
+      if(!hit(bx)){boxes.push(bx);ly=yy;ok=true;break}
+    }
+    if(ly!==cy) svg.append('line').attr('x1',cx).attr('y1',cy).attr('x2',right?cx+9:cx-9).attr('y2',ly-4).attr('stroke','var(--sub)').attr('stroke-width',.8);
+    svg.append('text').attr('x',right?cx+11:cx-11).attr('y',ly+4.5).attr('text-anchor',right?'start':'end').text(lab)
+      .style('font-weight',focus?700:400).style('fill',focus?'var(--accent)':null);
+  });
+})();
+
+/* 05 アンケート */
+(function(){
+  const us=D.users.filter(u=>u.sv);
+  const rows=[['① または ② に届いた',u=>u.E.length>0],['　うち ② 再訪・滞在の意向',u=>u.E.includes('e2')],['愛着が出なかった',u=>!u.E.length],['計',u=>true]];
+  document.querySelector('#ut tbody').innerHTML=rows.map(([t,f],i)=>{const g=us.filter(f);
+    const a=g.filter(u=>u.sv.revisit==='とても高まった').length,b=g.filter(u=>u.sv.revisit==='やや高まった').length,c=g.filter(u=>u.sv.eff.startsWith('街や')).length;
+    return `<tr class="${i===1?'hl':''}"><td>${t}</td><td>${g.length} 人</td><td>${a}</td><td>${b}</td><td>${c}</td></tr>`}).join('');
+})();
+
+/* 開閉 */
+document.querySelectorAll('button.tg[aria-controls]').forEach(b=>b.addEventListener('click',()=>{
+  const t=document.getElementById(b.getAttribute('aria-controls')); const o=!t.classList.contains('open');
+  t.classList.toggle('open',o); b.setAttribute('aria-expanded',o); b.textContent=o?'閉じる －':'表示する ＋';
+}));
+</script>
+</body>
+</html>

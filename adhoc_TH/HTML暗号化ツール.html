@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HTML暗号化ツール</title>
+<style>
+body{margin:0;background:#f2f2f2;color:#000;font:15px/1.8 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif}
+main{max-width:760px;margin:48px auto;padding:32px 36px;background:#fff;border-top:8px solid #9b2fd4;border:2px solid #000;border-top-width:8px;border-top-color:#9b2fd4}
+h1{font-size:24px;margin:0 0 6px}p{margin:6px 0}.sub{color:#555;font-size:13.5px}
+label{display:block;font-weight:700;margin:18px 0 4px}
+input[type=password]{width:100%;box-sizing:border-box;font:inherit;padding:8px 10px;border:1.5px solid #000}
+button{font:inherit;font-weight:700;background:#000;color:#fff;border:0;padding:10px 20px;margin:20px 10px 0 0;cursor:pointer}
+button:hover{background:#9b2fd4}button:disabled{background:#b4bbbf;cursor:default}
+#log{margin-top:22px;font-size:13.5px;border-top:1px solid #ddd;padding-top:10px;white-space:pre-wrap}
+.ok{color:#00804f}.ng{color:#c00}
+</style></head><body><main>
+<h1>HTML暗号化ツール</h1>
+<p class="sub">adhoc_TH のレポートを、CS2026_投稿分析.html と同じ方式（AES-GCM・PBKDF2 25 万回）でパスワード保護します。処理はこのブラウザの中だけで行い、パスワードも中身もどこにも送りません。Chrome か Edge で開いてください。</p>
+<label for="p1">パスワード</label><input id="p1" type="password" autocomplete="new-password">
+<label for="p2">パスワード（確認）</label><input id="p2" type="password" autocomplete="new-password">
+<div>
+<button id="b1" type="button">ファイルを選んで上書き保存</button>
+<button id="b2" type="button">ファイルを選んでダウンロード</button>
+</div>
+<p class="sub">「上書き保存」は選んだファイルをその場で暗号化版に置き換えます（Chrome・Edge）。使えないときは「ダウンロード」で保存し、adhoc_TH の元のファイルと置き換えてください。暗号化したあと、同じパスワードで開けるかを自動で確かめます。すでに暗号化されたファイルは飛ばします。</p>
+<div id="log"></div>
+</main>
+<script>
+const PRE="<!DOCTYPE html>\n<html lang=\"ja\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>__T__<\/title>\n<style>\nbody{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f4f6f8;font:16px/1.6 \"Noto Sans JP\",\"Hiragino Sans\",\"Meiryo\",sans-serif;color:#222}\nform{background:#fff;padding:32px 36px;border-radius:12px;box-shadow:0 4px 24px rgba(0,0,0,.08);width:min(92vw,380px)}\nh1{font-size:18px;margin:0 0 6px}p{margin:0 0 16px;color:#666;font-size:14px}\ninput{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:10px 12px;border:1px solid #ccc;border-radius:8px}\nbutton{margin-top:12px;width:100%;font:inherit;padding:10px;border:0;border-radius:8px;background:#0070C0;color:#fff;cursor:pointer;min-height:44px}\n#e{color:#c00;font-size:13px;min-height:1.2em;margin-top:8px}\n<\/style><\/head><body>\n<form id=\"f\"><h1>__T__<\/h1><p>パスワードを入力してください。<\/p>\n<input id=\"p\" type=\"password\" autocomplete=\"current-password\" aria-label=\"パスワード\" autofocus>\n<button type=\"submit\">開く<\/button><div id=\"e\" role=\"alert\"><\/div><\/form>\n<script>\n(function(){\n", POST="\nconst u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));\nasync function open(pw){\n  const k0=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);\n  const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u(D.s),iterations:D.n,hash:'SHA-256'},k0,{name:'AES-GCM',length:256},false,['decrypt']);\n  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:u(D.i)},k,u(D.c));\n  return new TextDecoder().decode(pt);\n}\nasync function go(pw,remember){\n  try{const h=await open(pw);if(remember){try{sessionStorage.setItem('cs2026pw',pw)}catch(_){}}document.open();document.write(h);document.close();return true}\n  catch(_){return false}\n}\nif(!window.crypto||!crypto.subtle){document.getElementById('e').textContent='このブラウザでは開けません。Chrome / Edge の最新版で開いてください。';return}\nlet saved=null;try{saved=sessionStorage.getItem('cs2026pw')}catch(_){}\nif(saved)go(saved,false);\ndocument.getElementById('f').addEventListener('submit',async ev=>{ev.preventDefault();const e=document.getElementById('e');e.textContent='確認中…';\n  if(!(await go(document.getElementById('p').value,true)))e.textContent='パスワードが違います。';});\n})();\n<\/script><\/body><\/html>";
+const ITER=250000;
+const log=(t,c)=>{const d=document.createElement('div');d.textContent=t;if(c)d.className=c;document.getElementById('log').appendChild(d)};
+const b64=a=>{let s='';const u=new Uint8Array(a);for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
+const u8=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function key(pw,salt,use){const k0=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:ITER,hash:'SHA-256'},k0,{name:'AES-GCM',length:256},false,[use])}
+const isEnc=h=>h.includes('crypto.subtle.decrypt')&&/const D=\{s:"/.test(h);
+const escH=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function encrypt(html,pw,name){
+  const m=html.match(/<title>([\s\S]*?)<\/title>/i); const title=escH((m?m[1]:name.replace(/\.html?$/i,'')).trim());
+  const salt=crypto.getRandomValues(new Uint8Array(16)), iv=crypto.getRandomValues(new Uint8Array(12));
+  const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},await key(pw,salt,'encrypt'),new TextEncoder().encode(html));
+  const D=`const D={s:"${b64(salt)}",i:"${b64(iv)}",c:"${b64(ct)}",n:${ITER}};`;
+  const out=PRE.split('__T__').join(title)+D+POST;
+  // 確認：同じパスワードで復号でき、元と一致するか
+  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv},await key(pw,salt,'decrypt'),ct);
+  if(new TextDecoder().decode(pt)!==html) throw new Error('復号の確認に失敗しました');
+  return out;
+}
+function pw(){const a=document.getElementById('p1').value,b=document.getElementById('p2').value;
+  if(!a){log('パスワードを入力してください。','ng');return null} if(a!==b){log('確認用のパスワードが一致しません。','ng');return null} return a}
+document.getElementById('b1').onclick=async()=>{
+  const p=pw(); if(!p) return;
+  if(!window.showOpenFilePicker){log('このブラウザでは上書き保存が使えません。「ダウンロード」を使ってください。','ng');return}
+  let hs; try{hs=await showOpenFilePicker({multiple:true,types:[{description:'HTML',accept:{'text/html':['.html','.htm']}}]})}catch(_){return}
+  for(const h of hs){try{
+    const f=await h.getFile(); const html=await f.text();
+    if(isEnc(html)){log(`${f.name}：すでに暗号化されているため飛ばしました`);continue}
+    const out=await encrypt(html,p,f.name);
+    const perm=await h.requestPermission({mode:'readwrite'}); if(perm!=='granted') throw new Error('書き込みが許可されませんでした');
+    const w=await h.createWritable(); await w.write(out); await w.close();
+    log(`${f.name}：暗号化して上書きしました（開けることを確認済み）`,'ok');
+  }catch(e){log(`${h.name}：${e.message}`,'ng')}}
+};
+document.getElementById('b2').onclick=()=>{
+  const p=pw(); if(!p) return;
+  const inp=document.createElement('input');inp.type='file';inp.multiple=true;inp.accept='.html,.htm';
+  inp.onchange=async()=>{for(const f of inp.files){try{
+    const html=await f.text();
+    if(isEnc(html)){log(`${f.name}：すでに暗号化されているため飛ばしました`);continue}
+    const out=await encrypt(html,p,f.name);
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out],{type:'text/html'}));a.download=f.name;a.click();
+    log(`${f.name}：暗号化版をダウンロードしました（開けることを確認済み）`,'ok');
+  }catch(e){log(`${f.name}：${e.message}`,'ng')}}};
+  inp.click();
+};
+</script></body></html>
