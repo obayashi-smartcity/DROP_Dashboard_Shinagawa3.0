@@ -218,6 +218,31 @@ footer{padding:20px 0 64px;font-size:13px;color:var(--sub)}
   --la:light-dark(#257de0,#4a95ea);
   --lr:light-dark(#d93a49,#ef5b69);
 }
+.how{margin-top:40px}
+.how .hw-head{border-top:2px solid var(--ink);padding-top:18px}
+.how .hw-head h3{font-size:18px;margin:0}
+.how .hw-head p{margin:4px 0 0}
+.how .common{background:var(--box);border-left:6px solid var(--ink);padding:16px 20px;margin-top:4px}
+.how .common h4,.how .lay h4{margin:0 0 6px;font-size:15px}
+.how ul{margin:0;padding-left:1.2em;font-size:13.5px;line-height:1.75}
+.how ul li{margin:0}
+.how .lay{display:grid;grid-template-columns:13em minmax(0,1fr);gap:8px 28px;padding:20px 0;border-bottom:1px solid var(--rule)}
+.how .lay .h{border-left:6px solid var(--c);padding-left:12px}
+.how .lay .h b{display:block;font-size:17px;font-weight:900;color:var(--c);line-height:1.4}
+.how .lay .h small{display:block;font-size:12.5px;color:var(--sub);margin-top:4px;line-height:1.6}
+.how dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:4px 16px;margin:0;font-size:13.5px;line-height:1.75}
+.how dt{font-weight:700}
+.how dd{margin:0}
+.how .nodes{margin-top:10px;font-size:13px;line-height:1.9}
+.how .nodes .g{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:0 12px}
+.how .nodes .g>span:first-child{font-weight:700;color:var(--sub)}
+.how .nd{white-space:nowrap;margin-right:12px}
+.how .nd i{font-style:normal;font-family:"Outfit",sans-serif;font-weight:800;margin-left:3px}
+.how .nd.z{color:var(--sub)}
+.how .nd.x{box-shadow:inset 0 -2px 0 var(--accent)}
+.how .assume{margin-top:28px}
+.how .assume ul{margin-top:6px}
+@media (max-width:760px){.how .lay{grid-template-columns:1fr}.how dl{grid-template-columns:1fr}.how .nodes .g{grid-template-columns:1fr}}
 .fig-wrap{position:relative;margin:8px 0 0 calc(50% - min(50vw,720px));width:min(100vw,1440px)}
 #nw{display:block;width:100%;height:auto;margin:0 auto;user-select:none}
 #nw text{font-family:"Zen Kaku Gothic New",sans-serif}
@@ -296,6 +321,18 @@ footer{padding:20px 0 64px;font-size:13px;color:var(--sub)}
 .opsw button[aria-pressed="true"]:hover{background:var(--accent);color:#fff}
 body.exc .v-inc{display:none!important}
 body:not(.exc) .v-exc{display:none!important}
+.srcm{display:inline-block;vertical-align:middle;position:relative;top:-.12em;margin-left:10px;padding:3px 5px;border:1px solid var(--sub);color:var(--sub);background:transparent;
+ font:700 11px/1 "Zen Kaku Gothic New",sans-serif;letter-spacing:.04em;white-space:nowrap;cursor:help;text-transform:none}
+.srcm:hover,.srcm:focus-visible,.srcm[aria-expanded=true]{background:var(--accent);border-color:var(--accent);color:#fff;outline:none}
+.srctip{position:fixed;z-index:60;display:none;width:max-content;max-width:min(460px,calc(100vw - 24px));background:var(--ink);color:var(--bg);
+ font:400 13px/1.6 "Zen Kaku Gothic New",sans-serif;padding:10px 12px;text-align:left;letter-spacing:0;pointer-events:none}
+.srctip b{display:block;font-weight:700}
+.srctip small{display:block;font-size:12px;opacity:.75;margin-bottom:6px}
+.srctip ul{margin:0;padding:0;list-style:none}
+.srctip li{padding:5px 0 0;border-top:1px solid color-mix(in srgb,var(--bg) 25%,transparent);margin-top:5px}
+.srctip li:first-child{border-top:0;margin-top:0;padding-top:0}
+.srctip code{display:block;font:700 12.5px/1.5 "Zen Kaku Gothic New",sans-serif;word-break:break-all}
+@media print{.srcm,.srctip{display:none!important}}
 </style>
 </head>
 <body>
@@ -305,7 +342,7 @@ body:not(.exc) .v-exc{display:none!important}
   <div class="wrap">
     <div class="label"><span>品川国際映画祭2026｜投稿 <span class="v-inc">61 件（運営スタッフを含む）</span><span class="v-exc">38 件（運営スタッフを除く）</span>の共起ネットワーク（愛着）</span></div>
     <h1>コンテンツから愛着への道筋は「品川の見方が変わる」に集中。「関わり・発信」は現れず
-      <span class="sub">愛着の関心・意向が出た投稿は <span class="v-inc">61 件中 33 件</span><span class="v-exc">38 件中 18 件</span>。最初の関心を経由した投稿は <span class="v-inc">8</span><span class="v-exc">5</span> 件にとどまり、多くはコンテンツから行動へ直接つながる</span></h1>
+      <span class="sub">愛着の関心・意向が出た投稿は <span class="v-inc">61 件中 33 件</span><span class="v-exc">38 件中 18 件</span>。最初の関心を経由した投稿は <span class="v-inc">8</span><span class="v-exc">5</span> 件にとどまり、多くはコンテンツから行動へ直接つながる<span class="srcm" data-src="hdr" tabindex="0" role="button" aria-label="データソースを表示">データソース</span></span></h1>
     <div class="counts" id="counts"></div>
     <div class="opsw" role="group" aria-label="運営スタッフの投稿の扱い"><span class="lb">運営スタッフの投稿</span><button type="button" data-ops="inc" aria-pressed="true">含める</button><button type="button" data-ops="exc" aria-pressed="false">除く</button></div>
     <div class="scope">4 層の定義とノードは「映画祭2025_共起NW_261105」に従う。ノードは投稿本文だけから付けた（写真は使っていない）。</div>
@@ -316,7 +353,7 @@ body:not(.exc) .v-exc{display:none!important}
 <section class="alt">
   <div class="wrap">
     <div class="chap">01</div>
-    <h2 class="sec">映画祭から外へ：4 層の共起ネットワーク</h2>
+    <h2 class="sec">映画祭から外へ：4 層の共起ネットワーク<span class="srcm" data-src="nw" tabindex="0" role="button" aria-label="データソースを表示">データソース</span></h2>
     <p class="sec-lede">中心が映画祭、外へ向かってコンテンツ → 最初の関心 → 行動 → 愛着の関心・意向の順に並べた。線は同じ投稿に出た隣り合う層のノードを結び、太さは共起した投稿の件数である。ノードを選ぶと、そのノードが出た投稿だけの道筋と投稿の一覧を表示する。</p>
     <div class="ctl">
       <div class="seg" role="group" aria-label="出てこなかったノード">
@@ -346,6 +383,81 @@ body:not(.exc) .v-exc{display:none!important}
     </div>
     <p class="note" style="margin-top:10px">ノードの数字 ＝ そのノードが出た投稿の件数。線の色は出発側の層。最初の関心が出ない投稿はコンテンツから行動へ、行動が出ない投稿は前の層から愛着へ直接結ぶ。コンテンツが書かれていない投稿（<span class="v-inc">7</span><span class="v-exc">3</span> 件）は映画祭から次の層へ結ぶ。想定 ＝「映画祭2025_共起NW_261105」の想定ノード 57。</p>
     <div class="npost" id="sel" aria-live="polite" data-empty="ノードをクリックすると、そのノードが出た投稿の道筋だけを残し、投稿をここに表示する。"></div>
+    <div class="how">
+      <div class="fold-head hw-head">
+        <div><h3>4 層のノードの特定の仕方と想定ノード<span class="srcm" data-src="how" tabindex="0" role="button" aria-label="データソースを表示">データソース</span></h3><p class="note">コンテンツ・最初の関心・行動・愛着の関心・意向を、投稿からどう読み取ったか。想定ノードとは何か</p></div>
+        <button class="tg" type="button" aria-expanded="false" aria-controls="howto">表示する ＋</button>
+      </div>
+      <div class="fold-body" id="howto">
+        <div class="common">
+          <h4>4 層に共通の読み方</h4>
+          <ul>
+            <li>4 層の定義と入れる条件は「映画祭2025_共起NW_261105」の 1 頁（ノード定義）に従う。下の各層の「定義」「入れる条件」は同資料からの要約</li>
+            <li>材料は投稿の本文（word1〜5）。<b>本文に書かれたことだけ</b>を根拠にし、書かれていない感情や意図は推論で補わない。写真は使っていない（2025 年版はコメントと写真の両方から読んだ）</li>
+            <li>投稿を 1 件ずつ読み、定義に当てはまる部分だけをノードにする。1 件の投稿に複数のノードを付けてよい。同じ意味の言い換えは既存のノードにまとめる</li>
+            <li>寒さ・天気などの環境や条件、人の状況はノードにしない。投稿そのものは除外しない（どの層にも当てはまらない投稿も件数に入れる）</li>
+            <li>想定ノードにないが定義に当てはまる表現は「想定外ノード」として追加する（図では紫の枠）</li>
+            <li>ノードを付けたのは分析者（Claude）の一次案で、人による確認はまだ。運営スタッフの投稿 23 件も同じ基準で読んだ</li>
+          </ul>
+        </div>
+        <div class="lay" style="--c:var(--lc)">
+          <div class="h"><b>コンテンツ</b><small>映画祭の構成要素<br>時点：来場時／語尾：名詞</small></div>
+          <div>
+            <dl>
+              <dt>定義</dt><dd>映画祭を構成する、来場者が実際にふれる企画の要素</dd>
+              <dt>入れる条件</dt><dd>映画祭を構成する企画そのものである。環境・条件・人の状況ではない。来場者が実際にふれるもの</dd>
+              <dt>今回の読み方</dt><dd>本文に書かれた企画やその中身から付ける（例：「映画」「スクリーン」「作品」→ショートムービー、「ライブ」「演奏」「レゲエ」→音楽ライブ、「ビール」「ピザ」→フード・ドリンク、「光」「ライトアップ」「光のゲート」→イルミネーション、テント・席・ヒーターなど会場の設え→会場のしつらえ）。紅葉は会場の景観としてここに入れる（2025 年版の扱い）。コンテンツが書かれていない投稿は、図では映画祭から次の層へ結ぶ</dd>
+            </dl>
+            <div class="nodes" id="how-C"></div>
+          </div>
+        </div>
+        <div class="lay" style="--c:var(--li)">
+          <div class="h"><b>最初の関心</b><small>内面の変容<br>時点：ふれた直後／語尾：〜たい</small></div>
+          <div>
+            <dl>
+              <dt>定義</dt><dd>コンテンツにふれたとき（見たとき、聞いたとき）に最初に生まれる内面の変容。「何に対して」×「どうしたい」で成り立つ</dd>
+              <dt>入れる条件</dt><dd>心の中の動きである（動作は行動へ）。「〜たい」で言い切れる。ふれた時点で生まれる（行動のあとのものは愛着へ）。対象がコンテンツである（街そのものは愛着へ）</dd>
+              <dt>今回の読み方</dt><dd>ふれた直後の気持ちが本文に書かれているときだけ付ける（例：「どんな作品に出会えるかな」→作品に出会いたい、「漂う香りに足を止め」→味わいたい、「立って賑わいを味わうのも一興か」→賑わいを感じたい）。書かれていないときに前後の層から補うことはしていない。そのため、多くの投稿はコンテンツから行動へ直接つながる</dd>
+            </dl>
+            <div class="nodes" id="how-I"></div>
+          </div>
+        </div>
+        <div class="lay" style="--c:var(--la)">
+          <div class="h"><b>行動</b><small>身体の変容<br>時点：関心を満たす行動中／語尾：〜する・〜した</small></div>
+          <div>
+            <dl>
+              <dt>定義</dt><dd>最初の関心を満たすために起こす身体の行動変容</dd>
+              <dt>入れる条件</dt><dd>動詞で言える身体の動作である。DROP の投稿に現れうる。関心を満たす動きである。「〜する／〜した」で言い切れる（「〜したい」という意向は愛着へ）</dd>
+              <dt>今回の読み方</dt><dd>本文に書かれた動作から付ける（例：「観た」→映画を観る、「ビール飲んだ」→飲み食いする、「足を止めた」「立ち止まりました」→立ち止まって聴く・景色を眺める、「寄り道」→ふらっと立ち寄って観る、「帰り道」→会場を歩く）。景色や光だけを書いた投稿は「景色を眺める」とする。拍手や、知らない人と同じ場面で笑うなど、その場の人と気持ちを分け合う動きは想定外ノード「その場の人と感情を共有する」とした</dd>
+            </dl>
+            <div class="nodes" id="how-A"></div>
+          </div>
+        </div>
+        <div class="lay" style="--c:var(--lr)">
+          <div class="h"><b>愛着の関心・意向</b><small>街（品川）への愛着・関わり<br>時点：体験のあと・持続／語尾：心情の動詞・〜たい</small></div>
+          <div>
+            <dl>
+              <dt>定義</dt><dd>行動・体験を経て生まれる、街への愛着につながる関心。街・映画祭への再訪・参加・応援・発信といった行動意向も含む</dd>
+              <dt>入れる条件</dt><dd>対象が街・地域・エリア（品川、セントラルガーデンなど。関わり方を含む）である。体験のあとに続く関心・意向である。「なる」「変わる」「感じる」「思う」「〜たい」で言い切れる</dd>
+              <dt>今回の読み方</dt><dd>映画祭そのものへの感想だけのもの（「楽しかった」「また観たい作品」など）は入れない。「いつもの品川が違って見えた」→品川の見方が変わる、「こんな居場所があるっていい」→自分の居場所だと感じる など。「今年も」「毎年恒例」「風物詩」は、分析ルール 5.3 に合わせて想定外ノード「毎年の楽しみになる」（再訪・滞在）とした。投稿分析では、この層のノードを ① 街の見え方・気持ちの変化、② 再訪・滞在の意向、③ 関わり・発信の意向の 3 要素にまとめている</dd>
+            </dl>
+            <div class="nodes" id="how-R"></div>
+          </div>
+        </div>
+        <div class="assume">
+          <h4 style="margin:0 0 6px;font-size:15px">想定ノードとは</h4>
+          <ul>
+            <li>「映画祭2025_共起NW_261105」の 2 頁「想定（一般的な 4 層）」で、2025 年の投稿を読む前に描いた、映画祭から街への愛着までの道筋のノード。映画祭を中心に、コンテンツ 7・最初の関心 17・行動 18・愛着の関心・意向 15 の計 57 ノードと、それらを結ぶ想定の線 108 本からなる</li>
+            <li>ノードの位置は同資料と同じく、映画祭を中心に 4 層を同心円に並べている</li>
+            <li><b>想定どおり出た</b>：層の色で塗り、数字はそのノードが出た投稿の件数</li>
+            <li><b>想定にあって出てこなかった</b>：白抜き。図の上の「出てこなかった想定ノード」で表示・非表示を切り替えられる</li>
+            <li><b>想定外</b>（紫の枠）：想定にないが、定義に当てはまる表現として追加したノード。2025 年の実データで追加されたもの（会場のしつらえ、写真を撮る、運営企業を好きになる など）と、2026 年に追加したもの（その場の人と感情を共有する、別の視点で眺めたい、毎年の楽しみになる）がある</li>
+            <li>想定の線は図に描かず、実際の投稿で同じ投稿に出たノードどうしの線だけを描いている</li>
+            <li>下の一覧：数字 ＝ 2026 年に出た投稿の件数（運営スタッフの切り替えに連動）。灰色 ＝ 出てこなかった、紫の下線 ＝ 想定外</li>
+          </ul>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -550,6 +662,15 @@ function select(k){
 }
 document.querySelectorAll('[data-hollow]').forEach(b=>b.onclick=()=>{hollow=b.dataset.hollow==='1';document.querySelectorAll('[data-hollow]').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
 document.querySelectorAll('[data-el]').forEach(b=>b.onclick=()=>{elf=b.dataset.el;document.querySelectorAll('[data-el]').forEach(x=>x.setAttribute('aria-pressed',x===b));select(selK)});
+function renderHow(){
+  const st=[['assumed','想定ノード'],['unexp2025','想定外・2025 年'],['unexp2026','想定外・2026 年']];
+  ['C','I','A','R'].forEach(L=>{
+    const el=document.getElementById('how-'+L); if(!el) return;
+    el.innerHTML=st.map(([k,t])=>{const ns=D.nodes.filter(n=>n.layer===L&&n.status===k); if(!ns.length) return '';
+      const items=ns.map(n=>{const c=P.filter(p=>p[L].includes(n.id)).length;return {id:n.id,c}}).sort((a,b)=>b.c-a.c);
+      return `<div class="g"><span>${t}（${ns.length}）</span><span>${items.map(x=>`<span class="nd${x.c?'':' z'}${k==='assumed'?'':' x'}">${esc(x.id)}<i>${x.c}</i></span>`).join(' ')}</span></div>`}).join('');
+  });
+}
 function renderCounts(){
   const N=P.length, R=P.filter(p=>p.R.length), us=ps=>new Set(ps.map(p=>p.u)).size, ops=P.filter(p=>p.op);
   const mv=P.filter(p=>p.R.includes('品川の見方が変わる')).length, I=P.filter(p=>p.I.length).length;
@@ -565,7 +686,7 @@ function renderAll(){
   document.body.classList.toggle('exc',MODE==='exc');
   document.querySelectorAll('[data-ops]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ops===MODE));
   hideTip();
-  build(); renderCounts(); select(null);
+  build(); renderCounts(); renderHow(); select(null);
 }
 document.querySelectorAll('[data-ops]').forEach(b=>b.addEventListener('click',()=>{
   if(MODE===b.dataset.ops) return; MODE=b.dataset.ops;
@@ -579,6 +700,30 @@ document.querySelectorAll('button.tg[aria-controls]').forEach(b=>b.addEventListe
   const t=document.getElementById(b.getAttribute('aria-controls')); const o=!t.classList.contains('open');
   t.classList.toggle('open',o); b.setAttribute('aria-expanded',o); b.textContent=o?'閉じる －':'表示する ＋';
 }));
+</script>
+<script>
+/* データソースの札 */
+(function(){
+ const F={"dropW": ["mart_action_drop.csv", "投稿（post_collab_event_name ＝ shinagawa-cinema-2026 の 61 件）の本文（word1〜5）・投稿者（account_id）。is_operation_member で運営スタッフの投稿 23 件を切り替え（既定は含める）"], "dropC": ["mart_action_drop.csv", "カードの投稿日時・本文（word1〜5）・写真のサムネイル・公開範囲（open_range ＝ 1 の全体公開のみ掲載）"], "event": ["int_event_master.csv", "カードのスポット名（投稿の event_id を event_name に対応づける）"], "labels": ["（Data preparation 外）投稿の判定データ：labels.py の出力。HTML に埋め込み、Drive には未保存", "投稿ごとの 4 層のノード（コンテンツ・最初の関心・行動・愛着の関心・意向）・感じたこと・愛着の要素と判定の根拠。本文から読んだ分析者（Claude）の一次案で、人による確認前"], "nw25": ["1_Business_understanding / 映画祭 / 01_企画書、与件資料 / 映画祭2025_共起NW_261105 2.pptx", "（Data preparation 外の資料）4 層の定義・入れる条件と、想定ノード 57"], "survey": ["survey/品川国際映画祭_アンケート分析用_20261125_100907_個人情報削除.xlsx", "「カンマ区切り」シートの特典応募アンケート有無・品川エリアへの再訪意欲・得られた効果。結合Account_ID で投稿者に対応づけ"], "userAll": ["mart_user_allevent.csv", "アンケート回答者の運営判定（is_operation_member）"]}, S={"hdr": ["dropW", "labels"], "nw": ["dropC", "event", "labels", "nw25"], "how": ["dropW", "labels", "nw25"]}, BASE="3_Data_preparation / shinagawa-cinema-2026 /";
+ const tip=document.createElement('div');tip.className='srctip';tip.id='srctip';tip.setAttribute('role','tooltip');document.body.appendChild(tip);
+ const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ let cur=null;
+ function show(el){const k=el.dataset.src;if(!S[k])return;cur=el;
+  tip.innerHTML=`<b>データソース</b><small>${BASE}</small><ul>${S[k].map(f=>`<li><code>${esc(F[f][0])}</code>${esc(F[f][1])}</li>`).join('')}</ul>`;
+  tip.style.display='block';const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
+  tip.style.left=Math.max(12,Math.min(r.left,innerWidth-w-12))+'px';
+  tip.style.top=(r.bottom+8+h>innerHeight&&r.top-8-h>0?r.top-8-h:r.bottom+8)+'px';
+  el.setAttribute('aria-describedby','srctip');el.setAttribute('aria-expanded','true')}
+ function hide(){if(cur){cur.removeAttribute('aria-describedby');cur.setAttribute('aria-expanded','false')}cur=null;tip.style.display='none'}
+ document.querySelectorAll('.srcm').forEach(el=>{
+  el.setAttribute('aria-expanded','false');
+  el.addEventListener('mouseenter',()=>show(el));el.addEventListener('mouseleave',hide);
+  el.addEventListener('focus',()=>show(el));el.addEventListener('blur',hide);
+  el.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();cur===el?hide():show(el)});
+  el.addEventListener('keydown',e=>{if(e.key==='Escape')hide();if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();cur===el?hide():show(el)}});
+ });
+ addEventListener('scroll',hide,{passive:true});
+})();
 </script>
 </body>
 </html>

@@ -228,7 +228,17 @@ footer{padding:20px 0 64px;font-size:13px;color:var(--sub)}
 .sum .k{font-size:12.5px;font-weight:700;color:var(--sub);display:block}
 /* 要素のカード */
 .tcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:40px}
-.tc{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:0;min-width:0;border-top:6px solid var(--c);padding-top:16px}
+.tc{display:grid;grid-row:1/span 8;grid-template-rows:subgrid;row-gap:0;min-width:0;border-top:6px solid var(--c);padding-top:16px}
+.tcards>.tc:nth-child(1){grid-column:1}.tcards>.tc:nth-child(2){grid-column:2}.tcards>.tc:nth-child(3){grid-column:3}.tcards>.tc:nth-child(4){grid-column:4}
+.tcards .ex-in{grid-column:1/-1;min-width:0}
+.tcards .ex-hd{grid-row:5;margin:2px 0 4px}
+.tcards .ex-hd .fold-head{border-top:2px solid var(--ink);padding-top:14px}
+.tcards .ex-hd h3{font-size:18px;margin:0}
+.tcards .ex-hd p{margin:4px 0 0}
+.tcards .ex-mo{grid-row:7;margin:16px 0 8px}
+.tcards .ex-mo[hidden]{display:none}
+.ex-out{display:none}
+@media (max-width:1100px){.tcards>.tc:nth-child(n){grid-column:auto;grid-row:auto/span 8}.tcards .ex-in{display:none}.ex-out{display:flex}.ex-mo.ex-out[hidden]{display:none}div.ex-mo.ex-out{display:block}}
 .tc .big{font-size:44px;line-height:1.1;color:var(--c)}
 .tc .big small{font-family:"Zen Kaku Gothic New",sans-serif;font-size:14px;font-weight:700;color:var(--sub);margin-left:4px}
 .tc .nm{font-size:14px;font-weight:700;white-space:nowrap;margin-top:6px}
@@ -241,7 +251,7 @@ footer{padding:20px 0 64px;font-size:13px;color:var(--sub)}
 section.alt .tc .br .t{background:var(--box)}
 .tc .br .t i{position:absolute;left:0;top:0;bottom:0;background:var(--c)}
 .tc .br .v{font-family:"Outfit",sans-serif;font-weight:800;text-align:right}
-.tc .exw{margin-top:18px;align-self:start;min-width:0}
+.tc .exw{margin-top:8px;align-self:start;min-width:0}
 .tc .ex .post,.npost .post{min-width:0}
 .tc .ex{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:14px}
 .tc .exw[hidden],#ex-more[hidden],#ex-more-w[hidden]{display:none}
@@ -279,6 +289,8 @@ section.alt .tc .zero{background:var(--box)}
 /* ネットワーク（行動×コンテンツ） */
 #cn{width:100%;height:auto;display:block}
 #cn line.vl{pointer-events:none}
+#sk .pk,#cn .pk{cursor:pointer;outline:none}
+#sk .pk:focus-visible rect,#cn .pk:focus-visible .o{stroke:var(--accent);stroke-width:3}
 #cn line.hl{stroke:transparent;stroke-width:16;cursor:pointer;pointer-events:stroke}
 #cn line.hl:focus{outline:none}
 #cn line.hl:focus-visible{stroke:var(--accent);stroke-opacity:.25}
@@ -303,6 +315,18 @@ section.alt #cn text{stroke:var(--panel)}
 .tri .lyr{font-size:12px;color:var(--sub);font-weight:700;margin-top:10px}
 @media (max-width:860px){.tri{grid-template-columns:1fr}.crit .row{grid-template-columns:1fr}}
 td .sw{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+.srcm{display:inline-block;vertical-align:middle;position:relative;top:-.12em;margin-left:10px;padding:3px 5px;border:1px solid var(--sub);color:var(--sub);background:transparent;
+ font:700 11px/1 "Zen Kaku Gothic New",sans-serif;letter-spacing:.04em;white-space:nowrap;cursor:help;text-transform:none}
+.srcm:hover,.srcm:focus-visible,.srcm[aria-expanded=true]{background:var(--accent);border-color:var(--accent);color:#fff;outline:none}
+.srctip{position:fixed;z-index:60;display:none;width:max-content;max-width:min(460px,calc(100vw - 24px));background:var(--ink);color:var(--bg);
+ font:400 13px/1.6 "Zen Kaku Gothic New",sans-serif;padding:10px 12px;text-align:left;letter-spacing:0;pointer-events:none}
+.srctip b{display:block;font-weight:700}
+.srctip small{display:block;font-size:12px;opacity:.75;margin-bottom:6px}
+.srctip ul{margin:0;padding:0;list-style:none}
+.srctip li{padding:5px 0 0;border-top:1px solid color-mix(in srgb,var(--bg) 25%,transparent);margin-top:5px}
+.srctip li:first-child{border-top:0;margin-top:0;padding-top:0}
+.srctip code{display:block;font:700 12.5px/1.5 "Zen Kaku Gothic New",sans-serif;word-break:break-all}
+@media print{.srcm,.srctip{display:none!important}}
 </style>
 </head>
 <body>
@@ -313,7 +337,7 @@ td .sw{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-ali
     <div class="label"><span>投稿分析｜品川国際映画祭2026 <span class="v-inc">投稿 61 件（運営スタッフを含む）</span><span class="v-exc">一般の投稿 38 件（運営スタッフを除く）</span>から、街への愛着を読む</span></div>
     <h1>「いつもの品川」が違って見える体験が、愛着の入口となっている可能性
       <span class="sub">愛着は「街の見え方・気持ちの変化」に集中し、再訪・滞在は毎年来る人の言葉に限られる。関わり・発信の意向は投稿に現れなかった</span></h1>
-    <p class="v-inc lede">投稿 61 件（うち運営スタッフ 23 件）のうち、街への愛着の関心・意向が書かれた投稿は <b>33 件（54%）</b>、投稿者 22 人中 13 人である。そのうち 27 件が ① 街の見え方・気持ちの変化で、19 件が「品川の見方が変わる」。19 件中 15 件は「いつもの」「働く」「帰り道」「日常」など、ふだんの品川との対比で書かれている。運営スタッフの投稿は 23 件中 15 件（65%）が愛着に届き、一般の投稿（38 件中 18 件、47%）より高い。</p><p class="v-exc lede">一般の投稿 38 件のうち、街への愛着の関心・意向が書かれた投稿は <b>18 件（47%）</b>、投稿者 18 人中 9 人である。そのうち 13 件が ① 街の見え方・気持ちの変化で、10 件が「品川の見方が変わる」。10 件中 9 件は「いつもの」「通い慣れた」「働く場所」など、ふだんの品川との対比で書かれている。</p>
+    <p class="v-inc lede">投稿 61 件（うち運営スタッフ 23 件）のうち、街への愛着の関心・意向が書かれた投稿は <b>33 件（54%）</b>、投稿者 22 人中 13 人である。そのうち 27 件が ① 街の見え方・気持ちの変化で、19 件が「品川の見方が変わる」。19 件中 15 件は「いつもの」「働く」「帰り道」「日常」など、ふだんの品川との対比で書かれている。運営スタッフの投稿は 23 件中 15 件（65%）が愛着に届き、一般の投稿（38 件中 18 件、47%）より高い。<span class="srcm" data-src="hdr" tabindex="0" role="button" aria-label="データソースを表示">データソース</span></p><p class="v-exc lede">一般の投稿 38 件のうち、街への愛着の関心・意向が書かれた投稿は <b>18 件（47%）</b>、投稿者 18 人中 9 人である。そのうち 13 件が ① 街の見え方・気持ちの変化で、10 件が「品川の見方が変わる」。10 件中 9 件は「いつもの」「通い慣れた」「働く場所」など、ふだんの品川との対比で書かれている。<span class="srcm" data-src="hdr" tabindex="0" role="button" aria-label="データソースを表示">データソース</span></p>
     <div class="counts" id="counts"></div>
     <div class="opsw" role="group" aria-label="運営スタッフの投稿の扱い"><span class="lb">運営スタッフの投稿</span><button type="button" data-ops="inc" aria-pressed="true">含める</button><button type="button" data-ops="exc" aria-pressed="false">除く</button></div>
     <div class="scope">愛着の要素は「映画祭2025_共起NW_261105」の第 4 層「愛着の関心・意向」のノードを 3 つにまとめたもの。判定は投稿本文だけによる分析者の一次案（人による確認前）。</div>
@@ -341,10 +365,10 @@ td .sw{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-ali
 <section class="alt">
   <div class="wrap">
     <div class="chap">01</div>
-    <h2 class="sec">3 つの愛着の要素は、それぞれ何から生まれたか</h2>
+    <h2 class="sec">3 つの愛着の要素は、それぞれ何から生まれたか<span class="srcm" data-src="cards" tabindex="0" role="button" aria-label="データソースを表示">データソース</span></h2>
     <p class="sec-lede">共起NW資料（映画祭2025_共起NW_261105）の「愛着の関心・意向」のノードを、分析ルール（5.3）の区分に合わせて 3 つの要素にまとめ、投稿ごとに判定した。カードの棒は、その要素に届いた投稿のうち、各コンテンツ・行動・感じたことが出た件数である。</p>
     <div class="fold-head" style="border-top:2px solid var(--ink);padding-top:18px">
-      <div><h3 style="font-size:18px;margin:0">「愛着に届いた」の判定基準</h3><p class="note" style="margin:4px 0 0">共起NW資料の第 4 層の定義と、3 要素へのまとめ方</p></div>
+      <div><h3 style="font-size:18px;margin:0">「愛着に届いた」の判定基準<span class="srcm" data-src="crit" tabindex="0" role="button" aria-label="データソースを表示">データソース</span></h3><p class="note" style="margin:4px 0 0">共起NW資料の第 4 層の定義と、3 要素へのまとめ方</p></div>
       <button class="tg" type="button" aria-expanded="false" aria-controls="crit">表示する ＋</button>
     </div>
     <div class="fold-body" id="crit">
@@ -357,13 +381,13 @@ td .sw{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-ali
         <div class="row" style="--c:var(--e3)"><div class="h">③ 関わり・発信の意向<small>人に伝える、誘う、応援する、参加する</small></div><div><span class="sh">ノード</span><ul id="crit-e3"></ul></div></div>
       </div>
     </div>
-    <div class="fold-head" style="border-top:2px solid var(--ink);padding-top:18px;margin-top:40px">
+    <div class="fold-head ex-out" style="border-top:2px solid var(--ink);padding-top:18px;margin-top:40px">
       <div><h3 style="font-size:18px;margin:0">各要素の投稿</h3><p class="note" style="margin:4px 0 0">4 つの列の投稿をまとめて表示する（全体公開の投稿のみ。各列最大 10 件）</p></div>
-      <button class="tg" type="button" id="ex-tg" aria-expanded="false">投稿を表示する ＋</button>
+      <button class="tg ex-tg" type="button" aria-expanded="false">投稿を表示する ＋</button>
     </div>
     <div class="tcards" id="tcards"></div>
-    <div id="ex-more-w" hidden style="margin-top:18px"><button class="sw" type="button" id="ex-more"></button></div>
-    <p class="note" style="margin-top:22px">1 件が ① と ② の両方に届くことがある（1 件）。感じたこと ＝ 分析ルール 5.3 の選択肢（心地よい・あたたかい・楽しい・わくわく・特別・きれい・癒される）に本文の表現をそろえたもの。投稿は「投稿を表示する」で 4 列まとめて開き、「さらに表示」で各列最大 10 件まで増やせる。載せるのは全体公開の投稿だけ。写真が表示できないときは、投稿の写真へのリンクを出す。</p>
+    <div class="ex-mo ex-out" hidden style="margin-top:18px"><button class="sw ex-more" type="button"></button></div>
+    <p class="note" style="margin-top:22px">1 件が ① と ② の両方に届くことがある（1 件）。感じたこと ＝ 分析ルール 5.3 の選択肢（心地よい・あたたかい・楽しい・わくわく・特別・きれい・癒される）に本文の表現をそろえたもの。投稿は各要素の説明の下の「投稿を表示する」で 4 列まとめて開き、「さらに表示」で各列最大 10 件まで増やせる。載せるのは全体公開の投稿だけ。写真が表示できないときは、投稿の写真へのリンクを出す。</p>
   </div>
 </section>
 
@@ -371,13 +395,14 @@ td .sw{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-ali
 <section>
   <div class="wrap">
     <div class="chap">02</div>
-    <h2 class="sec">「特別」と感じた投稿が愛着に届き、「きれい」は届いていない</h2>
+    <h2 class="sec">「特別」と感じた投稿が愛着に届き、「きれい」は届いていない<span class="srcm" data-src="sankey" tabindex="0" role="button" aria-label="データソースを表示">データソース</span></h2>
     <p class="sec-lede">コンテンツ → 行動 → 感じたこと → 愛着の要素の流れを示す。色の付いた流れが愛着に届いた投稿、薄い流れが届かなかった投稿である。感じたことのうち「特別」は <span class="v-inc">10 件中 9 件</span><span class="v-exc">7 件中 6 件</span>が届いた一方、「きれい」は <span class="v-inc">6</span><span class="v-exc">5</span> 件すべてが届いていない。「特別に変わる」のように、見え方の変化を書く表現と重なるため、差の一部は判定の仕方から生じている。</p>
     <div class="card">
       <h3>コンテンツ → 行動 → 感じたこと → 愛着の要素</h3>
-      <p class="cap">1 件の投稿に複数のノードがあるときは、重みを等分した（線の太さの合計 ＝ <span class="v-inc">61</span><span class="v-exc">38</span> 件）。各列のノードは、愛着に届いた割合の高い順に上から並べた</p>
+      <p class="cap">1 件の投稿に複数のノードがあるときは、重みを等分した（線の太さの合計 ＝ <span class="v-inc">61</span><span class="v-exc">38</span> 件）。各列のノードは、愛着に届いた割合の高い順に上から並べた。項目をクリックすると、その項目を含む投稿の流れだけを残し、投稿を図の下に表示する</p>
       <svg id="sk" viewBox="0 0 1100 640" role="img" aria-label="サンキー図"></svg>
       <div class="legend"><span class="k"><i style="border-top-color:var(--e1)"></i>① 街の見え方・気持ちの変化に届いた</span><span class="k"><i style="border-top-color:var(--e2)"></i>② 再訪・滞在の意向に届いた</span><span class="k"><i class="g"></i>愛着に届かなかった</span></div>
+      <div class="npost" id="skpost" aria-live="polite" data-empty="コンテンツ・行動・感じたこと・愛着の要素の項目をクリックすると、その項目を含む投稿をここに表示する。"></div>
     </div>
   </div>
 </section>
@@ -386,7 +411,7 @@ td .sw{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-ali
 <section class="alt">
   <div class="wrap">
     <div class="chap">03</div>
-    <h2 class="v-inc sec">次の企画のためのネットワーク：「きれい」と眺めて終わる投稿は届かない</h2><h2 class="v-exc sec">次の企画のためのネットワーク：「眺める」だけでは届きにくい</h2>
+    <h2 class="v-inc sec">次の企画のためのネットワーク：「きれい」と眺めて終わる投稿は届かない<span class="srcm" data-src="net" tabindex="0" role="button" aria-label="データソースを表示">データソース</span></h2><h2 class="v-exc sec">次の企画のためのネットワーク：「眺める」だけでは届きにくい<span class="srcm" data-src="net" tabindex="0" role="button" aria-label="データソースを表示">データソース</span></h2>
     <p class="v-inc sec-lede">行動とコンテンツが同じ投稿に出た組み合わせを線で結んだ。最も多いイルミネーション × 景色を眺める（14 件）は、愛着に届いたのが 7 件で、全体（54%）並みである。景色を眺めて届かなかった 10 件のうち 6 件は「きれい」で終わっている。音楽ライブ × 立ち止まって聴く（7 件中 2 件）は届いた割合が低い一方、写真を撮る（2 件中 2 件）・瞬間に立ち会う（1 件中 1 件）など、その場に加わる行動の投稿は、届いた割合が相対的に高い（件数が少なく、傾向にとどまる）。景色を眺める投稿は、運営スタッフの投稿が 11 件中 10 件届いており、一般の投稿だけでは 14 件中 5 件である。</p><p class="v-exc sec-lede">行動とコンテンツが同じ投稿に出た組み合わせを線で結んだ。最も多いイルミネーション × 景色を眺める（9 件）は、愛着に届いたのが 3 件にとどまる。景色を眺めて届かなかった 9 件のうち 5 件は「きれい」で終わっている。一方、写真を撮る（2 件中 2 件）・瞬間に立ち会う（1 件中 1 件）・ゆっくり過ごす（5 件中 3 件）など、その場に身を置き、加わる行動の投稿は、届いた割合が相対的に高い（件数が少なく、傾向にとどまる）。</p>
     <div class="seg" role="group" aria-label="愛着の要素">
       <button class="sw" type="button" data-cn="all" aria-pressed="true">すべての愛着</button>
@@ -395,12 +420,12 @@ td .sw{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-ali
     </div>
     <div class="card" style="margin-top:6px">
       <h3>行動 × コンテンツ</h3>
-      <p class="cap">● ＝ 行動、■ ＝ コンテンツ。外側の薄い形 ＝ 投稿数、内側の形 ＝ 愛着に届いた投稿数。実線 ＝ 届いた投稿を含む組み合わせ、破線 ＝ 含まない組み合わせ。線の太さ ＝ 組み合わせの投稿数。線をクリックすると、その組み合わせの投稿を図の下に表示する</p>
+      <p class="cap">● ＝ 行動、■ ＝ コンテンツ。外側の薄い形 ＝ 投稿数、内側の形 ＝ 愛着に届いた投稿数。実線 ＝ 届いた投稿を含む組み合わせ、破線 ＝ 含まない組み合わせ。線の太さ ＝ 組み合わせの投稿数。線をクリックするとその組み合わせの投稿を、項目（● ■）をクリックするとその項目を含む投稿を、図の下に表示する</p>
       <svg id="cn" viewBox="0 0 1100 700" role="img" aria-label="行動とコンテンツのネットワーク"></svg>
-      <div class="npost" id="cnpost" aria-live="polite"></div>
+      <div class="npost" id="cnpost" aria-live="polite" data-empty="線または項目をクリックすると、その組み合わせ・項目を含む投稿をここに表示する。"></div>
     </div>
     <div class="fold-head" style="border-top:2px solid var(--ink);padding-top:18px;margin-top:40px">
-      <div><h3 style="font-size:18px;margin:0">届いた投稿にだけ出るもの・届かなかった投稿にだけ出るもの・両方に出るもの</h3></div>
+      <div><h3 style="font-size:18px;margin:0">届いた投稿にだけ出るもの・届かなかった投稿にだけ出るもの・両方に出るもの<span class="srcm" data-src="tri" tabindex="0" role="button" aria-label="データソースを表示">データソース</span></h3></div>
       <button class="tg" type="button" aria-expanded="false" aria-controls="tri">表示する ＋</button>
     </div>
     <div class="fold-body" id="tri"><div class="tri" id="tri-in"></div></div>
@@ -411,7 +436,7 @@ td .sw{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-ali
 <section>
   <div class="wrap">
     <div class="chap">04</div>
-    <h2 class="v-inc sec">件数 × 愛着への届き方：「景色を眺める」は最多。届き方は運営スタッフの投稿が押し上げている</h2><h2 class="v-exc sec">件数 × 愛着への届き方：「景色を眺める」は多いが届きにくい</h2>
+    <h2 class="v-inc sec">件数 × 愛着への届き方：「景色を眺める」は最多。届き方は運営スタッフの投稿が押し上げている<span class="srcm" data-src="sc" tabindex="0" role="button" aria-label="データソースを表示">データソース</span></h2><h2 class="v-exc sec">件数 × 愛着への届き方：「景色を眺める」は多いが届きにくい<span class="srcm" data-src="sc" tabindex="0" role="button" aria-label="データソースを表示">データソース</span></h2>
     <p class="v-inc sec-lede">ノードごとに、出た投稿数（横）と、同じ投稿に愛着も出た割合（縦）を並べた。景色を眺めるは 25 件と最多で、届いた割合は 60% と全体（54%）を上回る。ただし運営スタッフの投稿は 11 件中 10 件が届いており、一般の投稿だけでは 14 件中 5 件（36%）で、一般の投稿の全体（47%）を下回る。右上のショートムービー（15 件中 10 件）・イルミネーション（21 件中 13 件）・音楽ライブ（17 件中 10 件）は、件数も届いた割合も全体を上回る。</p><p class="v-exc sec-lede">ノードごとに、出た投稿数（横）と、同じ投稿に愛着も出た割合（縦）を並べた。景色を眺めるは 14 件と最多だが、届いた割合は 36% で全体（47%）を下回る。右上のショートムービー・音楽ライブ・イルミネーションは、件数も届いた割合も全体を上回る。</p>
     <div class="card">
       <h3>ノードごとの、出た投稿数と愛着への到達</h3>
@@ -426,7 +451,7 @@ td .sw{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-ali
 <section class="alt">
   <div class="wrap">
     <div class="chap">05</div>
-    <h2 class="sec">アンケートでは全員が再訪意欲の高まりを回答。投稿に再訪・滞在が現れたのは <span class="v-inc">4</span><span class="v-exc">3</span> 人</h2>
+    <h2 class="sec">アンケートでは全員が再訪意欲の高まりを回答。投稿に再訪・滞在が現れたのは <span class="v-inc">4</span><span class="v-exc">3</span> 人<span class="srcm" data-src="user" tabindex="0" role="button" aria-label="データソースを表示">データソース</span></h2>
     <p class="sec-lede">特典応募時アンケートに答えた投稿者 <span class="v-inc">15 人（運営スタッフ 2 人を含む）</span><span class="v-exc">13 人</span>は、全員が「品川エリアへの再訪意欲が高まった」（とても 8 人・やや <span class="v-inc">7</span><span class="v-exc">5</span> 人）と答えている。一方、投稿に再訪・滞在の言葉が出たのは <span class="v-inc">4</span><span class="v-exc">3</span> 人で、愛着そのものが投稿に出なかった 4 人も、3 人が「とても高まった」と答えている。選択式で聞けば高く出る再訪意欲と、自分の言葉で書かれる愛着には差がある。</p>
     <div class="card">
       <h3>投稿者ごとの、投稿に出た愛着とアンケートの回答</h3>
@@ -442,7 +467,7 @@ td .sw{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-ali
 <section>
   <div class="wrap">
     <div class="em">
-      <h2>企画への示唆（仮説）</h2>
+      <h2>企画への示唆（仮説）<span class="srcm" data-src="ideas" tabindex="0" role="button" aria-label="データソースを表示">データソース</span></h2>
       <p class="lead">件数が少ないため、いずれも次回の企画で確かめる仮説である。</p>
       <div class="ideas">
         <div class="idea"><div class="nm"><span class="k">案 1</span><h3>「いつもの品川」との対比を仕掛ける</h3><span class="t">① 街の見え方・気持ちの変化</span></div><div>
@@ -518,6 +543,21 @@ function renderCrit(){
   EL.forEach(e=>{document.getElementById('crit-'+e).innerHTML=D.elem[e].nodes.map(n=>{const c=P.filter(p=>p.R.includes(n)).length;return `<li>${esc(n)}<span class="note">　2026 年 ${c} 件</span></li>`}).join('')});
 }
 
+/* 図の項目・線を選んだときの投稿一覧（CS2026 と同じ形） */
+function postBox(el,o){
+  if(!o){el.innerHTML=`<p class="note" style="margin:0">${el.dataset.empty||''}</p>`;return}
+  const hit=o.hit||(p=>p.R.length>0), fl=o.fl||'愛着';
+  const all=[...o.posts.filter(hit),...o.posts.filter(p=>!hit(p))];
+  const ps=all.filter(p=>p.pub), nh=all.filter(hit).length, lim=all.length-ps.length, shown=ps.slice(0,o.n);
+  el.innerHTML=`<div class="fold-head"><div><h3>${o.title}<small>投稿 ${all.length} 件中、${esc(fl)}に届いた ${nh} 件</small></h3>
+    <p>DROP に全体公開された投稿。本文・写真は原文のまま掲載し、投稿者名は出さない。${esc(fl)}に届いた投稿を先に、投稿日時の順に並べた${lim?`。限定公開の ${lim} 件は件数にだけ含める`:''}</p></div>
+    <button class="tg" type="button" data-clr>選択を解除</button></div>
+    ${ps.length?`<div class="posts">${shown.map(p=>postCard(p.id)).join('')}</div>
+    <div class="more"><span>${shown.length} / ${ps.length} 件を表示</span>${shown.length<ps.length?'<button class="tg" type="button" data-more>さらに表示（+10 件）</button>':''}</div>`:'<p class="note">全体公開の投稿はない。</p>'}`;
+  el.querySelector('[data-clr]').onclick=o.clear;
+  const m=el.querySelector('[data-more]'); if(m) m.onclick=o.more;
+}
+
 /* 01 カード */
 function postCard(id){const p=ALL.find(x=>x.id===id); if(!p) return '';
   const img=`<img src="${esc(p.thumb)}" alt="" loading="lazy" onerror="this.style.opacity=0;this.insertAdjacentHTML('afterend','<a class=&quot;ol&quot; href=&quot;${esc(p.thumb)}&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>写真を開く</a>')">`;
@@ -555,11 +595,11 @@ function renderCards(){
     const nm=c.e==='none'?'愛着に届かなかった投稿':EN[c.e];
     const bars=ps.length?[['C','コンテンツ'],['A','行動'],['F','感じたこと']].map(([L,t])=>`<h4>${t}</h4>`+cnt(ps,L).slice(0,4).map(([k,v])=>`<div class="br"><span class="l" title="${esc(k)}">${esc(k)}</span><span class="t"><i style="width:${v/ps.length*100}%"></i></span><span class="v">${v}</span></div>`).join('')).join(''):`<div class="zero">判定に使ったノード：人に話したい、誰かを連れてきたい、関わりたい、応援したい、運営・出展・出演で参加したい、運営企業を好きになる</div>`;
     const exw=c.ids.length?`<div class="exw" id="exw${ci}" hidden><div class="ex" id="ex${ci}"></div><div class="exn" id="exn${ci}"></div></div>`:'<div></div>';
-    return `<div class="tc${c.e==='none'?' off':''}" style="--c:${col}"><div class="big">${ps.length}<small>/ ${N} 件</small></div><div class="nm">${nm}</div><h3>${esc(c.h)}</h3><p>${esc(c.p[MODE])}</p><div class="bars">${bars}</div>${exw}</div>`;
-  }).join('');
+    return `<div class="tc${c.e==='none'?' off':''}" style="--c:${col}"><div class="big">${ps.length}<small>/ ${N} 件</small></div><div class="nm">${nm}</div><h3>${esc(c.h)}</h3><p>${esc(c.p[MODE])}</p><div></div>${exw}<div></div><div class="bars">${bars}</div></div>`;
+  }).join('')+`<div class="ex-in ex-hd"><div class="fold-head"><div><h3>各要素の投稿</h3><p class="note">4 つの列の投稿をまとめて表示する（全体公開の投稿のみ。各列最大 10 件）</p></div><button class="tg ex-tg" type="button" aria-expanded="${exOpen}">${exOpen?'投稿を閉じる －':'投稿を表示する ＋'}</button></div></div>`
+   +`<div class="ex-in ex-mo" hidden><button class="sw ex-more" type="button"></button></div>`;
   CARDS.forEach((c,ci)=>{const w=document.getElementById('exw'+ci); if(w) w.hidden=!exOpen});
-  document.getElementById('ex-more-w').hidden=!exOpen;
-  if(exOpen) showAll(shownN||FIRST);
+  if(exOpen) showAll(shownN||FIRST); else syncEx();
 }
 function showAll(n){
   shownN=n;
@@ -568,19 +608,25 @@ function showAll(n){
     document.getElementById('ex'+ci).innerHTML=c.ids.slice(0,c.shown).map(postCard).join('');
     document.getElementById('exn'+ci).textContent=`${c.shown} / ${c.total} 件を表示${c.total>MAXP?`（最大 ${MAXP} 件）`:''}`;
   });
-  const rest=Math.max(...CARDS.map(c=>c.ids.length))-n, more=document.getElementById('ex-more');
-  more.hidden=rest<=0; more.textContent=`さらに表示（+${Math.min(STEP,rest)} 件ずつ）`;
+  syncEx();
 }
-document.getElementById('ex-tg').addEventListener('click',e=>{
-  const b=e.currentTarget; exOpen=b.getAttribute('aria-expanded')!=='true';
-  b.setAttribute('aria-expanded',exOpen); b.textContent=exOpen?'投稿を閉じる －':'投稿を表示する ＋';
-  CARDS.forEach((c,ci)=>{const w=document.getElementById('exw'+ci); if(w) w.hidden=!exOpen});
-  document.getElementById('ex-more-w').hidden=!exOpen;
-  if(exOpen&&!shownN) showAll(FIRST);
+/* 開閉ボタン・さらに表示は 2 か所（説明の下／狭い画面ではカードの上）にあり、同じ状態を示す */
+function syncEx(){
+  const rest=Math.max(...CARDS.map(c=>c.ids.length))-shownN;
+  document.querySelectorAll('.ex-tg').forEach(b=>{b.setAttribute('aria-expanded',exOpen);b.textContent=exOpen?'投稿を閉じる －':'投稿を表示する ＋'});
+  document.querySelectorAll('.ex-mo').forEach(w=>w.hidden=!exOpen||rest<=0);
+  document.querySelectorAll('.ex-more').forEach(b=>b.textContent=`さらに表示（+${Math.min(STEP,Math.max(rest,0))} 件ずつ）`);
+}
+document.addEventListener('click',e=>{
+  if(e.target.closest('.ex-tg')){
+    exOpen=!exOpen;
+    CARDS.forEach((c,ci)=>{const w=document.getElementById('exw'+ci); if(w) w.hidden=!exOpen});
+    if(exOpen&&!shownN) showAll(FIRST); else syncEx();
+  } else if(e.target.closest('.ex-more')) showAll(shownN+STEP);
 });
-document.getElementById('ex-more').addEventListener('click',()=>showAll(shownN+STEP));
 
 /* 02 サンキー */
+const skSt={sel:null,n:10};
 function renderSankey(){
   const svg=d3.select('#sk'); svg.selectAll('*').remove();
   const cols=[['C','コンテンツ'],['A','行動'],['F','感じたこと'],['E','愛着の要素']];
@@ -591,15 +637,17 @@ function renderSankey(){
     const seq=cols.map(([c])=>{ if(c==='E') return p.E.length?p.E:['none']; return p[c].length?p[c]:[NONE]; });
     const w=1/seq.reduce((a,s)=>a*s.length,1);
     const rec=(i,path)=>{ if(i===seq.length){ const out=path[3]; const key=p.R.length?out:'none';
-        for(let j=0;j<3;j++){const s=nid(cols[j][0],path[j]),t=nid(cols[j+1][0],path[j+1]);const k=s+'>'+t+'>'+key;links[k]=links[k]||{source:s,target:t,value:0,key};links[k].value+=w}
+        for(let j=0;j<3;j++){const s=nid(cols[j][0],path[j]),t=nid(cols[j+1][0],path[j+1]);const k=s+'>'+t+'>'+key;links[k]=links[k]||{source:s,target:t,value:0,key,ids:new Set()};links[k].value+=w;links[k].ids.add(p.id)}
         return }
       seq[i].forEach(x=>rec(i+1,path.concat([x]))) };
     rec(0,[]);
     cols.forEach(([c],i)=>seq[i].forEach(x=>{const k=nid(c,x);nodes[k]=nodes[k]||{id:k,name:x,col:i,n:0,r:0};}));
   });
-  Object.values(nodes).forEach(n=>{const c=cols[n.col][0];
-    const ps=P.filter(p=>c==='E'?(n.name==='none'?!p.E.length:p.E.includes(n.name)):(n.name===NONE?!p[c].length:p[c].includes(n.name)));
-    n.n=ps.length;n.r=ps.filter(p=>p.R.length).length/ps.length;});
+  const nodePosts=(col,name)=>{const c=cols[col][0];return P.filter(p=>c==='E'?(name==='none'?!p.E.length:p.E.includes(name)):(name===NONE?!p[c].length:p[c].includes(name)))};
+  Object.values(nodes).forEach(n=>{const ps=nodePosts(n.col,n.name);n.n=ps.length;n.r=ps.filter(p=>p.R.length).length/ps.length;});
+  if(skSt.sel&&!nodes[skSt.sel]) skSt.sel=null;
+  const selIds=skSt.sel?new Set(nodePosts(nodes[skSt.sel].col,nodes[skSt.sel].name).map(p=>p.id)):null;
+  const onL=d=>!selIds||[...d.ids].some(id=>selIds.has(id));
   const W=1100,H=640;
   const sk=d3.sankey().nodeId(d=>d.id).nodeWidth(14).nodePadding(MODE==='exc'?9:7).extent([[150,30],[W-200,H-10]])
     .nodeSort((a,b)=>a.col===3?(['e1','e2','e3','none'].indexOf(a.name)-['e1','e2','e3','none'].indexOf(b.name)):(b.r-a.r||b.n-a.n))
@@ -608,16 +656,26 @@ function renderSankey(){
   cols.forEach(([c,t],i)=>{const xs=g.nodes.filter(n=>n.col===i);const x=d3.mean(xs,n=>n.x0);svg.append('text').attr('class','colh').attr('x',x+7).attr('y',16).attr('text-anchor','middle').text(t)});
   const lc=k=>k==='none'?'var(--muted)':EC[k];
   svg.append('g').selectAll('path').data(g.links).join('path').attr('class','lnk').attr('d',d3.sankeyLinkHorizontal())
-    .attr('stroke',d=>lc(d.key)).attr('stroke-opacity',d=>d.key==='none'?.28:.55).attr('stroke-width',d=>Math.max(1,d.width))
+    .attr('stroke',d=>lc(d.key)).attr('stroke-opacity',d=>!onL(d)?.05:(d.key==='none'?(selIds?.45:.28):(selIds?.8:.55))).attr('stroke-width',d=>Math.max(1,d.width))
     .on('mousemove',(e,d)=>showTip(e,`${esc(d.source.name)} → ${esc(d.target.name==='none'?'届かなかった':(EN[d.target.name]||d.target.name))}<br>${d.key==='none'?'愛着に届かなかった投稿':EN[d.key]+'に届いた投稿'}<br><b>${d.value.toFixed(1)} 件分</b>`)).on('mouseleave',hideTip);
-  const gn=svg.append('g').selectAll('g').data(g.nodes).join('g');
+  const pick=d=>{skSt.sel=skSt.sel===d.id?null:d.id;skSt.n=10;hideTip();renderSankey()};
+  const gn=svg.append('g').selectAll('g').data(g.nodes).join('g').attr('class','pk').attr('tabindex',0).attr('role','button')
+    .attr('aria-pressed',d=>String(skSt.sel===d.id)).attr('aria-label',d=>`${cols[d.col][1]}「${d.col===3?(d.name==='none'?'愛着に届かなかった':EN[d.name]):d.name}」の投稿を表示`)
+    .attr('opacity',d=>!selIds||nodePosts(d.col,d.name).some(p=>selIds.has(p.id))?1:.3)
+    .on('click',(e,d)=>pick(d)).on('keydown',(e,d)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(d)}});
   gn.append('rect').attr('x',d=>d.x0).attr('y',d=>d.y0).attr('width',d=>d.x1-d.x0).attr('height',d=>Math.max(1,d.y1-d.y0))
     .attr('fill',d=>d.col===3?(d.name==='none'?'var(--muted)':EC[d.name]):'var(--ink)')
-    .on('mousemove',(e,d)=>showTip(e,`<b>${esc(d.col===3?(d.name==='none'?'愛着に届かなかった':EN[d.name]):d.name)}</b><br>${d.n} 件${d.col<3?`（愛着に届いた割合 ${Math.round(d.r*100)}%）`:''}`)).on('mouseleave',hideTip);
+    .attr('stroke',d=>skSt.sel===d.id?'var(--accent)':'none').attr('stroke-width',3)
+    .on('mousemove',(e,d)=>showTip(e,`<b>${esc(d.col===3?(d.name==='none'?'愛着に届かなかった':EN[d.name]):d.name)}</b><br>${d.n} 件${d.col<3?`（愛着に届いた割合 ${Math.round(d.r*100)}%）`:''}<br><span style="opacity:.8">クリックで投稿を図の下に表示</span>`)).on('mouseleave',hideTip);
   gn.append('text').attr('x',d=>d.col===0?d.x0-8:d.x1+8).attr('y',d=>(d.y0+d.y1)/2+4.5).attr('text-anchor',d=>d.col===0?'end':'start')
-    .style('font-weight',d=>d.col===3?700:400).style('fill',d=>d.name===NONE?'var(--sub)':null)
+    .style('font-weight',d=>d.col===3||skSt.sel===d.id?700:400).style('fill',d=>skSt.sel===d.id?'var(--accent)':(d.name===NONE?'var(--sub)':null))
     .text(d=>d.col===3?(d.name==='none'?`愛着に届かなかった ${d.n}`:`${EN[d.name]} ${d.n}`):`${d.name} ${Math.round(d.r*100)}%`)
     .each(function(d){ if(d.y1-d.y0<8 && d.col<3) d3.select(this).style('font-size','11.5px') });
+  const el=document.getElementById('skpost');
+  if(!skSt.sel){postBox(el,null);return}
+  const sn=nodes[skSt.sel], nmS=sn.col===3?(sn.name==='none'?'愛着に届かなかった投稿':EN[sn.name]):sn.name;
+  postBox(el,{title:sn.col===3&&sn.name==='none'?'愛着に届かなかった投稿':`${cols[sn.col][1]}「${esc(nmS)}」の投稿`,posts:nodePosts(sn.col,sn.name),n:skSt.n,
+    clear:()=>{skSt.sel=null;renderSankey()},more:()=>{skSt.n+=10;renderSankey()}});
 }
 
 /* 03 ネットワーク（行動×コンテンツ） */
@@ -645,30 +703,28 @@ function renderNet(){
   const pos=sel=>sel.attr('x1',d=>d.source.px).attr('y1',d=>d.source.py).attr('x2',d=>d.target.px).attr('y2',d=>d.target.py);
   const L=pos(gl.selectAll('line.vl').data(links).join('line').attr('class','vl'));
   const lid=d=>d.source.id+'>'+d.target.id;
-  if(st.sel&&!links.some(x=>lid(x)===st.sel)) st.sel=null;
+  if(st.sel&&!(st.sel.startsWith('N:')?nm.some(x=>'N:'+x.id===st.sel):links.some(x=>lid(x)===st.sel))) st.sel=null;
   const hitF=p=>st.f==='all'?p.R.length>0:p.E.includes(st.f);
   pos(gh.selectAll('line.hl').data([...links].sort((a,b)=>b.posts.length-a.posts.length)).join('line').attr('class','hl'))
     .attr('tabindex',0).attr('role','button').attr('aria-label',d=>`${d.target.name} × ${d.source.name}の投稿を表示`)
     .on('mousemove',(e,d)=>showTip(e,`${esc(d.target.name)} × ${esc(d.source.name)}<br><b>${d.posts.length} 件</b>（愛着に届いた ${d.posts.filter(p=>p.R.length).length} 件）<br><span style="opacity:.8">クリックで投稿を図の下に表示</span>`)).on('mouseleave',hideTip)
     .on('click',(e,d)=>pickL(d)).on('keydown',(e,d)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pickL(d)}});
   function pickL(d){const k=lid(d);st.sel=st.sel===k?null:k;st.n=10;hideTip();upd(st.f)}
+  function pickN(d){const k='N:'+d.id;st.sel=st.sel===k?null:k;st.n=10;hideTip();upd(st.f)}
   function npost(){
     const el=document.getElementById('cnpost');
-    const d=st.sel&&links.find(x=>lid(x)===st.sel);
-    if(!d){el.innerHTML='<p class="note" style="margin:0">線をクリックすると、その行動とコンテンツが同じ投稿に出た投稿をここに表示する。</p>';return}
-    const all=[...d.posts.filter(hitF),...d.posts.filter(p=>!hitF(p))];
-    const ps=all.filter(p=>p.pub), nh=all.filter(hitF).length, lim=all.length-ps.length, shown=ps.slice(0,st.n);
     const fl=st.f==='all'?'愛着':EN[st.f];
-    el.innerHTML=`<div class="fold-head"><div><h3>行動 × コンテンツ「${esc(d.target.name)} × ${esc(d.source.name)}」の投稿<small>投稿 ${all.length} 件中、${esc(fl)}に届いた ${nh} 件</small></h3>
-      <p>DROP に全体公開された投稿。本文・写真は原文のまま掲載し、投稿者名は出さない。${esc(fl)}に届いた投稿を先に、投稿日時の順に並べた${lim?`。限定公開の ${lim} 件は件数にだけ含める`:''}</p></div>
-      <button class="tg" type="button" id="cnClr">選択を解除</button></div>
-      ${ps.length?`<div class="posts">${shown.map(p=>postCard(p.id)).join('')}</div>
-      <div class="more"><span>${shown.length} / ${ps.length} 件を表示</span>${shown.length<ps.length?'<button class="tg" type="button" id="cnMore">さらに表示（+10 件）</button>':''}</div>`:'<p class="note">全体公開の投稿はない。</p>'}`;
-    document.getElementById('cnClr').onclick=()=>{st.sel=null;upd(st.f)};
-    const m=document.getElementById('cnMore'); if(m) m.onclick=()=>{st.n+=10;npost()};
+    const o={hit:hitF,fl,n:st.n,clear:()=>{st.sel=null;upd(st.f)},more:()=>{st.n+=10;npost()}};
+    if(st.sel&&st.sel.startsWith('N:')){const d=nm.find(x=>'N:'+x.id===st.sel);
+      postBox(el,{...o,title:`${d.L==='C'?'コンテンツ':'行動'}「${esc(d.name)}」の投稿`,posts:d.posts});return}
+    const d=st.sel&&links.find(x=>lid(x)===st.sel);
+    if(!d){postBox(el,null);return}
+    postBox(el,{...o,title:`行動 × コンテンツ「${esc(d.target.name)} × ${esc(d.source.name)}」の投稿`,posts:d.posts});
   }
   const G=gn.selectAll('g').data(nm).join('g').attr('transform',d=>`translate(${d.px},${d.py})`)
-    .on('mousemove',(e,d)=>showTip(e,`${d.L==='C'?'コンテンツ':'行動'}｜<b>${esc(d.name)}</b><br>${d.posts.length} 件（愛着に届いた ${d.posts.filter(p=>p.R.length).length} 件）`)).on('mouseleave',hideTip);
+    .attr('class','pk').attr('tabindex',0).attr('role','button').attr('aria-label',d=>`${d.L==='C'?'コンテンツ':'行動'}「${d.name}」の投稿を表示`)
+    .on('mousemove',(e,d)=>showTip(e,`${d.L==='C'?'コンテンツ':'行動'}｜<b>${esc(d.name)}</b><br>${d.posts.length} 件（愛着に届いた ${d.posts.filter(p=>p.R.length).length} 件）<br><span style="opacity:.8">クリックで投稿を図の下に表示</span>`)).on('mouseleave',hideTip)
+    .on('click',(e,d)=>pickN(d)).on('keydown',(e,d)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pickN(d)}});
   const shape=(sel,cls)=>sel.each(function(d){const g=d3.select(this);
     if(d.L==='C'){g.append('rect').attr('class',cls)} else g.append('circle').attr('class',cls)});
   shape(G,'o'); shape(G,'i');
@@ -676,13 +732,16 @@ function renderNet(){
   function upd(f){
     st.f=f;
     const hit=hitF;
-    const sd=st.sel&&links.find(x=>lid(x)===st.sel);
+    const sd=st.sel&&!st.sel.startsWith('N:')&&links.find(x=>lid(x)===st.sel);
+    const sn=st.sel&&st.sel.startsWith('N:')&&nm.find(x=>'N:'+x.id===st.sel);
     const col=f==='all'?'var(--accent)':EC[f];
     L.attr('stroke',d=>d.posts.some(hit)?(f==='all'?'var(--muted)':col):'var(--muted)').attr('stroke-dasharray',d=>d.posts.some(hit)?null:'4 4')
-     .attr('stroke-width',d=>1+Math.min(d.posts.length,12)*1.1+(sd===d?2:0)).attr('stroke-opacity',d=>sd?(sd===d?1:.12):(d.posts.some(hit)?.9:.6));
+     .attr('stroke-width',d=>1+Math.min(d.posts.length,12)*1.1+(sd===d?2:0)).attr('stroke-opacity',d=>sd?(sd===d?1:.12):sn?((d.source===sn||d.target===sn)?.95:.1):(d.posts.some(hit)?.9:.6));
     if(sd) L.filter(d=>d===sd).attr('stroke',d=>d.posts.some(hit)?col:'var(--ink)').raise();
-    G.attr('opacity',d=>!sd||d===sd.source||d===sd.target?1:.3);
-    G.select('text').style('font-weight',d=>sd&&(d===sd.source||d===sd.target)?900:null);
+    const near=d=>sn?(d===sn||links.some(l=>(l.source===sn&&l.target===d)||(l.target===sn&&l.source===d))):(!sd||d===sd.source||d===sd.target);
+    G.attr('opacity',d=>near(d)?1:.3);
+    G.select('text').style('font-weight',d=>(sd&&(d===sd.source||d===sd.target))||d===sn?900:null).style('fill',d=>d===sn?'var(--accent)':null);
+    G.select('.o').attr('stroke-width',d=>d===sn?3:1);
     G.select('.o').each(function(d){const s=sz(d.posts.length),e=d3.select(this);
       if(d.L==='C') e.attr('x',-s).attr('y',-s).attr('width',2*s).attr('height',2*s); else e.attr('r',s);
       e.attr('fill',col).attr('fill-opacity',.18).attr('stroke',col).attr('stroke-opacity',.5)});
@@ -777,6 +836,30 @@ document.querySelectorAll('button.tg[aria-controls]').forEach(b=>b.addEventListe
   const t=document.getElementById(b.getAttribute('aria-controls')); const o=!t.classList.contains('open');
   t.classList.toggle('open',o); b.setAttribute('aria-expanded',o); b.textContent=o?'閉じる －':'表示する ＋';
 }));
+</script>
+<script>
+/* データソースの札 */
+(function(){
+ const F={"dropW": ["mart_action_drop.csv", "投稿（post_collab_event_name ＝ shinagawa-cinema-2026 の 61 件）の本文（word1〜5）・投稿者（account_id）。is_operation_member で運営スタッフの投稿 23 件を切り替え（既定は含める）"], "dropC": ["mart_action_drop.csv", "カードの投稿日時・本文（word1〜5）・写真のサムネイル・公開範囲（open_range ＝ 1 の全体公開のみ掲載）"], "event": ["int_event_master.csv", "カードのスポット名（投稿の event_id を event_name に対応づける）"], "labels": ["（Data preparation 外）投稿の判定データ：labels.py の出力。HTML に埋め込み、Drive には未保存", "投稿ごとの 4 層のノード（コンテンツ・最初の関心・行動・愛着の関心・意向）・感じたこと・愛着の要素と判定の根拠。本文から読んだ分析者（Claude）の一次案で、人による確認前"], "nw25": ["1_Business_understanding / 映画祭 / 01_企画書、与件資料 / 映画祭2025_共起NW_261105 2.pptx", "（Data preparation 外の資料）4 層の定義・入れる条件と、想定ノード 57"], "survey": ["survey/品川国際映画祭_アンケート分析用_20261125_100907_個人情報削除.xlsx", "「カンマ区切り」シートの特典応募アンケート有無・品川エリアへの再訪意欲・得られた効果。結合Account_ID で投稿者に対応づけ"], "userAll": ["mart_user_allevent.csv", "アンケート回答者の運営判定（is_operation_member）"]}, S={"hdr": ["dropW", "labels"], "cards": ["dropC", "event", "labels"], "crit": ["dropW", "labels", "nw25"], "sankey": ["dropC", "event", "labels"], "net": ["dropC", "event", "labels"], "tri": ["dropW", "labels"], "sc": ["dropW", "labels"], "user": ["survey", "userAll", "dropW", "labels"], "ideas": ["dropW", "labels"]}, BASE="3_Data_preparation / shinagawa-cinema-2026 /";
+ const tip=document.createElement('div');tip.className='srctip';tip.id='srctip';tip.setAttribute('role','tooltip');document.body.appendChild(tip);
+ const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ let cur=null;
+ function show(el){const k=el.dataset.src;if(!S[k])return;cur=el;
+  tip.innerHTML=`<b>データソース</b><small>${BASE}</small><ul>${S[k].map(f=>`<li><code>${esc(F[f][0])}</code>${esc(F[f][1])}</li>`).join('')}</ul>`;
+  tip.style.display='block';const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
+  tip.style.left=Math.max(12,Math.min(r.left,innerWidth-w-12))+'px';
+  tip.style.top=(r.bottom+8+h>innerHeight&&r.top-8-h>0?r.top-8-h:r.bottom+8)+'px';
+  el.setAttribute('aria-describedby','srctip');el.setAttribute('aria-expanded','true')}
+ function hide(){if(cur){cur.removeAttribute('aria-describedby');cur.setAttribute('aria-expanded','false')}cur=null;tip.style.display='none'}
+ document.querySelectorAll('.srcm').forEach(el=>{
+  el.setAttribute('aria-expanded','false');
+  el.addEventListener('mouseenter',()=>show(el));el.addEventListener('mouseleave',hide);
+  el.addEventListener('focus',()=>show(el));el.addEventListener('blur',hide);
+  el.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();cur===el?hide():show(el)});
+  el.addEventListener('keydown',e=>{if(e.key==='Escape')hide();if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();cur===el?hide():show(el)}});
+ });
+ addEventListener('scroll',hide,{passive:true});
+})();
 </script>
 </body>
 </html>
