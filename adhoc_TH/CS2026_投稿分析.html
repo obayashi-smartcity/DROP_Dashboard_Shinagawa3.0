@@ -335,6 +335,15 @@ footer .wrap{max-width:1240px;margin:0 auto}
 .srctip li:first-child{border-top:0;margin-top:0;padding-top:0}
 .srctip code{display:block;font:700 12.5px/1.5 "Zen Kaku Gothic New",sans-serif;word-break:break-all}
 @media print{.srcm,.srctip{display:none!important}}
+
+/* 運営スタッフの切り替え（小さいボタン） */
+.opsw{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:14px;font-size:12px;color:var(--sub)}
+.opsw .opsl{font-weight:700;color:var(--ink);margin-right:2px}
+.opsw button.opsb{display:inline-block;width:auto;height:auto;line-height:1.5;min-height:0;font:inherit;font-weight:700;font-size:12px;background:transparent;color:var(--ink);border:1.5px solid var(--ink);border-radius:0;padding:3px 10px;cursor:pointer;white-space:nowrap}
+.opsw button.opsb[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.opsw button.opsb:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.opsw .opsn{margin-left:6px;flex:1 1 30em;min-width:0}
+@media print{.opsw button.opsb[aria-pressed="false"]{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -373,6 +382,7 @@ footer .wrap{max-width:1240px;margin:0 auto}
   </div>
  </details>
  <div class="kpis" id="kpis"></div>
+ <div class="opsw" role="group" aria-label="運営スタッフの扱い"><span class="opsl">運営スタッフ</span><button class="opsb" type="button" data-ops="in" aria-pressed="false">含める</button><button class="opsb" type="button" data-ops="ex" aria-pressed="false">除外する</button><span class="opsn" id="opsScope"></span></div>
 </div></header>
 
 <section class="band" style="padding-top:0"><div class="wrap">
@@ -418,7 +428,7 @@ footer .wrap{max-width:1240px;margin:0 auto}
 <section class="band" id="plan"><div class="wrap">
  <h2>企画検討用ネットワーク：行動 × コンテンツ（モノ）<span class="srcm" data-src="net" tabindex="0" role="button" aria-label="データソースを表示">データソース</span></h2>
  <p class="lede" style="margin-top:0">テーマに到達した投稿で最も多い組み合わせは、<b>「応援する」「話す」「見る・聴く」×「出展者・お店の人」</b>です。一方、モノ（料理・お酒など）と結びつく行動は主に「食べる」「買う」で、到達件数は少ないか、ゼロです。</p>
- <p class="note"><b>● 丸＝行動、■ 四角＝コンテンツ</b>（本文に出てくるもの・写真に写っているもの・その両方から選択。AIラベルの31項目。両方では、同じものが本文と写真に出ても1投稿1回と数えます）。<b>外側の薄い形＝投稿数、内側の色の形＝そのうちテーマに到達した投稿数</b>（面積で比較。名前の横は「到達件数／投稿数」）。内側の色は、全テーマ表示では紫、テーマ選択時はそのテーマの色です。同じ投稿に出現した行動とコンテンツを線で結び、<b>線の太さ＝その組み合わせの到達件数</b>を示します。全テーマ表示では、<b>到達あり＝グレーの実線、到達なし＝グレーの破線</b>です。「表示する行動・コンテンツを選ぶ」で表示を切り替えられます。点を選択すると、関連する線と投稿を右側に表示します。</p>
+ <p class="note"><b>● 丸＝行動、■ 四角＝コンテンツ</b>（本文に出てくるもの・写真に写っているもの・その両方から選択。AIラベルの31項目。両方では、同じものが本文と写真に出ても1投稿1回と数えます）。<b>外側の薄い形＝投稿数、内側の色の形＝そのうちテーマに到達した投稿数</b>（面積で比較。名前の横は「到達件数／投稿数」）。内側の色は、全テーマ表示では紫、テーマ選択時はそのテーマの色です。同じ投稿に出現した行動とコンテンツを線で結び、<b>線の太さ＝その組み合わせの到達件数</b>を示します。全テーマ表示では、<b>到達あり＝グレーの実線、到達なし＝グレーの破線</b>です。「表示する行動・コンテンツを選ぶ」で表示を切り替えられます。点を選択すると、関連する線を強調し、該当する投稿を図の下に表示します。</p>
  <div class="ctrl">
   <label>テーマ <select id="kmTh"><option value="-1">3つのテーマすべて</option><option value="0">① 自分らしく挑戦できる風土</option><option value="1">② 属性横断でのつながり</option><option value="2">③ 会社への信頼・心理的安全性</option></select></label>
   <label>コンテンツ <select id="kmSrc"><option value="tt">本文に出てくるもの</option><option value="ph">写真に写っているもの</option><option value="both">両方（本文・写真）</option></select></label>
@@ -435,6 +445,7 @@ footer .wrap{max-width:1240px;margin:0 auto}
   <div class="scroll"><div class="fig" id="kmFig" style="height:640px;min-width:720px"><svg id="km" role="img" aria-label="行動とコンテンツのネットワーク"></svg></div></div>
   <div><div class="card" id="kmCard"></div><div id="kmHint"></div></div>
  </div>
+ <div class="npost" id="kmPosts" aria-live="polite"></div>
  <div class="keybox">
   <h3 class="keyh">企画への示唆（仮説）<span class="srcm" data-src="ideas" tabindex="0" role="button" aria-label="データソースを表示">データソース</span></h3>
   <div class="ideas" id="ideas"></div>
@@ -486,7 +497,7 @@ footer .wrap{max-width:1240px;margin:0 auto}
     </div>
     <dl class="dn-body" id="dn-body">
       <dt>元データ</dt><dd>3_Data_preparation / culture-snack-2026 の mart_action_drop（投稿）、derived の cs2026_post_labels（場所と AI ラベル）・cs2026_booth_tags（出展者の種類・体験形式）、survey のアンケート分析用 xlsx（勤務先・品川区在住・誰と来たか・得られた効果）。結合は artwork_id → place_code ＝ booth_no → account_id。加工後のデータは 5_Datamart（cs2026_mart_post_theme・cs2026_mart_user_theme・cs2026_mart_corporate_booth_check・cs2026_html_data.json）</dd>
-      <dt>対象と除外</dt><dd>mart_action_drop 95件のうち、cs2026_post_labels の 80件（限定公開・イベントと無関係・出展者等の告知・運営の投稿を除く）。投稿者 69人</dd>
+      <dt>対象と除外</dt><dd>mart_action_drop 95件のうち、cs2026_post_labels の 80件（限定公開・イベントと無関係・出展者等の告知・運営の投稿を除く）。投稿者 69人。運営スタッフ（DROP の運営フラグが付いたアカウント）の投稿 5件（3人）は、ページ上部のボタンで「含める」（初期設定）と「除外する」を切り替えられるが、場所と AI ラベルが付いていないため、どちらの設定でも 80件には入らない。切り替わるのは投稿全体の件数（含める：95件・79人、除外する：90件・76人）の表示のみ</dd>
       <dt>コンテンツ</dt><dd>出展者の種類（社員＝コクヨ社員の出展／企業コラボ／個人・地域＝個人クリエイター・地域団体）× 体験形式（飲食／物販・展示／WS）。ブースを特定しない投稿は「会場の空間（オフィス）」「ステージ」「イベント全体・企画」</dd>
       <dt>行動・感情</dt><dd>cs2026_post_labels の AI ラベルそのまま（運営の確認前）。ラベルがない投稿は「行動の記述なし」「感情の記述なし」とし、推測で埋めていない</dd>
       <dt>テーマ判定</dt><dd>本分析で決めたルールを機械的に当てはめる（LLM で1件ずつ判断はしていない。詳しくはページ上部の「『テーマに届いた』の判定基準」）。<br>使っているもの：AIラベル（cs2026_post_labels の行動・感情・B面とのふれあい・会社/社員・応援・やってみたい。運営の確認前）と、投稿本文（形態素解析 janome と正規表現で意欲を表す言葉を拾う）<br>① 自分らしく挑戦できる風土：本文に助動詞「たい」、形容詞「欲しい」、「挑戦し〜」「頑張〜」がある／感情「やってみたい」がある／ワークショップへの興味または「ここで働きたい」のラベルがある／応援がある（行動「応援する」、感情「応援したい」、応援・称賛のラベル）のどれか<br>② 属性横断でのつながり：行動「話す」がある／「交流の言葉」のラベルがある／ほかの出展者・出演者への応援・称賛がある のどれか<br>③ 会社への信頼・心理的安全性：会社・社員・オフィスのラベル（社員・人／社名だけ／オフィス・会場の空間）があり、かつ見え方が良い方へ変わったサイン（感情「意外」「感動」、「B面にふれた」、「ここで働きたい」のどれか）があるときだけ<br>どれにも当てはまらない投稿は、感情が書かれていれば「テーマ外」、書かれていなければ「手がかりなし」。1件が複数のテーマに届くときは、サンキー図では重みを等分</dd>
@@ -634,35 +645,40 @@ $('list').addEventListener('keydown',e=>{const li=e.target.closest('li[data-id]'
 $('q').addEventListener('input',e=>{st.q=e.target.value;list()});
 $('thSel').onchange=e=>{st.th=e.target.value;refresh()};$('clsSel').onchange=e=>{st.cls=e.target.value;draw()};
 
+/* 投稿カード（回遊性分析「2 階・南館 1F のテーマ到達投稿」と同じ形）。サンキー図と企画検討用ネットワークで共通 */
+const hitAny=p=>p.t.some(x=>TH3.includes(x));
+function postCard(p,hit){
+ const tags=hitAny(p)?p.t.filter(t=>TH3.includes(t)).map(t=>`<span class="t${TH3.indexOf(t)+1}">${esc(t)}</span>`).join(''):`<span class="off">${esc(p.t[0].replace('（楽しい・満足など）',''))}</span>`;
+ const why=Object.entries(p.why).map(([t,r])=>`${t.slice(0,1)}：${r.join('、')}`).join('／');
+ const img=/^https:\/\//.test(p.thumb||'')?`<img src="${esc(p.thumb)}" alt="${esc(p.place)}での投稿写真" loading="lazy" referrerpolicy="no-referrer" data-href="${esc(/^https:\/\//.test(p.img||'')?p.img:p.thumb)}">`:'';
+ const where=`${short(p.c)}　${p.place}`;
+ return `<article class="pk${hit?' hit':''}"><div class="pk-ph">${img}<blockquote title="${esc((p.w||[p.text]).join('\n'))}"><div class="pk-tx">${(p.w||[p.text]).map(w=>`<span>${esc(w)}</span>`).join('')}</div></blockquote></div>
+  <div class="pk-b"><div class="pk-where" title="${esc(where)}"><b>${esc(short(p.c))}</b><i>${esc(p.place)}</i></div>
+  <div class="pk-at">${esc(p.at.replace('-','/'))}</div>
+  <div class="pk-tags">${tags}</div>
+  ${why?`<div class="pk-why" title="${esc('判定の根拠：'+why)}">判定の根拠：${esc(why)}</div>`:'<div class="pk-why" aria-hidden="true"></div>'}</div></article>`}
+/* o：{title, sub（件数の補足）, ps（投稿）, hit（届いたかの判定）, n（表示件数）, onClear, onMore} */
+function postCards(el,o){
+ const ps=[...o.ps.filter(o.hit),...o.ps.filter(p=>!o.hit(p))],shown=ps.slice(0,o.n),nh=ps.filter(o.hit).length;
+ el.innerHTML=`<div class="fold-head"><div><h3>${o.title}<small>投稿 ${ps.length} 件中、テーマ到達 ${nh} 件${o.sub||''}</small></h3>
+  <p>DROP に全体公開された投稿。本文・写真は原文のまま掲載し、投稿者名は非表示。テーマに到達した投稿を先に、投稿日時の順に並べています</p></div>
+  <button class="tg" type="button" data-pc="clr">選択を解除</button></div>
+  ${ps.length?`<div class="pk-grid">${shown.map(p=>postCard(p,o.hit(p))).join('')}</div>`:'<p class="note">該当する投稿はありません。</p>'}
+  ${ps.length?`<div class="more"><span>${shown.length} / ${ps.length} 件を表示</span>${shown.length<ps.length?`<button class="tg" type="button" data-pc="more">さらに表示（+10 件）</button>`:''}</div>`:''}`;
+ el.querySelectorAll('.pk-ph img').forEach(im=>im.addEventListener('error',()=>{const a=document.createElement('a');a.className='pk-open';a.href=im.dataset.href;a.target='_blank';a.rel='noopener';a.textContent='写真を開く';im.replaceWith(a)}));
+ el.querySelector('[data-pc="clr"]').onclick=o.onClear;
+ const m=el.querySelector('[data-pc="more"]');if(m)m.onclick=o.onMore;
+}
 /* 図の項目をクリックしたときの投稿カード */
 function pickNode(id){st.node=st.node===id?null:id;st.nodeN=10;refresh()}
 function npost(){
  const el=$('npost');
  if(!st.node){el.innerHTML='<p class="note" style="margin:0">図のコンテンツ・行動・感情・検証テーマの項目をクリックすると、その項目を含む投稿をここに表示します。</p>';return}
  const i=st.node.indexOf('|'),col=st.node.slice(0,i),name=st.node.slice(i+1);
- const hitP=p=>p.t.some(x=>TH3.includes(x));
  let ps=nodePosts(st.node);if(st.th)ps=ps.filter(p=>p.t.includes(st.th));
- ps=[...ps.filter(hitP),...ps.filter(p=>!hitP(p))];
- const nh=ps.filter(hitP).length,shown=ps.slice(0,st.nodeN);
  const lab=col==='t'?name:short(name).replace('（登録時アンケートなし）','');
- const card=p=>{const hit=hitP(p);
-  const tags=hit?p.t.filter(t=>TH3.includes(t)).map(t=>`<span class="t${TH3.indexOf(t)+1}">${esc(t)}</span>`).join(''):`<span class="off">${esc(p.t[0].replace('（楽しい・満足など）',''))}</span>`;
-  const why=Object.entries(p.why).map(([t,r])=>`${t.slice(0,1)}：${r.join('、')}`).join('／');
-  const img=/^https:\/\//.test(p.thumb||'')?`<img src="${esc(p.thumb)}" alt="${esc(p.place)}での投稿写真" loading="lazy" referrerpolicy="no-referrer" data-href="${esc(/^https:\/\//.test(p.img||'')?p.img:p.thumb)}">`:'';
-  const where=`${short(p.c)}　${p.place}`;
-  return `<article class="pk${hit?' hit':''}"><div class="pk-ph">${img}<blockquote title="${esc((p.w||[p.text]).join('\n'))}"><div class="pk-tx">${(p.w||[p.text]).map(w=>`<span>${esc(w)}</span>`).join('')}</div></blockquote></div>
-   <div class="pk-b"><div class="pk-where" title="${esc(where)}"><b>${esc(short(p.c))}</b><i>${esc(p.place)}</i></div>
-   <div class="pk-at">${esc(p.at.replace('-','/'))}</div>
-   <div class="pk-tags">${tags}</div>
-   ${why?`<div class="pk-why" title="${esc('判定の根拠：'+why)}">判定の根拠：${esc(why)}</div>`:'<div class="pk-why" aria-hidden="true"></div>'}</div></article>`};
- el.innerHTML=`<div class="fold-head"><div><h3>${esc(HEAD[col])}「${esc(lab)}」の投稿<small>投稿 ${ps.length} 件中、テーマ到達 ${nh} 件${st.th?`（${esc(st.th)}で絞り込み）`:''}</small></h3>
-  <p>DROP に全体公開された投稿。本文・写真は原文のまま掲載し、投稿者名は非表示。テーマに到達した投稿を先に、投稿日時の順に並べています</p></div>
-  <button class="tg" type="button" id="npClr">選択を解除</button></div>
-  ${ps.length?`<div class="pk-grid">${shown.map(card).join('')}</div>`:'<p class="note">該当する投稿はありません。</p>'}
-  ${ps.length?`<div class="more"><span>${shown.length} / ${ps.length} 件を表示</span>${shown.length<ps.length?`<button class="tg" type="button" id="npMore">さらに表示（+10 件）</button>`:''}</div>`:''}`;
- el.querySelectorAll('.pk-ph img').forEach(im=>im.addEventListener('error',()=>{const a=document.createElement('a');a.className='pk-open';a.href=im.dataset.href;a.target='_blank';a.rel='noopener';a.textContent='写真を開く';im.replaceWith(a)}));
- $('npClr').onclick=()=>{st.node=null;refresh()};
- if($('npMore'))$('npMore').onclick=()=>{st.nodeN+=10;npost()};
+ postCards(el,{title:`${esc(HEAD[col])}「${esc(lab)}」の投稿`,sub:st.th?`（${esc(st.th)}で絞り込み）`:'',ps,hit:hitAny,n:st.nodeN,
+  onClear:()=>{st.node=null;refresh()},onMore:()=>{st.nodeN+=10;npost()}});
 }
 function refresh(){draw();list();card();npost();$('thN').textContent=st.th?`該当 ${DATA.posts.filter(p=>p.t.includes(st.th)).length}件（図とその下の一覧をこのテーマだけにしています）`:''}
 refresh();
@@ -705,7 +721,11 @@ $('tbl').innerHTML=`<thead><tr><th>ID</th><th>ユーザー</th><th>コンテン�
 
 /* keyword map for planning */
 const ks=k=>k.split('（')[0];
-const km={sel:null,hid:new Set(),listKey:''};
+const km={sel:null,hid:new Set(),listKey:'',n:10};
+function kmSel(id){km.sel=km.sel===id?null:id;km.n=10;drawKM()}
+function kmPosts(sel,ti){const ord=new Map(DATA.posts.map((p,i)=>[p.id,i]));const ps=[...sel.posts].sort((a,b)=>ord.get(a)-ord.get(b)).map(id=>P[id]);
+ postCards($('kmPosts'),{title:`${sel.ty==='a'?'行動':'コンテンツ'}「${esc(sel.ty==='a'?short(sel.id):ks(sel.id))}」の投稿`,sub:ti>=0?`（${esc(TH3[ti])}に届いたかで判定）`:'',ps,hit:p=>sel.hit.has(p.id),n:km.n,
+  onClear:()=>{km.sel=null;drawKM()},onMore:()=>{km.n+=10;kmPosts(sel,ti)}})}
 function drawKM(){
  const el=$('km'),W=el.clientWidth,H=el.clientHeight;if(!W)return;
  const src=$('kmSrc').value,onlyHit=$('kmHit').checked,useNone=$('kmNone').checked,ti=+$('kmTh').value,thName=ti<0?'3つのテーマのどれか':TH3[ti];
@@ -749,7 +769,7 @@ function drawKM(){
   .on('mousemove',(ev,q)=>showTip(ev,tipL(q.d))).on('mouseleave',hideTip);
  const g=s.append('g').selectAll('g').data(nodes).join('g').attr('transform',d=>`translate(${d.x},${d.y})`).style('cursor','pointer').attr('tabindex',0).attr('role','button')
   .attr('opacity',d=>(!sel||nb.has(d.id))&&cOK(d)?1:.2).attr('aria-label',d=>`${d.id}：投稿${d.n}件、テーマに届いた${d.h}件`)
-  .on('click',(e,d)=>{km.sel=km.sel===d.id?null:d.id;drawKM()}).on('keydown',(e,d)=>{if(e.key==='Enter'){km.sel=km.sel===d.id?null:d.id;drawKM()}})
+  .on('click',(e,d)=>kmSel(d.id)).on('keydown',(e,d)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();kmSel(d.id)}})
   .on('mousemove',(ev,d)=>showTip(ev,`<b>${esc(d.id)}</b>（${d.ty==='a'?'行動':'コンテンツ'}）<br>投稿 ${d.n}件のうち ${esc(thName)}に届いた ${d.h}件`)).on('mouseleave',hideTip);
  g.each(function(d){const e=d3.select(this),r=d.r;
   const inC=ti<0?'var(--all)':`var(${TV[ti]})`,sq=d.ty!=='a',st=sel===d?'var(--accent)':'var(--tx)',sw=sel===d?3:1;
@@ -761,11 +781,10 @@ function drawKM(){
  const c=$('kmCard');
  if(sel){const es=links.filter(l=>l.source===sel||l.target===sel).sort((a,b)=>b.hit-a.hit||b.posts.length-a.posts.length);
   c.innerHTML=`<h3>${esc(sel.id)}（${sel.ty==='a'?'行動':'コンテンツ'}）</h3><p>投稿 ${sel.n}件のうち ${sel.h}件が${esc(thName)}に届いた</p>
-  <table style="font-size:13px"><thead><tr><th>つながる${sel.ty==='a'?'コンテンツ':'行動'}</th><th class="n">届いた/投稿</th></tr></thead><tbody>${es.map(l=>{const o=l.source===sel?l.target:l.source;return `<tr><td>${esc(o.ty==='a'?o.id:ks(o.id))}</td><td class="n">${l.hit}/${l.posts.length}</td></tr>`}).join('')}</tbody></table>`+
-  [...sel.posts].map(id=>`<div class="kp">${thumb(P[id],'sm')}<p class="q"><b>${id}</b>${sel.hit.has(id)?'':' <span class="pill">届いていない</span>'} ${esc(P[id].text)}</p></div>`).join('');$('kmHint').innerHTML=''}
- else{c.innerHTML='';const top=links.filter(l=>l.hit).sort((a,b)=>b.hit-a.hit||a.posts.length-b.posts.length).slice(0,6);
+  <table style="font-size:13px"><thead><tr><th>つながる${sel.ty==='a'?'コンテンツ':'行動'}</th><th class="n">届いた/投稿</th></tr></thead><tbody>${es.map(l=>{const o=l.source===sel?l.target:l.source;return `<tr><td>${esc(o.ty==='a'?o.id:ks(o.id))}</td><td class="n">${l.hit}/${l.posts.length}</td></tr>`}).join('')}</tbody></table>`;$('kmHint').innerHTML='';kmPosts(sel,ti)}
+ else{c.innerHTML='';$('kmPosts').innerHTML='';const top=links.filter(l=>l.hit).sort((a,b)=>b.hit-a.hit||a.posts.length-b.posts.length).slice(0,6);
   const zero=links.filter(l=>!l.hit).sort((a,b)=>b.posts.length-a.posts.length).slice(0,4);
-  $('kmHint').innerHTML=`<p class="note" style="margin-top:0">点を選択すると、関連する線、組み合わせごとの「到達件数／投稿数」、該当投稿をここに表示します。</p>
+  $('kmHint').innerHTML=`<p class="note" style="margin-top:0">点を選択すると、関連する線と組み合わせごとの「到達件数／投稿数」をここに、該当する投稿をその下に表示します。</p>
   <p style="font-size:14px;margin:10px 0 4px"><b>${esc(thName)}に届いた太い線</b></p><table style="font-size:13px"><tbody>${top.map(l=>`<tr><td>${esc(l.source.id)} × ${esc(ks(l.target.id))}</td><td class="n">${l.hit}/${l.posts.length}</td></tr>`).join('')||'<tr><td>なし</td></tr>'}</tbody></table>
   ${zero.length?`<p style="font-size:14px;margin:12px 0 4px"><b>件数はあるのに届いていない線</b></p><table style="font-size:13px"><tbody>${zero.map(l=>`<tr><td>${esc(l.source.id)} × ${esc(ks(l.target.id))}</td><td class="n">0/${l.posts.length}</td></tr>`).join('')}</tbody></table>`:''}`}
 }
@@ -855,6 +874,20 @@ document.querySelectorAll('button.tg').forEach(b=>b.addEventListener('click',()=
   el.addEventListener('keydown',e=>{if(e.key==='Escape')hide();if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();cur===el?hide():show(el)}});
  });
  addEventListener('scroll',hide,{passive:true});
+})();
+</script>
+<script>
+/* 運営スタッフの切り替え（回遊性分析と同じ設定を共有） */
+(function(){
+ const OPS=(()=>{const m=location.hash.match(/ops=(in|ex)/);if(m)return m[1];try{return sessionStorage.getItem('cs2026ops')||'in'}catch(_){return 'in'}})();
+ const N={in:{posts:95,users:79},ex:{posts:90,users:76}}[OPS];
+ document.getElementById('opsScope').textContent=`DROP の投稿 ${N.posts} 件（${N.users} 人）${OPS==='in'?'。運営スタッフの投稿 5 件（3 人）を含む':'。運営スタッフの投稿 5 件を除く'}。図・表は本文を読む分析の対象 80 件（69 人）で、運営スタッフの投稿は場所と AI ラベルが付いていないため、どちらの設定でも含まない`;
+ document.querySelectorAll('.opsw button[data-ops]').forEach(b=>{
+  b.setAttribute('aria-pressed', String(b.dataset.ops===OPS));
+  b.addEventListener('click',()=>{ if(b.dataset.ops===OPS) return;
+   try{sessionStorage.setItem('cs2026ops',b.dataset.ops)}catch(_){}
+   history.replaceState(null,'',location.pathname+location.search+'#ops='+b.dataset.ops); location.reload(); });
+ });
 })();
 </script>
 </body>
