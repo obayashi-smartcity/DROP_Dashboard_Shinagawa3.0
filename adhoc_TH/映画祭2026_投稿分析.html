@@ -233,7 +233,7 @@ section.alt .tc .br .t{background:var(--box)}
 .tc .br .t i{position:absolute;left:0;top:0;bottom:0;background:var(--c)}
 .tc .br .v{font-family:"Outfit",sans-serif;font-weight:800;text-align:right}
 .tc .exw{margin-top:18px;align-self:start;min-width:0}
-.tc .ex .post{min-width:0}
+.tc .ex .post,.npost .post{min-width:0}
 .tc .ex{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:14px}
 .tc .exw[hidden],#ex-more[hidden],#ex-more-w[hidden]{display:none}
 .tc .exm{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:12px}
@@ -245,12 +245,12 @@ section.alt .tc .zero{background:var(--box)}
 .tc.off .big{color:var(--ink)}
 @media (max-width:1100px){.tcards{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.tcards{grid-template-columns:1fr}}
-.tc .ex .post .ph blockquote{font-size:12.5px;line-height:1.5;padding:40px 12px 10px}
-.tc .ex .post .ph blockquote .cl{white-space:pre-line;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden;max-height:9em}
-.tc .ex .post .pb{height:152px;flex:none;gap:5px;overflow:hidden}
-.tc .ex .post .where{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tc .ex .post .th{margin-top:0;height:50px;align-content:flex-start;overflow:hidden}
-.tc .ex .post .why{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.tc .ex .post .ph blockquote,.npost .post .ph blockquote{font-size:12.5px;line-height:1.5;padding:40px 12px 10px}
+.tc .ex .post .ph blockquote .cl,.npost .post .ph blockquote .cl{white-space:pre-line;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden;max-height:9em}
+.tc .ex .post .pb,.npost .post .pb{height:152px;flex:none;gap:5px;overflow:hidden}
+.tc .ex .post .where,.npost .post .where{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tc .ex .post .th,.npost .post .th{margin-top:0;height:50px;align-content:flex-start;overflow:hidden}
+.tc .ex .post .why,.npost .post .why{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .post .th span.e1{border-color:var(--e1);color:var(--e1)}.post .th span.e2{border-color:var(--e2);color:var(--e2)}.post .th span.e3{border-color:var(--e3);color:var(--e3)}
 .post .ph a.ol{position:absolute;top:8px;left:8px;color:#fff;font-size:11.5px;font-weight:700}
 /* 判定基準 */
@@ -269,6 +269,18 @@ section.alt .tc .zero{background:var(--box)}
 #sk .lnk{fill:none}
 /* ネットワーク（行動×コンテンツ） */
 #cn{width:100%;height:auto;display:block}
+#cn line.vl{pointer-events:none}
+#cn line.hl{stroke:transparent;stroke-width:16;cursor:pointer;pointer-events:stroke}
+#cn line.hl:focus{outline:none}
+#cn line.hl:focus-visible{stroke:var(--accent);stroke-opacity:.25}
+.npost{margin-top:28px;border-top:2px solid var(--ink);padding-top:20px}
+.npost .fold-head h3{margin:0;font-size:18px;line-height:1.5}
+.npost .fold-head h3 small{font-size:13px;font-weight:700;color:var(--sub);margin-left:12px;white-space:nowrap}
+.npost .fold-head p{margin:4px 0 0;font-size:13px;color:var(--sub)}
+.npost .posts{margin-top:16px}
+.npost .more{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:16px;font-size:13px;color:var(--sub)}
+@media (max-width:640px){.npost .fold-head{flex-direction:column;align-items:flex-start}}
+@media print{.npost .more button,.npost #cnClr{display:none}}
 #cn text{font-family:"Zen Kaku Gothic New",sans-serif;font-size:13px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
 section.alt #cn text{stroke:var(--panel)}
 /* 散布図 */
@@ -379,8 +391,9 @@ td .sw{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-ali
     </div>
     <div class="card" style="margin-top:6px">
       <h3>行動 × コンテンツ</h3>
-      <p class="cap">● ＝ 行動、■ ＝ コンテンツ。外側の薄い形 ＝ 投稿数、内側の形 ＝ 愛着に届いた投稿数。実線 ＝ 届いた投稿を含む組み合わせ、破線 ＝ 含まない組み合わせ。線の太さ ＝ 組み合わせの投稿数</p>
+      <p class="cap">● ＝ 行動、■ ＝ コンテンツ。外側の薄い形 ＝ 投稿数、内側の形 ＝ 愛着に届いた投稿数。実線 ＝ 届いた投稿を含む組み合わせ、破線 ＝ 含まない組み合わせ。線の太さ ＝ 組み合わせの投稿数。線をクリックすると、その組み合わせの投稿を図の下に表示する</p>
       <svg id="cn" viewBox="0 0 1100 700" role="img" aria-label="行動とコンテンツのネットワーク"></svg>
+      <div class="npost" id="cnpost" aria-live="polite"></div>
     </div>
     <div class="fold-head" style="border-top:2px solid var(--ink);padding-top:18px;margin-top:40px">
       <div><h3 style="font-size:18px;margin:0">届いた投稿にだけ出るもの・届かなかった投稿にだけ出るもの・両方に出るもの</h3></div>
@@ -592,10 +605,33 @@ document.getElementById('ex-more').addEventListener('click',()=>showAll(shownN+S
   const sx=d3.scaleLinear().domain(xs).range([pad+20,W-pad-170]), sy=d3.scaleLinear().domain(ys).range([pad,H-pad]);
   nm.forEach(d=>{d.px=sx(d.x);d.py=sy(d.y)});
   const svg=d3.select('#cn');
-  const gl=svg.append('g'), gn=svg.append('g');
+  const gl=svg.append('g'), gh=svg.append('g'), gn=svg.append('g');
   const sz=n=>6+Math.sqrt(n)*8.5;
-  const L=gl.selectAll('line').data(links).join('line').attr('x1',d=>d.source.px).attr('y1',d=>d.source.py).attr('x2',d=>d.target.px).attr('y2',d=>d.target.py)
-    .on('mousemove',(e,d)=>showTip(e,`${esc(d.source.name)} × ${esc(d.target.name)}<br><b>${d.posts.length} 件</b>（愛着に届いた ${d.posts.filter(p=>p.R.length).length} 件）`)).on('mouseleave',hideTip);
+  const pos=sel=>sel.attr('x1',d=>d.source.px).attr('y1',d=>d.source.py).attr('x2',d=>d.target.px).attr('y2',d=>d.target.py);
+  const L=pos(gl.selectAll('line.vl').data(links).join('line').attr('class','vl'));
+  const st={f:'all',sel:null,n:10};
+  const lid=d=>d.source.id+'>'+d.target.id;
+  const hitF=p=>st.f==='all'?p.R.length>0:p.E.includes(st.f);
+  const HL=pos(gh.selectAll('line.hl').data([...links].sort((a,b)=>b.posts.length-a.posts.length)).join('line').attr('class','hl'))
+    .attr('tabindex',0).attr('role','button').attr('aria-label',d=>`${d.target.name} × ${d.source.name}の投稿を表示`)
+    .on('mousemove',(e,d)=>showTip(e,`${esc(d.target.name)} × ${esc(d.source.name)}<br><b>${d.posts.length} 件</b>（愛着に届いた ${d.posts.filter(p=>p.R.length).length} 件）<br><span style="opacity:.8">クリックで投稿を図の下に表示</span>`)).on('mouseleave',hideTip)
+    .on('click',(e,d)=>pickL(d)).on('keydown',(e,d)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pickL(d)}});
+  function pickL(d){const k=lid(d);st.sel=st.sel===k?null:k;st.n=10;hideTip();upd(st.f)}
+  function npost(){
+    const el=document.getElementById('cnpost');
+    const d=st.sel&&links.find(x=>lid(x)===st.sel);
+    if(!d){el.innerHTML='<p class="note" style="margin:0">線をクリックすると、その行動とコンテンツが同じ投稿に出た投稿をここに表示する。</p>';return}
+    const all=[...d.posts.filter(hitF),...d.posts.filter(p=>!hitF(p))];
+    const ps=all.filter(p=>p.pub), nh=all.filter(hitF).length, lim=all.length-ps.length, shown=ps.slice(0,st.n);
+    const fl=st.f==='all'?'愛着':EN[st.f];
+    el.innerHTML=`<div class="fold-head"><div><h3>行動 × コンテンツ「${esc(d.target.name)} × ${esc(d.source.name)}」の投稿<small>投稿 ${all.length} 件中、${esc(fl)}に届いた ${nh} 件</small></h3>
+      <p>DROP に全体公開された投稿。本文・写真は原文のまま掲載し、投稿者名は出さない。${esc(fl)}に届いた投稿を先に、投稿日時の順に並べた${lim?`。限定公開の ${lim} 件は件数にだけ含める`:''}</p></div>
+      <button class="tg" type="button" id="cnClr">選択を解除</button></div>
+      ${ps.length?`<div class="posts">${shown.map(p=>postCard(p.id)).join('')}</div>
+      <div class="more"><span>${shown.length} / ${ps.length} 件を表示</span>${shown.length<ps.length?'<button class="tg" type="button" id="cnMore">さらに表示（+10 件）</button>':''}</div>`:'<p class="note">全体公開の投稿はない。</p>'}`;
+    document.getElementById('cnClr').onclick=()=>{st.sel=null;upd(st.f)};
+    const m=document.getElementById('cnMore'); if(m) m.onclick=()=>{st.n+=10;npost()};
+  }
   const G=gn.selectAll('g').data(nm).join('g').attr('transform',d=>`translate(${d.px},${d.py})`)
     .on('mousemove',(e,d)=>showTip(e,`${d.L==='C'?'コンテンツ':'行動'}｜<b>${esc(d.name)}</b><br>${d.posts.length} 件（愛着に届いた ${d.posts.filter(p=>p.R.length).length} 件）`)).on('mouseleave',hideTip);
   const shape=(sel,cls)=>sel.each(function(d){const g=d3.select(this);
@@ -603,16 +639,22 @@ document.getElementById('ex-more').addEventListener('click',()=>showAll(shownN+S
   shape(G,'o'); shape(G,'i');
   G.append('text').attr('x',d=>sz(d.posts.length)+6).attr('y',4.5).text(d=>d.name);
   function upd(f){
-    const hit=p=>f==='all'?p.R.length>0:p.E.includes(f);
+    st.f=f;
+    const hit=hitF;
+    const sd=st.sel&&links.find(x=>lid(x)===st.sel);
     const col=f==='all'?'var(--accent)':EC[f];
     L.attr('stroke',d=>d.posts.some(hit)?(f==='all'?'var(--muted)':col):'var(--muted)').attr('stroke-dasharray',d=>d.posts.some(hit)?null:'4 4')
-     .attr('stroke-width',d=>1+d.posts.length*1.1).attr('stroke-opacity',d=>d.posts.some(hit)?.9:.6);
+     .attr('stroke-width',d=>1+d.posts.length*1.1+(sd===d?2:0)).attr('stroke-opacity',d=>sd?(sd===d?1:.12):(d.posts.some(hit)?.9:.6));
+    if(sd) L.filter(d=>d===sd).attr('stroke',d=>d.posts.some(hit)?col:'var(--ink)').raise();
+    G.attr('opacity',d=>!sd||d===sd.source||d===sd.target?1:.3);
+    G.select('text').style('font-weight',d=>sd&&(d===sd.source||d===sd.target)?900:null);
     G.select('.o').each(function(d){const s=sz(d.posts.length),e=d3.select(this);
       if(d.L==='C') e.attr('x',-s).attr('y',-s).attr('width',2*s).attr('height',2*s); else e.attr('r',s);
       e.attr('fill',col).attr('fill-opacity',.18).attr('stroke',col).attr('stroke-opacity',.5)});
     G.select('.i').each(function(d){const k=d.posts.filter(hit).length, s=k?sz(d.posts.length)*Math.sqrt(k/d.posts.length):0,e=d3.select(this);
       if(d.L==='C') e.attr('x',-s).attr('y',-s).attr('width',2*s).attr('height',2*s); else e.attr('r',s);
       e.attr('fill',col)});
+    npost();
   }
   upd('all');
   document.querySelectorAll('[data-cn]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-cn]').forEach(x=>x.setAttribute('aria-pressed',x===b));upd(b.dataset.cn)});
