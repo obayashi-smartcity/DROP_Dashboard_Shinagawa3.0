@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS2026_回遊性分析_ブース別来訪</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --ink:light-dark(#000000,#f4f4f4);
+  --sub:light-dark(#555555,#b4b4b4);
+  --bg:light-dark(#ffffff,#0c0c0c);
+  --panel:light-dark(#f2f2f2,#161616);
+  --rule:light-dark(#dddddd,#2c2c2c);
+  --box:light-dark(#ffffff,#141414);
+  --accent:light-dark(#9b2fd4,#c77bf5);
+  --accent2:#ba42f2;
+  --accent-wash:light-dark(#f5eafc,#25132f);
+  --muted:light-dark(#b4bbbf,#5b666c);
+  --t1:light-dark(#257de0,#338ced);
+  --t2:light-dark(#f47230,#e76624);
+  --t3:light-dark(#00b894,#00a888);
+}
+*{box-sizing:border-box;border-radius:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New",system-ui,"Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;font-weight:400;font-size:16px;line-height:1.85;word-break:auto-phrase;line-break:strict}
+h1,h2,h3,h4{font-weight:900;letter-spacing:-.015em;text-wrap:balance;margin:0}
+p{max-width:980px}
+b{font-weight:700}
+.wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+.big{font-family:"Outfit","Zen Kaku Gothic New",sans-serif;font-weight:800}
+.nowrap{white-space:nowrap}
+
+/* トップの帯：ライトは薄いグレー＋下端の黒い太線、ダークは黒 */
+.band{background:light-dark(#f2f2f2,#000000);border-bottom:4px solid var(--ink);padding:84px 0 52px}
+.band .label{font-size:14px;font-weight:700;display:flex;align-items:center;gap:10px}
+.band .label::before{content:"";width:12px;height:12px;background:var(--accent);display:inline-block}
+.band h1{font-size:46px;line-height:1.35;margin:22px 0 0;max-width:1000px}
+.band h1 .sub{display:block;font-size:24px;line-height:1.55;margin-top:14px;font-weight:700}
+.band .lede{font-size:17px;margin:28px 0 0}
+.band .lede b{background:linear-gradient(transparent 60%,var(--accent-wash) 60%)}
+.counts{display:flex;flex-wrap:wrap;border-top:2px solid var(--ink);margin-top:40px;width:fit-content;max-width:100%}
+.counts .c{padding:14px 28px 4px 0;margin-right:28px;border-right:1px solid var(--rule)}
+.counts .c:last-child{border-right:0;margin-right:0}
+.counts .l{font-size:13px;font-weight:700;color:var(--sub);white-space:nowrap}
+.counts .v{font-family:"Outfit",sans-serif;font-weight:800;font-size:26px;line-height:1.3}
+.counts .v small{font-family:"Zen Kaku Gothic New",sans-serif;font-size:13px;font-weight:700;margin-left:3px}
+.counts .v.acc{color:var(--accent)}
+.counts .d{font-size:12.5px;color:var(--sub);white-space:nowrap}
+.scope{font-size:13px;color:var(--sub);margin-top:18px}
+
+/* 太い区切り線 */
+hr.thick{height:12px;border:0;margin:0;background:var(--ink)}
+hr.thick.acc{background:var(--accent)}
+
+/* セクション */
+section{padding:96px 0}
+section.alt{background:var(--panel)}
+.chap{display:flex;align-items:center;gap:10px;font-family:"Outfit",sans-serif;font-weight:800;font-size:15px;color:var(--accent);letter-spacing:.04em}
+.chap::before{content:"";width:12px;height:12px;background:var(--accent)}
+section h2.sec{font-size:36px;line-height:1.4;margin-top:14px}
+section h2.sec::after{content:"";display:block;width:72px;height:6px;background:var(--ink);margin-top:22px}
+.sec-lede{font-size:16.5px;margin:26px 0 40px}
+.card{border-top:2px solid var(--ink);padding:20px 0 0;margin-top:44px}
+.grid2>.card{margin-top:0}
+.card h3{font-size:20px;line-height:1.5;margin-bottom:6px}
+.cap{font-size:13px;color:var(--sub);margin:0 0 18px}
+.note{font-size:13px;color:var(--sub)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:44px}
+
+/* 確認できること・仮説 */
+.blk{display:grid;grid-template-columns:9em 1fr;gap:20px;padding:20px 24px;margin-top:36px;background:var(--panel);border-left:6px solid var(--ink)}
+section.alt .blk{background:var(--box)}
+.blk.hyp{border-left-color:var(--accent)}
+.blk .tag{align-self:start;justify-self:start;background:var(--ink);color:var(--bg);font-size:13px;font-weight:700;padding:3px 12px;white-space:nowrap}
+.blk.hyp .tag{background:var(--accent);color:#fff}
+.blk p{margin:0}
+.blk+.blk{margin-top:12px}
+
+/* 強調ブロック（まとめると・企画への示唆） */
+.em{background:var(--box);border:2px solid var(--ink);border-top:8px solid var(--accent);padding:40px 44px 36px}
+.em>h2{font-size:32px;display:flex;align-items:center;gap:14px}
+.em>h2::before{content:"";width:16px;height:16px;background:var(--accent);flex:none}
+.em .lead{font-size:16.5px;margin:16px 0 0}
+.sum{display:grid;grid-template-columns:repeat(4,1fr);margin-top:30px;border-top:2px solid var(--ink)}
+.sum .s{padding:18px 22px 4px 0;margin-right:22px;border-right:1px solid var(--rule)}
+.sum .s:last-child{border-right:0;margin-right:0}
+.sum .big{font-size:34px;line-height:1.25}
+.sum .big small{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:14px;margin-left:2px}
+.sum .big.acc{color:var(--accent)}
+.sum h4{font-size:16px;margin:8px 0 6px;line-height:1.55}
+.sum p{font-size:13.5px;color:var(--sub);margin:0}
+.ideas{margin-top:30px}
+.idea{display:grid;grid-template-columns:19em 1fr;gap:32px;border-left:6px solid var(--accent);padding:22px 0 22px 24px;border-top:1px solid var(--rule)}
+.idea:first-child{border-top:0}
+.idea .nm .k{font-family:"Outfit",sans-serif;font-weight:800;font-size:14px;color:var(--accent);display:block;letter-spacing:.04em}
+.idea .nm h3{font-size:21px;line-height:1.5;margin-top:4px}
+.idea .nm .t{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:700;border:1.5px solid var(--ink);padding:1px 10px}
+.idea p{margin:0 0 10px}
+.idea .ev{font-size:13.5px;color:var(--sub);border-top:1px solid var(--rule);padding-top:10px}
+.idea .ev b{color:var(--ink)}
+
+/* 表 */
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:10px 10px;border-bottom:1px solid var(--rule);text-align:right;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left;white-space:nowrap}
+th{font-weight:700;color:var(--sub);font-size:13px;border-bottom:2px solid var(--ink);white-space:nowrap}
+tr.hl td{background:var(--accent-wash)}
+tr.ref td{color:var(--sub)}
+table.txt td{text-align:left;vertical-align:top}
+
+/* グラフ */
+.hbar .row{display:grid;grid-template-columns:var(--lw,13em) 1fr 7em;align-items:center;gap:12px;height:38px}
+.hbar .lab{font-size:14px;text-align:right;white-space:nowrap}
+.hbar .track{position:relative;height:100%;border-left:2px solid var(--ink)}
+.hbar .gl{position:absolute;top:0;bottom:0;width:1px;background:var(--rule)}
+.hbar .ref{position:absolute;top:2px;bottom:2px;width:0;border-left:2px dashed var(--ink)}
+.hbar .bar{position:absolute;left:0;top:50%;transform:translateY(-50%);height:18px;background:var(--muted)}
+.hbar .bar.focus{background:var(--accent)}
+.hbar .val{font-size:13px;white-space:nowrap}
+.hbar .val b{font-family:"Outfit",sans-serif;font-weight:800;font-size:16px}
+.hbar .val small{color:var(--sub)}
+.cols{display:flex;align-items:flex-end;gap:10px;height:210px;border-bottom:2px solid var(--ink);padding:0 4px}
+.cols .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;cursor:default}
+.cols .c .b{width:100%;max-width:24px;background:var(--muted)}
+.cols .c .b.focus{background:var(--accent)}
+.cols .c .t{font-family:"Outfit",sans-serif;font-weight:800;font-size:14px;margin-bottom:4px}
+.xl{display:flex;gap:10px;padding:6px 4px 0}
+.xl span{flex:1;text-align:center;font-size:13px;color:var(--sub);font-family:"Outfit",sans-serif}
+.heat td{text-align:center;min-width:56px;font-family:"Outfit",sans-serif;font-weight:600}
+.heat td.z{text-align:left;font-family:inherit;font-weight:700;white-space:nowrap}
+.heat td.cell{border:2px solid var(--bg)}
+section.alt .heat td.cell{border-color:var(--panel)}
+.heat th{text-align:center}
+.types{display:grid;grid-template-columns:14em 1fr 1fr;gap:10px;font-size:14px}
+.types .h{color:var(--sub);font-size:13px;font-weight:700;align-self:end}
+.types .rh{font-size:14px;font-weight:700;align-self:center}
+.types .box{padding:16px 18px;background:var(--panel);min-height:92px}
+.types .box .big{font-size:32px}
+.types .box .big small{font-family:"Zen Kaku Gothic New",sans-serif;font-size:14px;font-weight:700;margin-left:2px}
+.types .box.focus{background:var(--accent-wash);outline:3px solid var(--accent);outline-offset:-3px}
+.types .box.focus .big{color:var(--accent)}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:8px 12px;opacity:0;transition:opacity .08s;max-width:320px;z-index:9;line-height:1.55}
+
+/* 切り替え・開閉のボタン */
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}
+button.tg,button.sw{font:inherit;font-weight:700;font-size:13.5px;background:var(--ink);color:var(--bg);border:0;padding:9px 18px;cursor:pointer;white-space:nowrap}
+button.sw{background:transparent;color:var(--ink);border:1.6px solid var(--ink);padding:7.4px 16.4px}
+button.sw[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+button.tg:hover,button.sw:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.fold-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.fold-body{display:none;margin-top:20px}
+/* 代表的な投稿 */
+.posts-fold{margin-top:36px;border-top:2px solid var(--ink);padding-top:20px}
+.posts-fold .fold-head h3{margin:0;font-size:18px}
+.posts-fold .fold-head p{margin:4px 0 0;font-size:13px;color:var(--sub)}
+.posts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+@media (max-width:1000px){.posts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.posts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pgrp+.pgrp{margin-top:32px}
+.pgrp h4{font-size:16px;margin:0 0 12px;display:flex;align-items:baseline;gap:12px}
+.pgrp h4 small{font-size:13px;font-weight:700;color:var(--sub)}
+.post{background:var(--box);border:2px solid var(--rule);display:flex;flex-direction:column}
+.post.hit{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.post.ann{border-style:dashed}
+.post .who{font-size:11.5px;line-height:1.5;color:var(--sub)}
+.post .who b{color:var(--ink);font-weight:700}
+.post .th span.off{border-color:var(--rule);color:var(--sub)}
+.post img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--panel)}
+.post .pb{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.post .where{font-size:12px;font-weight:700;line-height:1.5;letter-spacing:.02em}
+.post .where b{display:inline-block;white-space:nowrap;background:var(--accent);color:#fff;padding:0 6px;margin-right:6px;font-weight:700}
+.post .where i{font-style:normal}
+/* 本文は写真に重ねる：下から黒のグラデーションを敷き、白文字＋影で、どの写真でも読めるようにする */
+.post .ph{position:relative;overflow:hidden;background:#000}
+.post .ph blockquote{position:absolute;left:0;right:0;bottom:0;margin:0;padding:44px 12px 10px;color:#fff;font-size:13px;line-height:1.5;font-weight:700;
+  background:linear-gradient(to top,rgba(0,0,0,.88) 0%,rgba(0,0,0,.78) 45%,rgba(0,0,0,.45) 75%,rgba(0,0,0,0) 100%);
+  text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 1px rgba(0,0,0,.9)}
+.post .ph blockquote span{display:block}
+.post .th{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto}
+.post .th span{border:1.5px solid var(--accent);color:var(--accent);font-size:11px;line-height:1.5;font-weight:700;padding:1px 6px}
+.post .th span.t1{border-color:var(--t1);color:var(--t1)}.post .th span.t2{border-color:var(--t2);color:var(--t2)}.post .th span.t3{border-color:var(--t3);color:var(--t3)}
+.post .why{font-size:11px;line-height:1.5;color:var(--sub)}
+.fold-body.open{display:block}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--sub);margin-top:10px;align-items:center}
+.legend .k{display:inline-flex;align-items:center;gap:8px}
+.legend i{display:inline-block;width:34px;height:0;border-top:6px solid var(--accent)}
+.legend i.g{border-top-color:var(--muted)}
+.legend i.d{border-top:2px dashed var(--muted)}
+ul.facts{margin:6px 0 0;padding-left:1.2em}
+ul.facts li{margin:6px 0;max-width:980px}
+.seg-x{margin-top:-6px;align-items:center}
+.seg-lab{font-size:13px;font-weight:700;margin-right:4px}
+/* 満足度の高い人の取得スポット */
+.spb .row{display:grid;grid-template-columns:304px 1fr 176px;align-items:center;gap:14px;padding:7px 0;border-bottom:1px solid var(--rule)}
+.spb .lab{font-size:13.5px;line-height:1.45;text-align:right}
+.spb .lab small{display:block;font-size:11.5px;color:var(--sub)}
+.spb .tr{position:relative;height:30px;border-left:2px solid var(--ink)}
+.spb .gl{position:absolute;top:0;bottom:0;width:1px;background:var(--rule)}
+.spb .bh{position:absolute;left:0;top:3px;height:14px;background:var(--accent)}
+.spb .bl{position:absolute;left:0;top:21px;height:6px;background:var(--muted)}
+.spb .val{font-size:12.5px;line-height:1.4;white-space:nowrap}
+.spb .val b{font-family:"Outfit",sans-serif;font-weight:800;font-size:15px;color:var(--accent)}
+.spb .val span{color:var(--sub)}
+.spb .ax{display:grid;grid-template-columns:304px 1fr 176px;gap:14px;font-size:12px;color:var(--sub);font-family:"Outfit",sans-serif}
+.spb .ax div{position:relative;height:18px}
+.spb .ax i{position:absolute;transform:translateX(-50%);font-style:normal}
+@media (max-width:860px){.spb .row,.spb .ax{grid-template-columns:140px 1fr 120px}}
+/* データと集計（共通部品） */
+.ref-body{display:none;margin-top:18px}
+.ref-body.open{display:block}
+.ref-lede{font-size:14px;line-height:1.8;color:var(--sub);max-width:980px;margin:0 0 8px}
+.datanote{padding:22px 0 26px;border-bottom:1px solid var(--rule)}
+.dn-head{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.dn-head h2{margin:0;font-size:15px;font-weight:700;letter-spacing:0}
+.dn-body{display:none;grid-template-columns:8em minmax(0,980px);gap:10px 24px;margin:18px 0 0;font-size:13px;line-height:1.75}
+.dn-body.open{display:grid}
+.dn-body dt{font-weight:700}
+.dn-body dd{margin:0;color:var(--sub)}
+@media (max-width:640px){.dn-body{grid-template-columns:1fr;gap:2px}.dn-body dd{margin-bottom:10px}}
+footer{padding:20px 0 64px;font-size:13px;color:var(--sub)}
+@media (max-width:860px){.wrap{padding:0 20px}.band h1{font-size:30px}section h2.sec{font-size:27px}.grid2,.sum{grid-template-columns:1fr}.sum .s{border-right:0;border-bottom:1px solid var(--rule);margin-right:0}.idea{grid-template-columns:1fr;gap:10px}.blk{grid-template-columns:1fr;gap:8px}.hbar .row{grid-template-columns:9em 1fr 6em}.types{grid-template-columns:7em 1fr 1fr}}
+@media print{section.alt{background:none}.card,.em,.idea{break-inside:avoid}.fold-body{display:block}button.tg{display:none}}
+
+/* データソースの札：カーソルを重ねると 3_Data_preparation の参照先を出す */
+.srcm{display:inline-block;vertical-align:middle;position:relative;top:-.12em;margin-left:10px;padding:3px 5px;border:1px solid var(--sub);color:var(--sub);background:transparent;
+ font:700 11px/1 "Zen Kaku Gothic New",sans-serif;letter-spacing:.04em;white-space:nowrap;cursor:help;text-transform:none}
+.srcm:hover,.srcm:focus-visible,.srcm[aria-expanded=true]{background:var(--accent);border-color:var(--accent);color:#fff;outline:none}
+.srctip{position:fixed;z-index:60;display:none;width:max-content;max-width:min(460px,calc(100vw - 24px));background:var(--ink);color:var(--bg);
+ font:400 13px/1.6 "Zen Kaku Gothic New",sans-serif;padding:10px 12px;text-align:left;letter-spacing:0;pointer-events:none}
+.srctip b{display:block;font-weight:700}
+.srctip small{display:block;font-size:12px;opacity:.75;margin-bottom:6px}
+.srctip ul{margin:0;padding:0;list-style:none}
+.srctip li{padding:5px 0 0;border-top:1px solid color-mix(in srgb,var(--bg) 25%,transparent);margin-top:5px}
+.srctip li:first-child{border-top:0;margin-top:0;padding-top:0}
+.srctip code{display:block;font:700 12.5px/1.5 "Zen Kaku Gothic New",sans-serif;word-break:break-all}
+@media print{.srcm,.srctip{display:none!important}}
+
+/* 運営スタッフの切り替え（小さいボタン） */
+.opsw{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:10px;font-size:12px;color:var(--sub)}
+.opsw .opsl{font-weight:700;color:var(--ink);margin-right:2px}
+.opsw button.sw{font-size:12px;padding:3px 10px;border-width:1.5px}
+.opsw .opsn{margin-left:6px}
+@media print{.opsw button.sw[aria-pressed="false"]{display:none}}
+</style>
+<style>
+.idea-box{margin-top:44px;background:var(--box);border:2px solid var(--ink);border-top:8px solid var(--accent);padding:26px 30px;display:grid;grid-template-columns:15em 1fr;gap:28px;align-items:start}
+section.alt .idea-box{background:var(--box)}
+.idea-box .k{font-family:"Outfit",sans-serif;font-weight:800;font-size:14px;color:var(--accent);letter-spacing:.04em;display:block}
+.idea-box h3{font-size:23px;line-height:1.45;margin-top:4px}
+.idea-box p{margin:0}
+.idea-box .ev{font-size:13.5px;color:var(--sub);margin-top:10px}
+.plan{display:grid;grid-template-columns:repeat(3,1fr);margin-top:30px;border-top:2px solid var(--ink)}
+.plan .s{padding:18px 24px 4px 0;margin-right:24px;border-right:1px solid var(--rule)}
+.plan .s:last-child{border-right:0;margin-right:0}
+.plan .k{font-family:"Outfit",sans-serif;font-weight:800;font-size:14px;color:var(--accent);letter-spacing:.04em}
+.plan h4{font-size:19px;line-height:1.5;margin:6px 0 10px}
+.plan .big{font-size:34px;line-height:1.2}
+.plan .big small{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:14px;margin-left:2px}
+.plan p{font-size:13.5px;color:var(--sub);margin:2px 0 0}
+.facts4{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink);margin-top:44px}
+.facts4 .s{padding:18px 22px 4px 0;margin-right:22px;border-right:1px solid var(--rule)}
+.facts4 .s:last-child{border-right:0;margin-right:0}
+.facts4 .big{font-size:40px;line-height:1.2}
+.facts4 .big small{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:15px;margin-left:2px}
+.facts4 .big.acc{color:var(--accent)}
+.facts4 p{font-size:14px;margin:6px 0 0}
+@media (max-width:860px){.idea-box,.plan,.facts4{grid-template-columns:1fr}.plan .s,.facts4 .s{border-right:0;margin-right:0;border-bottom:1px solid var(--rule)}}
+.mx-ctl{display:flex;flex-wrap:wrap;gap:6px 36px;margin-bottom:8px}
+.mx-l{font-size:13px;font-weight:700;color:var(--sub);align-self:center;margin-right:4px}
+.mx-how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:4px 0 10px}
+.mx-how>div{border-top:3px solid var(--rule);padding:8px 10px 10px;background:var(--panel);opacity:.6}
+.mx-how>div.on{border-top-color:var(--accent);opacity:1}
+.mx-how dt{font-size:13px;font-weight:700;margin-bottom:3px}
+.mx-how dd{margin:0;font-size:12.5px;line-height:1.7;color:var(--sub)}
+.mx-how dd b{color:var(--ink);font-weight:700}
+table.mx td small.mx-s{display:block;font-size:11px;font-weight:500;opacity:.8}
+@media (max-width:860px){.mx-how{grid-template-columns:1fr 1fr}}
+table.mx{border-collapse:separate;border-spacing:4px;width:100%;margin-top:6px}
+table.mx th{border:0;text-align:center;font-size:14px;color:var(--ink);padding:6px 4px;white-space:nowrap}
+table.mx th.rh{text-align:left;font-size:14.5px}
+table.mx th.rh small{display:block;font-size:12px;color:var(--sub);font-weight:400}
+table.mx th small{display:block;font-size:12px;color:var(--sub);font-weight:400}
+table.mx td{border:0;text-align:center;font-family:"Outfit",sans-serif;font-weight:800;font-size:20px;padding:18px 6px;min-width:90px}
+table.mx tr.ref th.rh,table.mx tr.ref td{opacity:.55}
+table.mx tr.all td{font-size:16px}
+table.mx tr.all th.rh{border-top:2px solid var(--ink)}
+.legend i.sq{width:16px;height:16px;border:0}
+.fun{display:grid;grid-template-columns:15em 1fr 1fr 1fr;column-gap:28px;row-gap:0;margin-top:8px}
+.fun .hd{font-size:14px;font-weight:900;padding-bottom:10px;border-bottom:2px solid var(--ink);line-height:1.5}
+.fun .hd small{display:block;font-size:12px;color:var(--sub);font-weight:400}
+.fun .rl{font-size:14px;font-weight:700;padding:16px 0;border-bottom:1px solid var(--rule);display:flex;align-items:center;line-height:1.45}
+.fun .rl.f{color:var(--accent)}
+.fun .cl{position:relative;padding:16px 0;border-bottom:1px solid var(--rule);display:flex;align-items:center;gap:10px}
+.fun .tr{position:relative;flex:1;height:26px}
+.fun .bb{position:absolute;left:0;top:0;bottom:0;background:var(--muted)}
+.fun .bb.f{background:var(--accent)}
+.fun .rf{position:absolute;top:-6px;bottom:-6px;border-left:2px dashed var(--ink)}
+.fun .vv{min-width:5.6em;font-size:12.5px;color:var(--sub);white-space:nowrap}
+.fun .vv b{font-family:"Outfit",sans-serif;font-weight:800;font-size:20px;color:var(--ink)}
+.fun .f .vv b,.fun .cl.f .vv b{color:var(--accent)}
+.fun .ar{grid-column:2/5;display:flex;justify-content:space-around;font-size:12px;color:var(--sub);padding-top:8px}
+.stack{display:flex;height:54px;margin-top:6px}
+.stack div{display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;border-right:3px solid var(--box)}
+.stack .b{background:var(--accent);color:#fff}
+.stack .s{background:var(--muted)}
+.stack .p{background:var(--panel);outline:1px solid var(--rule);outline-offset:-1px}
+.stack div b{font-family:"Outfit",sans-serif;font-size:22px;margin-right:6px}
+.scen{display:grid;grid-template-columns:repeat(3,1fr);margin-top:30px;border-top:2px solid var(--ink)}
+.scen .s{padding:18px 24px 6px 0;margin-right:24px;border-right:1px solid var(--rule)}
+.scen .s:last-child{border-right:0;margin-right:0}
+.scen .k{font-family:"Outfit",sans-serif;font-weight:800;font-size:14px;color:var(--accent);letter-spacing:.04em}
+.scen h4{font-size:19px;line-height:1.5;margin:6px 0 10px}
+.scen .big{font-size:36px;line-height:1.2}
+.scen .big small{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:14px;margin-left:2px}
+.scen .big.acc{color:var(--accent)}
+.scen p{font-size:13.5px;color:var(--sub);margin:4px 0 0}
+.scen ul{margin:4px 0 0;padding-left:1.1em;font-size:14.5px;font-weight:700}
+@media (max-width:860px){.fun{grid-template-columns:1fr}.fun .hd:first-child{display:none}.scen{grid-template-columns:1fr}.scen .s{border-right:0;margin-right:0;border-bottom:1px solid var(--rule)}}
+</style>
+<style>
+/* ブース別来訪（このページだけの部品。色・文字は共通の変数） */
+.ctl{display:flex;flex-wrap:wrap;gap:10px 28px;margin:4px 0 18px;align-items:center}
+.ctl .grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl .seg-lab{font-size:13px;font-weight:700;margin-right:4px}
+.bv .row{display:grid;grid-template-columns:304px 1fr 150px;align-items:center;gap:14px;height:30px;border-bottom:1px solid var(--rule)}
+.bv .gh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;padding:22px 0 6px;border-bottom:2px solid var(--ink)}
+.bv .gh b{font-size:15px;font-weight:900}
+.bv .gh span{font-size:12.5px;color:var(--sub);white-space:nowrap}
+.bv .lab{font-size:13.5px;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bv .lab small{font-size:11.5px;color:var(--sub);margin-left:6px}
+.bv .tr{position:relative;height:100%;border-left:2px solid var(--ink)}
+.bv .gl{position:absolute;top:0;bottom:0;width:1px;background:var(--rule)}
+.bv .ref{position:absolute;top:0;bottom:0;width:0;border-left:2px dashed var(--ink);z-index:1}
+.bv .bar{position:absolute;left:0;top:7px;height:16px;background:var(--muted)}
+.bv .bar.focus{background:var(--accent)}
+.bv .val{font-size:12.5px;white-space:nowrap}
+.bv .val b{font-family:"Outfit",sans-serif;font-weight:800;font-size:15px}
+.bv .val span{color:var(--sub)}
+.bv .row.off .lab,.bv .row.off .val{color:var(--sub)}
+.bv .ax{display:grid;grid-template-columns:304px 1fr 150px;gap:14px;font-size:12px;color:var(--sub);font-family:"Outfit",sans-serif;margin-top:4px}
+.bv .ax div{position:relative;height:18px}
+.bv .ax i{position:absolute;transform:translateX(-50%);font-style:normal}
+.hist{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;align-items:end;height:220px;border-bottom:2px solid var(--ink);margin-top:10px}
+.hist .c{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.hist .t{font-family:"Outfit",sans-serif;font-weight:800;font-size:15px;margin-bottom:4px}
+.hist .b{width:100%;max-width:44px;background:var(--muted)}
+.hist .b.focus{background:var(--accent)}
+.hist-x{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;font-size:12.5px;color:var(--sub);text-align:center;margin-top:6px}
+table.at{width:100%;border-collapse:collapse;font-size:13.5px}
+table.at th{font-size:13px;color:var(--sub);font-weight:700;text-align:right;padding:6px 8px;border-bottom:2px solid var(--ink);white-space:nowrap}
+table.at th:first-child,table.at td:first-child{text-align:left}
+table.at td{padding:8px;border-bottom:1px solid var(--rule);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.at tr.off td{color:var(--sub)}
+@media (max-width:860px){.bv .row,.bv .ax{grid-template-columns:150px 1fr 104px}.bv .lab small{display:none}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="label">回遊性の分析｜ブース別の来訪（スタンプの取得者数）</div>
+    <h1>来訪は 2 階の 3 台と DROP 受付に集中し、1F のブースは中央値 2 人
+      <span class="sub">1F の 63 ブースのうち 15 ブースは取得者 0 人。15 ポイントの台と DROP 受付を除外して、1F のブース間の差を確認できる</span></h1>
+    <div class="counts">
+      <div class="c"><div class="l">表示中のスポット</div><div class="v"><span id="kSp"></span><small>か所</small></div><div class="d" id="kSpD"></div></div>
+      <div class="c"><div class="l">取得者の延べ人数</div><div class="v"><span id="kTot"></span><small>人</small></div><div class="d" id="kTotD"></div></div>
+      <div class="c"><div class="l">1F のブースの取得者数</div><div class="v acc"><span id="kMed"></span><small>人</small></div><div class="d">中央値（平均 <span id="kMean"></span> 人）</div></div>
+      <div class="c"><div class="l">取得者 0 人の 1F ブース</div><div class="v"><span id="kZero"></span><small>/ 63</small></div><div class="d">1F のブースのうち</div></div>
+    </div>
+    <div class="scope"><span id="opsScope"></span>取得者数は来訪の目安で、立ち寄ってもスタンプを取得しない人は数えない。<span class="srcm" data-src="hdr" tabindex="0" role="button" aria-label="データソースを表示">データソース</span></div>
+    <div class="opsw" role="group" aria-label="運営スタッフの扱い"><span class="opsl">運営スタッフ</span><button class="sw" type="button" data-ops="in" aria-pressed="false">含める</button><button class="sw" type="button" data-ops="ex" aria-pressed="false">除外する</button><span class="opsn">図・表、件数の並びの数字が切り替わる。見出し・リード文・「確認できること」の数字は、どちらの設定でも成り立つ範囲で書いている</span></div>
+  </div>
+</header>
+
+<hr class="thick">
+
+<section class="alt">
+  <div class="wrap">
+    <div class="chap">01</div>
+    <h2 class="sec">取得者数は 15 ポイントの台と DROP 受付に集中</h2>
+    <p class="sec-lede">2 階の 3 台（各 15pt）はそれぞれ 34〜46 人、DROP 受付（308）は 41〜42 人が取得しており、ほかのスポットを大きく上回る。1F のブースで最も多いのは 304（コクヨ株式会社／ヨコク研究所）の 15 人である。高ポイントの台と受付を除外すると、1F のブース間の差が読み取りやすくなる。</p>
+    <div class="card">
+      <h3>スポット別の取得者数<span class="srcm" data-src="bars" tabindex="0" role="button" aria-label="データソースを表示">データソース</span></h3>
+      <p class="cap">スタンプのスポット 67 か所（305・306 は 1 か所として数える）。紫 ＝ 15 ポイントの台（2 階）、グレー ＝ 10 ポイントのスポット。黒の破線 ＝ 表示中の 1F のブースの平均</p>
+      <div class="ctl">
+        <div class="grp" role="group" aria-label="除外するスポット"><span class="seg-lab">除外するスポット</span>
+          <button class="sw" type="button" id="xHi" aria-pressed="false">15 ポイントの台（2 階）</button>
+          <button class="sw" type="button" id="xDr" aria-pressed="false">DROP 受付（308）</button></div>
+        <div class="grp" role="group" aria-label="並び"><span class="seg-lab">並び</span>
+          <button class="sw" type="button" data-sort="n" aria-pressed="true">人数順</button>
+          <button class="sw" type="button" data-sort="g" aria-pressed="false">エリア別</button></div>
+        <div class="grp" role="group" aria-label="値"><span class="seg-lab">値</span>
+          <button class="sw" type="button" data-unit="n" aria-pressed="true">人数</button>
+          <button class="sw" type="button" data-unit="p" aria-pressed="false">参加者に対する割合</button></div>
+      </div>
+      <div class="bv" id="bv"></div>
+      <div class="legend"><span class="k"><i></i>15 ポイントの台（2 階）</span><span class="k"><i class="g"></i>10 ポイントのスポット（1F のブース・DROP 受付）</span><span class="k"><i class="d" style="border-top-color:var(--ink)"></i><span id="refLab"></span></span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="chap">02</div>
+    <h2 class="sec">1F のブースは少人数に分散し、TERRACE は取得者 0 人のブースが多い</h2>
+    <p class="sec-lede">1F の 63 ブースの取得者数は中央値 2 人で、15 ブースは 0 人である。上位 10 ブースで 1F のブースの取得の約半分（47〜48%）を占め、残りのブースは 0〜5 人に分散する。エリア別では、COMMONS（300・400 番台）の 1 ブースあたり約 4 人に対し、TERRACE（200 番台）は 1 人未満で、12 ブース中 8 ブースが 0 人である。いずれも検定は未実施である。</p>
+    <div class="grid2">
+      <div class="card">
+        <h3>取得者数別のスポット数<span class="srcm" data-src="hist" tabindex="0" role="button" aria-label="データソースを表示">データソース</span></h3>
+        <p class="cap">表示中のスポットを、取得者数で分けた数。紫 ＝ 20 人以上（高ポイントの台・受付が入る区分）</p>
+        <div class="hist" id="hist"></div><div class="hist-x" id="histX"></div>
+      </div>
+      <div class="card">
+        <h3>エリア別の取得者数<span class="srcm" data-src="area" tabindex="0" role="button" aria-label="データソースを表示">データソース</span></h3>
+        <p class="cap">表示中のスポットで集計。1 スポットあたり ＝ 取得者の延べ人数 ÷ スポット数</p>
+        <table class="at" id="at"></table>
+      </div>
+    </div>
+    <div class="blk"><span class="tag">確認できること</span><p>取得者数は 2 階の 3 台（34〜46 人）と DROP 受付（41〜42 人）に集中する。50pt の景品条件に対して 15pt の台が近道になる設計（回遊性分析 01）と整合する。1F のブースは中央値 2 人で、15 ブースは取得者 0 人である。取得者数はスタンプの取得で数えており、立ち寄っても取得しない来訪は含まない。</p></div>
+  </div>
+</section>
+
+<hr class="thick">
+<aside class="datanote" aria-labelledby="dn-h">
+  <div class="wrap">
+    <div class="dn-head">
+      <h2 id="dn-h">データと集計</h2>
+      <button class="tg" type="button" aria-expanded="false" aria-controls="dn-body">表示する ＋</button>
+    </div>
+    <dl class="dn-body" id="dn-body">
+      <dt>集計のルール</dt><dd>「CULTURE_SNACK_DROP_分析ルール.md」（2026-12-02）に準拠。ただし運営スタッフは除外せず、ページ上部のボタンで「含める」（初期設定）と「除外する」を切り替える</dd>
+      <dt>元データ</dt><dd>3_Data_preparation / culture-snack-2026 の mart_action_stamp と derived の cs2026_stamp_spot_tags（12/1 版）</dd>
+      <dt>対象と除外</dt><dd>開催時間外（11/20 20:00〜11/21 11:00）のスタンプを除く。運営スタッフを含めると 347 個・77 人、除外すると 334 個・74 人</dd>
+      <dt>取得者数</dt><dd>そのスポットでスタンプを 1 回以上取得した人の数。同じ人が同じスポットで 2 回以上取得した記録はないため、取得数と同じ。参加者に対する割合は、スタンプを取得した人数（含める 77 人／除外 74 人）で割った値</dd>
+      <dt>スポット</dt><dd>cs2026_stamp_spot_tags の 68 スポット。305 と 306 は同じ出展者のため 1 か所として数え、67 か所。15 ポイントの台 ＝ 2F のステージ（北館）・ワークショップ①②（南館）。DROP 受付 ＝ 308（10pt）。エリアは同じファイルの館・階・エリア</dd>
+      <dt>読み方の注意</dt><dd>取得者数は来訪の目安であり、立ち寄ってもスタンプを取得しない人は数えない。スタンプラリー参加者の行動であり、来場者全体の来訪を示すものではない。検定は未実施</dd>
+      <dt>集計スクリプト</dt><dd>build_booth.py（回遊性分析の集計を作り直した kaiyu_agg.py と同じ前処理）。Drive には未格納</dd>
+    </dl>
+  </div>
+</aside>
+<footer><div class="wrap">作成：2026-12-08｜202611_品川分析PJ｜回遊性分析の追加：ブース別の来訪（社内確認用）</div></footer>
+<div id="tip"></div>
+<script>
+const OPS=(()=>{const m=location.hash.match(/ops=(in|ex)/);if(m)return m[1];try{return sessionStorage.getItem('cs2026ops')||'in'}catch(_){return 'in'}})();
+const DATA={"N": {"in": 77, "ex": 74}, "stamps": {"in": 347, "ex": 334}, "groups": [["g2n", "ステージ（北館2F・HALL［CORE］）"], ["g2s", "ワークショップ（南館2F・OPEN LAB.）"], ["gdr", "DROP 受付（308）"], ["gco", "北館1F COMMONS（300・400 番台）"], ["gte", "北館1F TERRACE（200 番台）"], ["gpa", "南館1F PARKSIDE（500 番台）"]], "rows": [{"id": "201", "label": "201 iin Heritage Studio", "g": "gte", "pts": 10, "kind": "b1", "in": 0, "ex": 0}, {"id": "202", "label": "202 BATIK KNOT STUDIO", "g": "gte", "pts": 10, "kind": "b1", "in": 0, "ex": 0}, {"id": "203", "label": "203 Vietnam with love", "g": "gte", "pts": 10, "kind": "b1", "in": 0, "ex": 0}, {"id": "204", "label": "204 Nanshan Cottage（南山の小さな庭）", "g": "gte", "pts": 10, "kind": "b1", "in": 0, "ex": 0}, {"id": "205", "label": "205 アトリエパユル", "g": "gte", "pts": 10, "kind": "b1", "in": 0, "ex": 0}, {"id": "207", "label": "207 港区エシカルコミュニティ", "g": "gte", "pts": 10, "kind": "b1", "in": 3, "ex": 3}, {"id": "208", "label": "208 山形よしだ桐箱店", "g": "gte", "pts": 10, "kind": "b1", "in": 2, "ex": 2}, {"id": "209", "label": "209 府中を盛り上げる濱口造園", "g": "gte", "pts": 10, "kind": "b1", "in": 4, "ex": 4}, {"id": "210", "label": "210 NPO法人MOYA", "g": "gte", "pts": 10, "kind": "b1", "in": 0, "ex": 0}, {"id": "211", "label": "211 信州岡谷", "g": "gte", "pts": 10, "kind": "b1", "in": 0, "ex": 0}, {"id": "212", "label": "212 ローカルバイヤーズクラブ", "g": "gte", "pts": 10, "kind": "b1", "in": 0, "ex": 0}, {"id": "213", "label": "213 さっぱいしー！を徳島神山から全国へ！", "g": "gte", "pts": 10, "kind": "b1", "in": 2, "ex": 2}, {"id": "401", "label": "401 PARERGO®｜パレルゴ", "g": "gco", "pts": 10, "kind": "b1", "in": 8, "ex": 8}, {"id": "402", "label": "402 sawahara", "g": "gco", "pts": 10, "kind": "b1", "in": 1, "ex": 1}, {"id": "403", "label": "403 マサノノザッカ", "g": "gco", "pts": 10, "kind": "b1", "in": 6, "ex": 5}, {"id": "404", "label": "404 ココ、置クヨ。", "g": "gco", "pts": 10, "kind": "b1", "in": 3, "ex": 3}, {"id": "405", "label": "405 CRATEs", "g": "gco", "pts": 10, "kind": "b1", "in": 5, "ex": 4}, {"id": "406", "label": "406 allmouve", "g": "gco", "pts": 10, "kind": "b1", "in": 0, "ex": 0}, {"id": "407", "label": "407 指咲 -yubisaki-", "g": "gco", "pts": 10, "kind": "b1", "in": 0, "ex": 0}, {"id": "408", "label": "408 Mädchen", "g": "gco", "pts": 10, "kind": "b1", "in": 2, "ex": 2}, {"id": "409", "label": "409 OMU", "g": "gco", "pts": 10, "kind": "b1", "in": 1, "ex": 1}, {"id": "410", "label": "410 La capi et Le Lien", "g": "gco", "pts": 10, "kind": "b1", "in": 3, "ex": 3}, {"id": "411", "label": "411 cococaRa", "g": "gco", "pts": 10, "kind": "b1", "in": 7, "ex": 6}, {"id": "412", "label": "412 よもぎ蒸しサロンselect", "g": "gco", "pts": 10, "kind": "b1", "in": 2, "ex": 2}, {"id": "413", "label": "413 勝手にアーカイ部", "g": "gco", "pts": 10, "kind": "b1", "in": 2, "ex": 2}, {"id": "414", "label": "414 petit bonheur 7", "g": "gco", "pts": 10, "kind": "b1", "in": 2, "ex": 2}, {"id": "415", "label": "415 ナガノフォント", "g": "gco", "pts": 10, "kind": "b1", "in": 0, "ex": 0}, {"id": "416", "label": "416 オクルコトバ", "g": "gco", "pts": 10, "kind": "b1", "in": 1, "ex": 1}, {"id": "417", "label": "417 『覗く』街を見るZINE", "g": "gco", "pts": 10, "kind": "b1", "in": 5, "ex": 5}, {"id": "418", "label": "418 ねこだもん", "g": "gco", "pts": 10, "kind": "b1", "in": 5, "ex": 5}, {"id": "419", "label": "419 DOG CAT FISH", "g": "gco", "pts": 10, "kind": "b1", "in": 10, "ex": 9}, {"id": "420", "label": "420 占いの館・艶々館", "g": "gco", "pts": 10, "kind": "b1", "in": 1, "ex": 1}, {"id": "421", "label": "421 よりみちこみち", "g": "gco", "pts": 10, "kind": "b1", "in": 1, "ex": 1}, {"id": "501", "label": "501 JAM gravity", "g": "gpa", "pts": 10, "kind": "b1", "in": 5, "ex": 2}, {"id": "502", "label": "502 瀧澤商店", "g": "gpa", "pts": 10, "kind": "b1", "in": 0, "ex": 0}, {"id": "503", "label": "503 spice ZIN", "g": "gpa", "pts": 10, "kind": "b1", "in": 0, "ex": 0}, {"id": "504", "label": "504 金春湯・すえひろ湯", "g": "gpa", "pts": 10, "kind": "b1", "in": 1, "ex": 1}, {"id": "505", "label": "505 占い処天観屋", "g": "gpa", "pts": 10, "kind": "b1", "in": 7, "ex": 6}, {"id": "506", "label": "506 インテリアショップ アンダイ", "g": "gpa", "pts": 10, "kind": "b1", "in": 4, "ex": 4}, {"id": "507", "label": "507 TOKYO WAVE FM THE STORE／TOKYO WAVE FM", "g": "gpa", "pts": 10, "kind": "b1", "in": 2, "ex": 2}, {"id": "508", "label": "508 Knuit", "g": "gpa", "pts": 10, "kind": "b1", "in": 1, "ex": 1}, {"id": "509", "label": "509 elama koris", "g": "gpa", "pts": 10, "kind": "b1", "in": 2, "ex": 2}, {"id": "510", "label": "510 松浦家具工房", "g": "gpa", "pts": 10, "kind": "b1", "in": 1, "ex": 1}, {"id": "511", "label": "511 アトリエはっち", "g": "gpa", "pts": 10, "kind": "b1", "in": 4, "ex": 4}, {"id": "512", "label": "512 あみあみの会", "g": "gpa", "pts": 10, "kind": "b1", "in": 2, "ex": 2}, {"id": "513", "label": "513 amiami ramune", "g": "gpa", "pts": 10, "kind": "b1", "in": 4, "ex": 4}, {"id": "514", "label": "514 URAJI アクセサリーと雑貨", "g": "gpa", "pts": 10, "kind": "b1", "in": 1, "ex": 1}, {"id": "515", "label": "515 HAND a MADE", "g": "gpa", "pts": 10, "kind": "b1", "in": 0, "ex": 0}, {"id": "516", "label": "516 harmonie", "g": "gpa", "pts": 10, "kind": "b1", "in": 3, "ex": 3}, {"id": "517", "label": "517 旅する茶屋", "g": "gpa", "pts": 10, "kind": "b1", "in": 2, "ex": 1}, {"id": "518", "label": "518 おかしやのん", "g": "gpa", "pts": 10, "kind": "b1", "in": 4, "ex": 3}, {"id": "519", "label": "519 glutenfree365days", "g": "gpa", "pts": 10, "kind": "b1", "in": 5, "ex": 5}, {"id": "520", "label": "520 駄菓子屋こども商店", "g": "gpa", "pts": 10, "kind": "b1", "in": 2, "ex": 2}, {"id": "521", "label": "521 焼きドーナッツ専門店 Smiley-Smiley", "g": "gpa", "pts": 10, "kind": "b1", "in": 4, "ex": 3}, {"id": "522", "label": "522 品川で「つながる」地域の特産展／金谷貴央", "g": "gpa", "pts": 10, "kind": "b1", "in": 10, "ex": 10}, {"id": "523", "label": "523 インド刺繍リボン雑貨と上品アクセの店／Petalimia", "g": "gpa", "pts": 10, "kind": "b1", "in": 1, "ex": 1}, {"id": "524", "label": "524 chou chou chou!", "g": "gpa", "pts": 10, "kind": "b1", "in": 0, "ex": 0}, {"id": "525", "label": "525 my lovely escape", "g": "gpa", "pts": 10, "kind": "b1", "in": 4, "ex": 4}, {"id": "301", "label": "301 小川珈琲株式会社 from ニュウマン高輪MIMURE／OGAWA COFFEE LABORATORY 高輪", "g": "gco", "pts": 10, "kind": "b1", "in": 2, "ex": 2}, {"id": "302", "label": "302 株式会社STABLES from ニュウマン高輪MIMURE／sakejump takanawa", "g": "gco", "pts": 10, "kind": "b1", "in": 3, "ex": 3}, {"id": "303", "label": "303 日本新聞インキ株式会社／よしなに商店", "g": "gco", "pts": 10, "kind": "b1", "in": 4, "ex": 4}, {"id": "304", "label": "304 コクヨ株式会社／ヨコク研究所", "g": "gco", "pts": 10, "kind": "b1", "in": 15, "ex": 15}, {"id": "305", "label": "305・306 京浜急行電鉄株式会社／みうらストアby「これも京急！？」", "g": "gco", "pts": 10, "kind": "b1", "in": 13, "ex": 12}, {"id": "308", "label": "308 DROP 受付", "g": "gdr", "pts": 10, "kind": "drop", "in": 42, "ex": 41}, {"id": "ワークショップ①", "label": "ワークショップ①（南館2F）", "g": "g2s", "pts": 15, "kind": "hi", "in": 46, "ex": 46}, {"id": "ワークショップ②", "label": "ワークショップ②（南館2F）", "g": "g2s", "pts": 15, "kind": "hi", "in": 34, "ex": 34}, {"id": "ステージパフォーマンス", "label": "ステージ（北館2F）", "g": "g2n", "pts": 15, "kind": "hi", "in": 43, "ex": 43}]};
+const st={xHi:false,xDr:false,sort:'n',unit:'n'};
+const $=id=>document.getElementById(id);
+const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const N=DATA.N[OPS], GN=Object.fromEntries(DATA.groups);
+const med=a=>{if(!a.length)return 0;const b=[...a].sort((x,y)=>x-y),m=b.length>>1;return b.length%2?b[m]:(b[m-1]+b[m])/2};
+const f1=x=>(Math.round(x*10)/10).toFixed(1).replace(/\.0$/,'');
+function shown(){return DATA.rows.filter(r=>!(st.xHi&&r.kind==='hi')&&!(st.xDr&&r.kind==='drop')).map(r=>({...r,n:r[OPS]}))}
+function nice(m){const s=[5,10,20,25,50,100];for(const x of s)if(m<=x)return x;return Math.ceil(m/50)*50}
+function render(){
+ const R=shown(),b1=R.filter(r=>r.kind==='b1').map(r=>r.n),tot=R.reduce((a,r)=>a+r.n,0);
+ $('kSp').textContent=R.length;$('kSpD').textContent=(st.xHi||st.xDr)?`67 か所中（${[st.xHi?'15 ポイントの台':'',st.xDr?'DROP 受付':''].filter(Boolean).join('・')}を除外）`:'67 か所すべて';
+ $('kTot').textContent=tot;$('kTotD').textContent=`スタンプを取得した ${N} 人`;
+ $('kMed').textContent=f1(med(b1));$('kMean').textContent=f1(b1.reduce((a,x)=>a+x,0)/b1.length);$('kZero').textContent=b1.filter(x=>x===0).length;
+ // 横棒
+ const val=r=>st.unit==='n'?r.n:100*r.n/N, mx=nice(Math.max(...R.map(val))), mean=b1.reduce((a,x)=>a+x,0)/b1.length, refv=st.unit==='n'?mean:100*mean/N;
+ $('refLab').textContent=`表示中の 1F のブースの平均（${f1(mean)} 人）`;
+ const ticks=[0,.25,.5,.75,1].map(t=>t*mx);
+ const grid=ticks.slice(1).map(t=>`<i class="gl" style="left:${t/mx*100}%"></i>`).join('')+`<i class="ref" style="left:${refv/mx*100}%"></i>`;
+ const row=r=>`<div class="row${r.n===0?' off':''}"><div class="lab" title="${esc(r.label)}">${esc(r.label)}${st.sort==='n'?`<small>${esc(GN[r.g].split('（')[0])}</small>`:''}</div>
+   <div class="tr">${grid}<i class="bar${r.kind==='hi'?' focus':''}" style="width:${val(r)/mx*100}%"></i></div>
+   <div class="val">${st.unit==='n'?`<b>${r.n}</b> 人<span>（${Math.round(100*r.n/N)}%）</span>`:`<b>${Math.round(100*r.n/N)}</b>%<span>（${r.n} 人）</span>`}</div></div>`;
+ const byN=(a,b)=>b.n-a.n||String(a.id).localeCompare(String(b.id),'ja',{numeric:true});
+ let h='';
+ if(st.sort==='n')h=[...R].sort(byN).map(row).join('');
+ else for(const [g,gl] of DATA.groups){const G=R.filter(r=>r.g===g).sort(byN);if(!G.length)continue;const s=G.reduce((a,r)=>a+r.n,0);
+  h+=`<div class="gh"><b>${esc(gl)}</b><span>${G.length} か所・延べ ${s} 人・1 か所あたり ${f1(s/G.length)} 人</span></div>`+G.map(row).join('')}
+ h+=`<div class="ax"><div></div><div>${ticks.map(t=>`<i style="left:${t/mx*100}%">${st.unit==='n'?t:t+'%'}</i>`).join('')}</div><div></div></div>`;
+ $('bv').innerHTML=h;
+ // 分布
+ const B=[['0 人',0,0],['1 人',1,1],['2 人',2,2],['3〜4 人',3,4],['5〜9 人',5,9],['10〜19 人',10,19],['20 人以上',20,1e9]];
+ const hc=B.map(([l,a,b])=>R.filter(r=>r.n>=a&&r.n<=b).length),hm=Math.max(...hc,1);
+ $('hist').innerHTML=hc.map((c,i)=>`<div class="c"><span class="t">${c}</span><span class="b${i===B.length-1?' focus':''}" style="height:${c/hm*170}px"></span></div>`).join('');
+ $('histX').innerHTML=B.map(([l])=>`<span>${l}</span>`).join('');
+ // エリア別
+ $('at').innerHTML=`<thead><tr><th>エリア</th><th>スポット</th><th>延べ</th><th>1 スポットあたり</th><th>中央値</th><th>0 人</th></tr></thead><tbody>`+
+  DATA.groups.map(([g,gl])=>{const G=R.filter(r=>r.g===g);if(!G.length)return `<tr class="off"><td>${esc(gl.split('（')[0])}</td><td colspan="5" style="text-align:left">除外中</td></tr>`;const v=G.map(r=>r.n),s=v.reduce((a,x)=>a+x,0);
+   return `<tr><td>${esc(gl.split('（')[0])}</td><td>${G.length}</td><td>${s} 人</td><td>${f1(s/G.length)} 人</td><td>${f1(med(v))} 人</td><td>${v.filter(x=>x===0).length}</td></tr>`}).join('')+`</tbody>`;
+}
+$('xHi').onclick=e=>{st.xHi=!st.xHi;e.currentTarget.setAttribute('aria-pressed',st.xHi);render()};
+$('xDr').onclick=e=>{st.xDr=!st.xDr;e.currentTarget.setAttribute('aria-pressed',st.xDr);render()};
+document.querySelectorAll('[data-sort]').forEach(b=>b.onclick=()=>{st.sort=b.dataset.sort;document.querySelectorAll('[data-sort]').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+document.querySelectorAll('[data-unit]').forEach(b=>b.onclick=()=>{st.unit=b.dataset.unit;document.querySelectorAll('[data-unit]').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+render();
+/* 運営スタッフの切り替え（ほかの CS2026 のレポートと設定を共有） */
+$('opsScope').textContent=OPS==='in'?`スタンプは参加者 ${DATA.N.in} 人・${DATA.stamps.in} 個（開催時間外を除く。運営スタッフ ${DATA.N.in-DATA.N.ex} 人・${DATA.stamps.in-DATA.stamps.ex} 個を含む）。`:`スタンプは参加者 ${DATA.N.ex} 人・${DATA.stamps.ex} 個（運営と開催時間外を除く）。`;
+document.querySelectorAll('.opsw button[data-ops]').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.ops===OPS));
+ b.addEventListener('click',()=>{if(b.dataset.ops===OPS)return;try{sessionStorage.setItem('cs2026ops',b.dataset.ops)}catch(_){}
+  history.replaceState(null,'',location.pathname+location.search+'#ops='+b.dataset.ops);location.reload()})});
+/* 開閉 */
+document.querySelectorAll('button.tg').forEach(b=>b.addEventListener('click',()=>{const t=$(b.getAttribute('aria-controls')),o=!t.classList.contains('open');t.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.textContent=o?'閉じる －':'表示する ＋'}));
+</script>
+'''<script>
+/* データソースの札 */
+(function(){
+ const F={"stamp": ["mart_action_stamp.csv", "スタンプの取得日時・スポット・取得者。開催時間外（11/20 20:00〜11/21 11:00）は除外。運営スタッフはページ上部のボタンで含める／除外する（action_account_is_operation_member）"], "spot": ["derived/cs2026_stamp_spot_tags.csv", "スポットの名前・館・階・エリア・ポイント（1F 10pt、2F の台 15pt）・スポットの種類（1F のブース／DROP のブース／2F の台）"]}, S={"hdr": ["stamp", "spot"], "bars": ["stamp", "spot"], "hist": ["stamp", "spot"], "area": ["stamp", "spot"]}, BASE='3_Data_preparation / culture-snack-2026 /';
+ const tip=document.createElement('div');tip.className='srctip';tip.id='srctip';tip.setAttribute('role','tooltip');document.body.appendChild(tip);
+ const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ let cur=null;
+ function show(el){const k=el.dataset.src;if(!S[k])return;cur=el;
+  tip.innerHTML=`<b>データソース</b><small>${BASE}</small><ul>${S[k].map(f=>`<li><code>${esc(F[f][0])}</code>${esc(F[f][1])}</li>`).join('')}</ul>`;
+  tip.style.display='block';const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
+  tip.style.left=Math.max(12,Math.min(r.left,innerWidth-w-12))+'px';
+  tip.style.top=(r.bottom+8+h>innerHeight&&r.top-8-h>0?r.top-8-h:r.bottom+8)+'px';
+  el.setAttribute('aria-describedby','srctip');el.setAttribute('aria-expanded','true')}
+ function hide(){if(cur){cur.removeAttribute('aria-describedby');cur.setAttribute('aria-expanded','false')}cur=null;tip.style.display='none'}
+ document.querySelectorAll('.srcm').forEach(el=>{
+  el.setAttribute('aria-expanded','false');
+  el.addEventListener('mouseenter',()=>show(el));el.addEventListener('mouseleave',hide);
+  el.addEventListener('focus',()=>show(el));el.addEventListener('blur',hide);
+  el.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();cur===el?hide():show(el)});
+  el.addEventListener('keydown',e=>{if(e.key==='Escape')hide();if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();cur===el?hide():show(el)}});
+ });
+ addEventListener('scroll',hide,{passive:true});
+})();
+</script>
+</body>
+</html>
